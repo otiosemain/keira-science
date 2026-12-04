@@ -79,7 +79,12 @@
   function mergeValue(key, lv, lt, cv, ct) {
     if (lv == null) return cv; if (cv == null) return lv; if (lv === cv) return lv;
     var sub = split(key) ? split(key)[1] : key, newerLocal = lt >= ct;
-    if (/-(read|learn)$/.test(sub)) {             // lessons/sections done: union
+    if (sub === 'mistakes' || /-xb$/.test(sub)) {  // my-mistakes list / explain-it-back notes: per item, the newer entry (t) wins
+      var ma = J(lv, {}), mb = J(cv, {}), mo = {};
+      Object.keys(ma).concat(Object.keys(mb)).forEach(function (k) { var x = ma[k], y = mb[k]; mo[k] = !x ? y : !y ? x : ((+y.t || 0) > (+x.t || 0) ? y : x); });
+      return JSON.stringify(mo);
+    }
+    if (/-(read|learn)$/.test(sub) || sub === 'drills') {  // lessons/sections/drills done: union
       var a = J(lv, {}), b = J(cv, {}), o = {};
       Object.keys(a).concat(Object.keys(b)).forEach(function (k) { o[k] = !!(a[k] || b[k]); });
       return JSON.stringify(o);

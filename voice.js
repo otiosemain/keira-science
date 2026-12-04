@@ -22,7 +22,11 @@
     ['#notes .mist li', ''], ['#notes .life', ''], ['#notes .wk', ''],
     ['#cards #cf', ''], ['#cards #cb', ''],
     ['#quiz .qbox.q', '.qnum,.opts,.ordpick,.mt,.fb,.hint,.ordans,.qimg,#nq,.tag'], ['#quiz .fb.show', 'b,.stat'],
-    ['#summary .sumcols > div', '']
+    ['#summary .sumcols > div', ''],
+    // exam-scoring layer (unit 🎯 tab, Learn explain-it-back, skills.html, mistakes.html)
+    ['.sbcov', ''], ['.kwi', '.kwsrc'], ['.drill', '.dans,.dbtn,.dun'], ['.dans', ''], ['.dctx', ''], ['.dq', '.dopts,.dfb,.dans,.dres,.dqn,.dbtn,textarea'], ['.dfb', ''],
+    ['#learn .xb', '.xbw'], ['#learn .xbm', ''], ['.tinfo', ''], ['.ttpl', ''], ['.tex', ''], ['.ttrap', ''], ['.pacet', '.btn'],
+    ['#rv .qbox.q', '.qnum,.opts,.ordpick,.mt,.fb,.hint,.ordans,.qimg,#nq,.tag'], ['#rv .fb.show', 'b,.stat']
   ];
   var SKIP = '.kv-b,.src,.xbadge,.tbadge,.lsrc,.meta,.cimg,svg,figure,.anim,script,style,select,.readrow,.lrv,.rd,.ld,[hidden],.sic,nav';
   var BLOCK_TAGS = /^(DIV|LI|P|H[1-6]|SECTION|OL|UL|TR|TD|TH|TABLE|FIGCAPTION|BR|BUTTON|ARTICLE|HEADER|DT|DD)$/;
@@ -139,12 +143,18 @@
     if (cur) { cur.classList.remove('kv-on'); cur.textContent = '🔊'; cur.setAttribute('aria-pressed', 'false'); }
     cur = null; paintBar();
   }
+  // a part inside [data-vdir] (skills / mistakes pages) reuses the clips of the unit page it comes from
+  function baseFor(el) {
+    if (!BASE) return null;
+    var v = el && el.closest && el.closest('[data-vdir]');
+    try { return v ? new URL(v.getAttribute('data-vdir'), location.href).href : BASE; } catch (e) { return BASE; }
+  }
   function play(btn, el, extraSkip) {
     if (cur === btn) return stop();
     stop();
-    var t = info(el, extraSkip), langs = mode === 'zh' ? ['zh'] : mode === 'en' ? ['en'] : ['zh', 'en'];
-    var items = langs.filter(function (l) { return t[l]; }).map(function (l) { return { lang: l, text: t[l], url: BASE ? BASE + t.id + '-' + l + '.mp3' : null }; });
-    if (!items.length) items = ['zh', 'en'].filter(function (l) { return t[l]; }).map(function (l) { return { lang: l, text: t[l], url: BASE ? BASE + t.id + '-' + l + '.mp3' : null }; }).slice(0, 1);
+    var t = info(el, extraSkip), langs = mode === 'zh' ? ['zh'] : mode === 'en' ? ['en'] : ['zh', 'en'], base = baseFor(el);
+    var items = langs.filter(function (l) { return t[l]; }).map(function (l) { return { lang: l, text: t[l], url: base ? base + t.id + '-' + l + '.mp3' : null }; });
+    if (!items.length) items = ['zh', 'en'].filter(function (l) { return t[l]; }).map(function (l) { return { lang: l, text: t[l], url: base ? base + t.id + '-' + l + '.mp3' : null }; }).slice(0, 1);
     if (!items.length) return;
     cur = btn; btn.classList.add('kv-on'); btn.textContent = '⏹'; btn.setAttribute('aria-pressed', 'true');
     queue = items; var tk = ++token; paintBar(); next(tk);
@@ -212,12 +222,13 @@
     var seen = {}, r = [];
     BLOCKS.forEach(function (b) {
       document.querySelectorAll(b[0]).forEach(function (el) {
-        var t = info(el, b[1]); if ((!t.zh && !t.en) || seen[t.id]) return; seen[t.id] = 1; t.sel = b[0]; r.push(t);
+        var t = info(el, b[1]); if ((!t.zh && !t.en) || seen[t.id]) return; seen[t.id] = 1; t.sel = b[0];
+        var v = el.closest && el.closest('[data-vdir]'); if (v) t.vdir = v.getAttribute('data-vdir'); r.push(t);
       });
     });
     return r;
   }
-  window.KSV = { extract: extract, info: info, hash: hash, collect: collect, stop: stop, base: BASE, attach: attach,
+  window.KSV = { extract: extract, info: info, hash: hash, collect: collect, stop: stop, base: BASE, attach: attach, baseFor: baseFor,
     get mode() { return mode; }, get rate() { return rate; } };
   function init() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
