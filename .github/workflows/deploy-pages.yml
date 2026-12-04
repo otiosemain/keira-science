@@ -30,6 +30,7 @@ jobs:
           mkdir -p _site
           # hub: root html (hub index + redirect stubs for old URLs) and the shared sync layer
           cp .nojekyll *.html sync.js _site/
+          [ -e voice.js ] && cp voice.js _site/
           # every subject folder (science/, math/, ...) is copied as-is
           for d in */; do
             d=${d%/}
@@ -37,6 +38,15 @@ jobs:
             mkdir -p "_site/$d"
             cp -r "$d"/. "_site/$d/"
             rm -f "_site/$d"/*.pdf.b64 "_site/$d"/*.pdf.b64.*
+            rm -rf "_site/$d/audio-bundle"
+          done
+          # voice clips: <subject>/audio-bundle/<page>.tar.b64 (+ .tar.b64.1, .2 ... in order) -> <subject>/audio/<page>/*.mp3
+          for f in */audio-bundle/*.tar.b64; do
+            [ -e "$f" ] || continue
+            subj=${f%%/*}
+            mkdir -p "_site/$subj/audio"
+            cat "$f" $(ls "$f".* 2>/dev/null | sort -V) | base64 -d | tar -x -C "_site/$subj/audio"
+            echo "unpacked $f"
           done
           # PDFs are stored as base64 text (*.pdf.b64, large ones split into .b64 + .b64.1, .2 ...)
           decode() {  # $1 = b64 file, $2 = output pdf
@@ -64,6 +74,12 @@ jobs:
           for n in ["index.html", "sync.js", "science/index.html", "science/exam.html", "science/unit01-science-skills.html",
                     "science/notes-units1-4.pdf", "science/answer-key.pdf", "unit01-science-skills.html"]:
               assert (site / n).exists(), n
+          mp3 = list(site.rglob("audio/*/*.mp3"))
+          for p in mp3:
+              h = p.read_bytes()[:3]
+              if not (h == b"ID3" or h[0] == 0xFF):
+                  raise SystemExit(f"{p} is not an MP3, starts with {h!r}")
+          print("mp3 clips", len(mp3), "MB", round(sum(p.stat().st_size for p in mp3) / 1e6, 1))
           print("site ok")
           PY
 
