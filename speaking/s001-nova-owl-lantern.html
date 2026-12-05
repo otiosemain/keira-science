@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Speaking Session 1 · Nova the Owl and the Sleepy Lantern</title>
+<style>
+:root{--pu:#6c3bd1;--pk:#ff4f9a;--tl:#0fae9f;--yl:#ffc933;--bg:#fff7e6;--ink:#2b2350;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(135deg,#6c3bd1,#ff4f9a 70%,#ffb347);color:#fff;padding:14px 18px 16px}
+header h1{margin:4px 0 2px;font-size:30px;line-height:1.15}
+header small{display:block;font-size:17px;opacity:.95}
+.back{color:#fff;font-size:16px;text-decoration:none;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 14px;display:inline-block}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{border:0;border-radius:999px;background:rgba(255,255,255,.28);color:#fff;font:700 17px inherit;font-family:inherit;min-width:44px;height:44px;padding:0 12px;cursor:pointer}
+.steps button.on{background:#fff;color:var(--pu)}
+.steps button.ok::after{content:" ✓"}
+#slow{border:0;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font:16px inherit;font-family:inherit;height:44px;padding:0 14px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.act{display:none}.act.on{display:block}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:0 0 14px;box-shadow:0 4px 0 rgba(108,59,209,.15),0 6px 16px rgba(0,0,0,.08)}
+h2{font-size:28px;line-height:1.2;margin:4px 0 8px;color:var(--pu)}
+h3{font-size:22px;margin:6px 0;color:var(--pk)}
+p{margin:8px 0}
+.scene{width:100%;height:auto;display:block;border-radius:16px;margin-bottom:8px;background:#201a45}
+.story{font-size:22px;line-height:1.55}
+button{font-family:inherit}
+.big{display:block;width:100%;border:0;border-radius:20px;padding:14px 18px;min-height:56px;font-size:22px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pk),#ff8a3d);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.big.teal{background:linear-gradient(135deg,var(--tl),#3bd1e0)}
+.big.purple{background:linear-gradient(135deg,var(--pu),#9a6bff)}
+.big[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.choice{flex:1 1 220px;border:3px solid #d9ccff;background:#faf7ff;border-radius:18px;padding:12px 14px;min-height:56px;font-size:20px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.choice:hover,.choice:focus{border-color:var(--pu);outline:none}
+.choice.sel{border-color:var(--pu);background:#ece3ff}
+.choice.good{border-color:#18a558;background:#e1f8ea}
+.choice.bad{border-color:#e08a1e;background:#fff1de}
+.hint{background:#fff7d6;border-left:6px solid var(--yl);border-radius:12px;padding:10px 12px;font-size:19px}
+.icon{font-size:26px;margin-right:6px}
+.sp{border:0;background:#ece3ff;border-radius:999px;min-width:48px;height:48px;font-size:22px;cursor:pointer;padding:0 14px}
+.sp.rec{background:#ff4f5e;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.fld{margin:12px 0}
+.fld label{display:block;font-weight:700;color:var(--pu);font-size:20px;margin-bottom:4px}
+.fld .sub{font-weight:400;color:#6b6490;font-size:17px;display:block}
+textarea{width:100%;font:inherit;font-size:20px;line-height:1.4;border:3px solid #d9ccff;border-radius:16px;padding:10px 12px;resize:vertical;min-height:84px;color:var(--ink);background:#fff}
+textarea:focus{outline:none;border-color:var(--pu)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:2px dashed var(--pk);background:#fff0f7;color:#a21f5c;border-radius:999px;padding:6px 12px;font-size:17px;min-height:44px;cursor:pointer}
+.chip:active{background:#ffd6e8}
+.tl{display:flex;gap:8px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.tl .msg{font-size:16px;color:#6b6490}
+.fb{margin-top:14px;border-radius:20px;background:#effaf7;border:3px solid #9fe3d8;padding:14px}
+.fb h3{color:var(--tl);margin:0 0 6px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stat{background:#fff;border-radius:14px;padding:6px 12px;font-size:17px;border:2px solid #cfeee9}
+.stat b{font-size:20px}
+.crit{list-style:none;padding:0;margin:8px 0}
+.crit li{padding:3px 0;font-size:19px}
+.praise{background:#e1f8ea;border-radius:14px;padding:10px 12px;margin:8px 0}
+.tip{background:#fff7d6;border-radius:14px;padding:10px 12px;margin:8px 0}
+.stars{font-size:28px;letter-spacing:2px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:16px;background:#ece3ff;color:var(--pu);margin:2px}
+.bar{height:16px;border-radius:9px;background:#eee;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tl),var(--yl))}
+.sumrow{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}.sumrow .nm{flex:1 1 150px;font-weight:700}.sumrow .bar{flex:2 1 150px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{background:#fff3c4;border:2px solid var(--yl);border-radius:16px;padding:6px 12px;font-size:19px}
+.coach{background:#f3eeff;border:3px solid #cdbbff;border-radius:20px;padding:14px;margin-top:12px}
+.coach textarea{min-height:200px;font-size:16px;font-family:Consolas,monospace}
+.nxt{margin-top:14px}
+.hidden{display:none!important}
+.no-tts .tts{display:none!important}.no-sr .mic{display:none!important}
+.board{max-width:340px;margin:8px auto;display:block}
+.star-anim{animation:tw 1.2s infinite}@keyframes tw{50%{opacity:.45}}
+.knight{transition:transform .8s ease}
+.glow{animation:gl 2s infinite}@keyframes gl{50%{opacity:.6}}
+@media(max-width:520px){body{font-size:19px}header h1{font-size:25px}h2{font-size:25px}.story{font-size:21px}.card{padding:13px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><!--ks--><script>/*ks-core*/(function(){var S="speaking",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="owl" viewBox="0 -24 100 124">
+  <polygon points="26,22 50,-22 74,22" fill="#2a2a7a"/><ellipse cx="50" cy="22" rx="30" ry="6" fill="#3a3a9a"/><polygon points="50,-6 53,2 61,2 55,7 57,15 50,10 43,15 45,7 39,2 47,2" fill="#ffd54a"/>
+  <ellipse cx="50" cy="62" rx="28" ry="32" fill="#b97a4a"/><ellipse cx="50" cy="70" rx="18" ry="22" fill="#f6dfb8"/>
+  <ellipse cx="50" cy="40" rx="30" ry="22" fill="#c98a56"/>
+  <ellipse cx="22" cy="66" rx="9" ry="22" fill="#9a6339" transform="rotate(14 22 66)"/><ellipse cx="78" cy="66" rx="9" ry="22" fill="#9a6339" transform="rotate(-14 78 66)"/>
+  <circle cx="38" cy="40" r="12" fill="#fff"/><circle cx="62" cy="40" r="12" fill="#fff"/>
+  <circle cx="39" cy="41" r="6" fill="#2b2350"/><circle cx="61" cy="41" r="6" fill="#2b2350"/><circle cx="41" cy="38" r="2" fill="#fff"/><circle cx="63" cy="38" r="2" fill="#fff"/>
+  <polygon points="45,50 55,50 50,60" fill="#ff9d2e"/>
+  <path d="M40 92 l-4 8 M44 92 l0 8 M60 92 l0 8 M64 92 l4 8" stroke="#ff9d2e" stroke-width="3" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="mouse" viewBox="0 0 100 80">
+  <path d="M82 60 q16 -2 14 -18" stroke="#e8a0b4" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="46" cy="52" rx="34" ry="24" fill="#bfc4d4"/><ellipse cx="42" cy="58" rx="20" ry="14" fill="#eef0f7"/>
+  <circle cx="18" cy="30" r="14" fill="#bfc4d4"/><circle cx="18" cy="30" r="8" fill="#f4a8c0"/>
+  <circle cx="40" cy="26" r="14" fill="#bfc4d4"/><circle cx="40" cy="26" r="8" fill="#f4a8c0"/>
+  <ellipse cx="22" cy="46" rx="22" ry="16" fill="#cdd1df"/>
+  <circle cx="16" cy="44" r="3.5" fill="#2b2350"/><circle cx="30" cy="44" r="3.5" fill="#2b2350"/><circle cx="3" cy="50" r="4" fill="#f27a9a"/>
+  <rect x="26" y="62" width="30" height="8" rx="4" fill="#e63e5c"/>
+  <rect x="6" y="2" width="44" height="7" rx="3" fill="#1c4f9c"/><circle cx="28" cy="2" r="2" fill="#ffd54a"/>
+ </symbol>
+ <symbol id="pip" viewBox="0 0 60 60">
+  <ellipse cx="14" cy="22" rx="12" ry="7" fill="#d8f4ff" opacity=".85" transform="rotate(-30 14 22)"/><ellipse cx="38" cy="14" rx="13" ry="7" fill="#d8f4ff" opacity=".85" transform="rotate(25 38 14)"/>
+  <ellipse cx="28" cy="34" rx="12" ry="9" fill="#5a4a3a"/><circle cx="20" cy="38" r="10" fill="#ffe66b"/><circle cx="20" cy="38" r="16" fill="#ffe66b" opacity=".25"/>
+  <circle cx="38" cy="30" r="3" fill="#fff"/><circle cx="39" cy="30" r="1.5" fill="#2b2350"/>
+ </symbol>
+ <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#bff6ff"/><stop offset="1" stop-color="#bff6ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1650"/><stop offset="1" stop-color="#6a3b9e"/></linearGradient>
+</defs></svg>
+
+<header>
+ <a class="back" href="./">← Speaking Corner</a>
+ <h1>🦉 Nova the Owl and the Sleepy Lantern</h1>
+ <small>Speaking Session 1 · about 12 minutes · 4 fun activities</small>
+ <div class="tools"><div class="steps" id="steps"></div><button id="slow" class="tts" type="button">🐢 Slow voice: off</button></div>
+</header>
+
+<main>
+<!-- ============ ACTIVITY 1: STORY ============ -->
+<section class="act on" id="act0">
+ <div class="card">
+  <h2>1 · Story time 📖</h2>
+  <p class="hint">Listen or read. Stop and <b>predict</b> what happens next. Then you will tell the story in your own words!</p>
+ </div>
+
+ <div class="card sub on" id="s0">
+  <svg class="scene" viewBox="0 0 400 220" role="img" aria-label="A little owl flies to a dark lantern at the top of a tall tower in a school castle at night">
+   <rect width="400" height="220" fill="url(#sky)"/>
+   <circle cx="330" cy="46" r="26" fill="#fff6c8"/><circle cx="340" cy="40" r="22" fill="#2a2470" opacity=".25"/>
+   <g fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="90" cy="60" r="1.5"/><circle cx="150" cy="22" r="2"/><circle cx="220" cy="48" r="1.6"/><circle cx="270" cy="20" r="2"/><circle cx="25" cy="100" r="1.5"/><circle cx="370" cy="110" r="1.8"/><circle cx="190" cy="90" r="1.3"/></g>
+   <g fill="#241a52"><rect x="60" y="130" width="280" height="90"/><rect x="40" y="110" width="40" height="110"/><polygon points="36,110 60,80 84,110"/><rect x="320" y="104" width="40" height="116"/><polygon points="316,104 340,72 364,104"/><rect x="170" y="50" width="60" height="170"/><polygon points="164,50 200,6 236,50"/></g>
+   <g fill="#ffd54a"><rect x="80" y="150" width="14" height="20" rx="6"/><rect x="120" y="150" width="14" height="20" rx="6"/><rect x="260" y="150" width="14" height="20" rx="6"/><rect x="300" y="150" width="14" height="20" rx="6"/><rect x="50" y="130" width="12" height="18" rx="5"/><rect x="330" y="126" width="12" height="18" rx="5"/></g>
+   <circle cx="200" cy="34" r="12" fill="#555a70"/><path d="M192 34 h16 M200 26 v16" stroke="#7a8098" stroke-width="2"/>
+   <text x="200" y="68" text-anchor="middle" font-size="12" fill="#c9c5ff" font-family="Arial">dark!</text>
+   <use href="#owl" x="95" y="30" width="62" height="76" transform="rotate(-12 126 68)"/>
+  </svg>
+  <p class="story" id="t0">At the Moonlight School for Clever Animals, a magic lantern glows at the top of the tallest tower. Its light helps the baby animals find their way home. But tonight the lantern is <b>dark</b>! Nova, a small brave owl, flies up to look. The lantern's glowing crystal is <b>gone</b>. In its place there is only a tiny note: <i>"To find the crystal, open the Chess Door."</i></p>
+  <div class="tl"><button class="sp tts" type="button" data-say="t0" aria-label="Read this part aloud">🔊</button><span class="msg tts">Tap to hear it</span></div>
+  <h3>⏸ Pause and predict</h3>
+  <p><b>What do you think Nova will do first?</b></p>
+  <div class="row" id="p1"></div>
+  <div id="p1more" class="hidden">
+   <div id="p1box"></div>
+   <button class="big purple nxt" type="button" data-go="s1">Continue the story ▶</button>
+  </div>
+ </div>
+
+ <div class="card sub hidden" id="s1">
+  <svg class="scene" viewBox="0 0 400 230" role="img" aria-label="A big door with a chessboard. A stone knight stands on the bottom-left square and a star glows on a square two up and one across. Nova the owl and Milo the mouse look at it.">
+   <rect width="400" height="230" fill="#2b2160"/>
+   <rect x="20" y="0" width="360" height="230" fill="#3a2d85"/>
+   <g fill="#fff" opacity=".7"><circle cx="40" cy="20" r="2"/><circle cx="360" cy="30" r="2"/><circle cx="330" cy="150" r="1.6"/></g>
+   <use href="#owl" x="26" y="120" width="70" height="86"/>
+   <use href="#mouse" x="104" y="170" width="64" height="52"/>
+   <text x="300" y="22" text-anchor="middle" fill="#ffe28a" font-size="15" font-family="Arial" font-weight="700">THE CHESS DOOR</text>
+   <g transform="translate(228 40)">
+    <rect x="-6" y="-6" width="148" height="148" rx="8" fill="#6b3f1d"/>
+    <g id="cells"></g>
+    <g class="star-anim" transform="translate(35 35)"><polygon points="18,2 22,13 34,13 24,20 28,32 18,25 8,32 12,20 2,13 14,13" fill="#ffd54a" stroke="#fff" stroke-width="1.5"/></g>
+    <g class="knight" id="kn" transform="translate(1 108)"><path d="M3 30 L3 26 Q3 16 10 12 L8 6 L12 0 L15 3 L20 -2 L22 4 Q31 9 31 22 L32 30 Z" fill="#f5f0ff" stroke="#5b4aa8" stroke-width="2"/><circle cx="14" cy="9" r="1.6" fill="#2b2350"/></g>
+   </g>
+  </svg>
+  <p class="story" id="t1">Nova asks her best friend Milo for help. Milo is tiny, but he is very clever. Together they find the Chess Door. A stone knight stands on the <b>bottom-left square</b>. A bright star shines <b>two squares up and one square across</b>. Milo says, "A knight never goes in a straight line. It moves in an <b>L-shape</b>: two steps one way, then one step sideways!"</p>
+  <div class="tl"><button class="sp tts" type="button" data-say="t1" aria-label="Read this part aloud">🔊</button><span class="msg tts">Tap to hear it</span></div>
+  <h3>🧩 Story puzzle</h3>
+  <p><b>Help Nova! Which move takes the knight to the star?</b></p>
+  <div class="row" id="pz"></div>
+  <div id="pzmsg" class="hint hidden"></div>
+  <button class="big purple nxt hidden" id="pzgo" type="button" data-go="s2">Continue the story ▶</button>
+ </div>
+
+ <div class="card sub hidden" id="s2">
+  <svg class="scene" viewBox="0 0 400 200" role="img" aria-label="A dark shadow with two shining eyes hides behind a big doorway">
+   <rect width="400" height="200" fill="#241a52"/>
+   <rect x="120" y="20" width="160" height="180" rx="70" fill="#0f0a2a"/>
+   <circle cx="180" cy="110" r="9" fill="#ffe66b" class="glow"/><circle cx="220" cy="110" r="9" fill="#ffe66b" class="glow"/>
+   <circle cx="180" cy="110" r="3" fill="#241a52"/><circle cx="220" cy="110" r="3" fill="#241a52"/>
+   <text x="200" y="165" text-anchor="middle" fill="#c9c5ff" font-size="20" font-family="Arial">Who is hiding there?</text>
+  </svg>
+  <p class="story" id="t2">Click! The Chess Door swings open. Inside the dark room, Nova and Milo see two tiny shining eyes. Someone is hiding behind the door, and the crystal glows softly beside it.</p>
+  <div class="tl"><button class="sp tts" type="button" data-say="t2" aria-label="Read this part aloud">🔊</button><span class="msg tts">Tap to hear it</span></div>
+  <h3>⏸ Pause and predict</h3>
+  <p><b>Who took the crystal, and why?</b></p>
+  <div class="row" id="p2"></div>
+  <div id="p2more" class="hidden">
+   <div class="hint" id="p2res"></div>
+   <button class="big purple nxt" type="button" data-go="s3">Find out what happens ▶</button>
+  </div>
+ </div>
+
+ <div class="card sub hidden" id="s3">
+  <svg class="scene" viewBox="0 0 400 230" role="img" aria-label="Nova the owl, Milo the mouse and a tiny glowing firefly named Pip stand beside a shining crystal">
+   <rect width="400" height="230" fill="#33266f"/>
+   <circle cx="200" cy="100" r="95" fill="url(#gl)" class="glow"/>
+   <polygon points="200,38 232,84 214,150 186,150 168,84" fill="#8fe9ff" stroke="#e6fbff" stroke-width="3"/>
+   <polygon points="200,38 232,84 200,92 168,84" fill="#c9f7ff"/>
+   <rect x="170" y="150" width="60" height="14" rx="6" fill="#6b3f1d"/>
+   <use href="#owl" x="40" y="110" width="84" height="104"/>
+   <use href="#mouse" x="130" y="168" width="64" height="52"/>
+   <use href="#pip" x="280" y="110" width="80" height="80"/>
+   <g fill="#fff" opacity=".8"><circle cx="30" cy="30" r="2"/><circle cx="370" cy="40" r="2"/><circle cx="340" cy="210" r="2"/></g>
+   <rect x="300" y="170" width="26" height="32" rx="6" fill="#bff6ff" opacity=".7" stroke="#fff"/><circle cx="313" cy="188" r="6" fill="#ffe66b"/>
+  </svg>
+  <p class="story" id="t3">It was Pip, a baby firefly! Pip was very scared of the dark, so he borrowed the crystal as a night-light. Nova was not angry. She was gentle and kind. She gave Pip a little glow-jar of his own, and Pip happily gave the crystal back. Then Nova and Milo carried it up the tower. The lantern shone brightly again, and every baby animal got home safely.</p>
+  <div class="tl"><button class="sp tts" type="button" data-say="t3" aria-label="Read this part aloud">🔊</button><span class="msg tts">Tap to hear it</span></div>
+  <button class="big purple nxt" type="button" data-go="s4">My turn to tell the story ▶</button>
+ </div>
+
+ <div class="card sub hidden" id="s4">
+  <h2>🎤 Tell the story back</h2>
+  <p>You are the storyteller now! Use <b>First, Next, Finally</b> to tell the story in order. Tap a starter to help you. You can <b>type</b> or press 🎤 and <b>speak</b>.</p>
+  <div id="rbox"></div>
+  <button class="big teal" type="button" data-check="story">✅ Check my story</button>
+  <div class="fb hidden" id="fb-story" aria-live="polite"></div>
+  <button class="big nxt hidden" type="button" data-next="1" id="nx-story">Next activity ▶</button>
+ </div>
+</section>
+
+<!-- ============ ACTIVITY 2: OPINION ============ -->
+<section class="act" id="act1">
+ <div class="card">
+  <h2>2 · Fun opinion 💭</h2>
+  <svg class="scene" viewBox="0 0 400 190" role="img" aria-label="A friendly green dragon on the left and a dog and a parrot talking on the right">
+   <rect width="400" height="190" fill="#bfe9ff"/><rect y="150" width="400" height="40" fill="#8fd18a"/>
+   <circle cx="350" cy="36" r="22" fill="#ffd54a"/>
+   <g transform="translate(40 40)"><ellipse cx="60" cy="90" rx="46" ry="38" fill="#3fbf6a"/><circle cx="96" cy="58" r="26" fill="#3fbf6a"/><polygon points="88,36 94,16 102,36" fill="#ffd54a"/><polygon points="102,38 112,20 114,42" fill="#ffd54a"/><circle cx="104" cy="56" r="5" fill="#fff"/><circle cx="105" cy="56" r="2.5" fill="#2b2350"/><ellipse cx="120" cy="66" rx="9" ry="6" fill="#2fa65a"/><polygon points="40,70 10,20 60,56" fill="#9fe3b0"/><path d="M128 64 q20 -8 26 6 q-14 2 -26 -6" fill="#ff7a2e"/><path d="M130 64 q12 -4 16 4" fill="#ffd54a"/></g>
+   <g transform="translate(236 70)"><ellipse cx="40" cy="70" rx="34" ry="26" fill="#d9a066"/><circle cx="60" cy="36" r="24" fill="#d9a066"/><ellipse cx="46" cy="26" rx="8" ry="16" fill="#a9703a"/><circle cx="68" cy="34" r="4" fill="#2b2350"/><ellipse cx="78" cy="44" rx="7" ry="5" fill="#2b2350"/></g>
+   <g transform="translate(330 60)"><ellipse cx="30" cy="50" rx="16" ry="26" fill="#e84b5b"/><circle cx="30" cy="22" r="14" fill="#e84b5b"/><polygon points="40,20 54,26 40,30" fill="#ffb02e"/><circle cx="34" cy="19" r="3" fill="#fff"/><circle cx="35" cy="19" r="1.5" fill="#2b2350"/><rect x="26" y="74" width="4" height="12" fill="#ffb02e"/></g>
+   <g fill="#fff" stroke="#b9a6ff" stroke-width="2"><rect x="222" y="14" width="120" height="34" rx="14"/><polygon points="250,48 262,48 252,62"/></g>
+   <text x="282" y="36" text-anchor="middle" font-size="16" fill="#2b2350" font-family="Arial" font-weight="700">Hello, Keira!</text>
+  </svg>
+  <p class="story"><b>Would you rather</b> have a <b>pet dragon 🐉</b> or be able to <b>talk to animals 🦜</b>?</p>
+  <p class="hint">There is no wrong answer! A good answer has <b>four parts: P-R-E-P</b> — <b>P</b>oint, <b>R</b>eason, <b>E</b>xample, <b>P</b>oint again.</p>
+  <div class="row" id="oc"></div>
+ </div>
+ <div class="card hidden" id="obox-card">
+  <h2>Build your answer</h2>
+  <div id="obox"></div>
+  <button class="big teal" type="button" data-check="opinion">✅ Check my answer</button>
+  <div class="fb hidden" id="fb-opinion" aria-live="polite"></div>
+  <button class="big nxt hidden" type="button" data-next="2" id="nx-opinion">Next activity ▶</button>
+ </div>
+</section>
+
+<!-- ============ ACTIVITY 3: STAR ============ -->
+<section class="act" id="act2">
+ <div class="card">
+  <h2>3 · Tell me about something you love ⭐</h2>
+  <svg class="scene" viewBox="0 0 400 170" role="img" aria-label="A bright stage with a spotlight and four big letters S, T, A, R">
+   <rect width="400" height="170" fill="#2b2160"/>
+   <polygon points="200,0 120,170 280,170" fill="#fff3b0" opacity=".28"/><ellipse cx="200" cy="162" rx="110" ry="10" fill="#ffd54a" opacity=".7"/>
+   <g font-family="Arial" font-weight="900" font-size="64" text-anchor="middle"><text x="90" y="110" fill="#ff4f9a">S</text><text x="160" y="110" fill="#ffc933">T</text><text x="235" y="110" fill="#3bd1e0">A</text><text x="310" y="110" fill="#7be08a">R</text></g>
+   <g fill="#fff" opacity=".8"><circle cx="30" cy="30" r="2"/><circle cx="370" cy="26" r="2"/><circle cx="340" cy="140" r="2"/><circle cx="50" cy="140" r="2"/></g>
+  </svg>
+  <p class="story">Panels love to hear a real story about <b>you</b>. The <b>STAR</b> frame helps: <b>S</b>ituation · <b>T</b>ask · <b>A</b>ction · <b>R</b>esult.</p>
+  <p><b>Pick one activity you love:</b></p>
+  <div class="row" id="ac"></div>
+ </div>
+ <div class="card hidden" id="sbox-card">
+  <h2>Your STAR story</h2>
+  <div id="sbox"></div>
+  <button class="big teal" type="button" data-check="star">✅ Check my story</button>
+  <div class="fb hidden" id="fb-star" aria-live="polite"></div>
+  <button class="big nxt hidden" type="button" data-next="3" id="nx-star">Next activity ▶</button>
+ </div>
+</section>
+
+<!-- ============ ACTIVITY 4: FEELINGS ============ -->
+<section class="act" id="act3">
+ <div class="card">
+  <h2>4 · Feelings sentence 💬</h2>
+  <p class="story">Good speakers say <b>how they felt</b> and <b>what they did</b>. Use this frame:</p>
+  <p class="hint" style="font-size:22px"><b>"I felt ______, so I ______."</b></p>
+  <p><b>Imagine this. Pick one:</b></p>
+  <div class="row" id="fc"></div>
+ </div>
+ <div class="card hidden" id="fbox-card">
+  <h2>Say how you felt</h2>
+  <p><b>Pick a feeling word</b> (stronger words sound more grown-up!):</p>
+  <div class="chips" id="fw"></div>
+  <div id="fbox"></div>
+  <button class="big teal" type="button" data-check="feel">✅ Check my sentence</button>
+  <div class="fb hidden" id="fb-feel" aria-live="polite"></div>
+  <button class="big nxt hidden" type="button" data-next="4" id="nx-feel">See my results 🎉</button>
+ </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="act" id="act4">
+ <div class="card" id="res"></div>
+ <div class="card coach">
+  <h2>📨 Send to Coach</h2>
+  <p>1. Tap the big button to <b>copy</b> your report.<br>2. Open your chat with your coach.<br>3. <b>Paste</b> it and send. (Computer: Ctrl+V · Phone: press and hold, then Paste.)</p>
+  <button class="big purple" type="button" id="copy">📋 Copy my report for my coach</button>
+  <p id="copymsg" class="hint hidden" aria-live="polite"></p>
+  <p style="font-size:17px">If copying does not work, tap inside the box below, select all and copy:</p>
+  <textarea id="report" readonly rows="10" aria-label="Report for my coach"></textarea>
+ </div>
+ <a class="big teal" style="text-align:center;text-decoration:none" href="./">🏠 Back to Speaking Corner</a>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+var SID='s001', TITLE='Nova the Owl and the Sleepy Lantern';
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function K(n){return 'ks:'+(window.KS_SUBJECT||'speaking')+':'+SID+':'+n}
+function KG(n){return 'ks:'+(window.KS_SUBJECT||'speaking')+':'+n}
+function jget(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+
+/* ---------- speech support ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(typeof SR!=='function')SR=null;
+var TTS=!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==='function';
+if(!TTS)document.body.classList.add('no-tts');
+if(!SR)document.body.classList.add('no-sr');
+var slow=false;try{slow=localStorage.getItem('ks:_speak-rate')==='slow'}catch(e){}
+function paintSlow(){$('#slow').textContent='🐢 Slow voice: '+(slow?'on':'off')}
+$('#slow').onclick=function(){slow=!slow;try{localStorage.setItem('ks:_speak-rate',slow?'slow':'fast')}catch(e){}paintSlow()};paintSlow();
+var flags={mic:false,listen:false};
+function say(text){
+  if(!TTS)return;
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(text).replace(/\s+/g,' ').replace(/_{2,}/g,' blank '));
+  u.lang='en-GB';u.rate=slow?0.7:0.92;var vs=speechSynthesis.getVoices()||[];
+  var v=vs.filter(function(x){return /^en[-_]GB/i.test(x.lang)})[0]||vs.filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;
+  speechSynthesis.speak(u);flags.listen=true;}catch(e){}
+}
+var curRec=null,curBtn=null;
+function stopRec(){try{if(curRec)curRec.stop()}catch(e){}}
+function mic(btn,ta,msg){
+  if(!SR)return;
+  if(curRec&&curBtn===btn){stopRec();return}
+  stopRec();
+  var rec;try{rec=new SR()}catch(e){msg.textContent='The microphone is not available here. You can type instead!';return}
+  rec.lang='en-US';rec.interimResults=true;rec.continuous=true;
+  var base=ta.value,fin='';
+  rec.onstart=function(){btn.classList.add('rec');btn.textContent='⏹';msg.textContent='Listening… speak clearly. Tap ⏹ when you finish.'};
+  rec.onresult=function(e){var itm='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript+' ';else itm+=r[0].transcript}
+    var sp=(base&&!/\s$/.test(base))?' ':'';ta.value=(base+sp+fin+itm).replace(/\s+/g,' ').replace(/^\s+/,'');ta.dispatchEvent(new Event('input'));flags.mic=true};
+  rec.onerror=function(e){msg.textContent=(e&&(e.error==='not-allowed'||e.error==='service-not-allowed'))?'Please allow the microphone, or type your answer.':'I could not hear that. Try again, or type it!'};
+  rec.onend=function(){btn.classList.remove('rec');btn.textContent='🎤';if(msg.textContent.indexOf('Listening')===0)msg.textContent='Nice! Check your words and fix any mistakes.';curRec=null;curBtn=null;persist()};
+  curRec=rec;curBtn=btn;try{rec.start()}catch(e){curRec=null;curBtn=null}
+}
+
+/* ---------- text analysis (rule-based) ---------- */
+var CONN=['because','so','however','first','firstly','next','then','finally','also','but','for example','for instance','after that','in conclusion','that is why',"that's why",'this is why','therefore','although','while','one reason','another reason','as a result','lastly','in the end','to sum up','at last','at first','in addition','even though','instead'];
+var ADJ='big small tiny huge little brave clever kind gentle shiny bright dark soft loud quiet happy sad proud nervous excited scared afraid worried angry calm cheerful curious friendly funny lovely beautiful amazing wonderful magical magic strong quick slow fast fluffy warm cold cool sweet delicious tasty exciting scary shy lonely lucky special important difficult easy hard fun interesting colourful colorful golden silver creative careful patient helpful smart wise sleepy tired thrilled delighted disappointed embarrassed relieved determined confident joyful glad cute adorable powerful mighty fierce tall young great fantastic awesome gorgeous graceful fearless honest polite energetic peaceful dangerous mysterious secret glowing sparkling super very really extremely so-so safe silly cosy cozy proud thankful grateful hopeful upset surprised shocked'.split(' ');
+var ADJSET={};ADJ.forEach(function(w){ADJSET[w]=1});
+var NOTADJ={finally:1,firefly:1,actually:1,usually:1,eventually:1,suddenly:1,probably:1,anyway:1,family:1,supply:1,reply:1,assembly:1,belly:1,jelly:1,butterfly:1,italy:1,july:1,only:1,early:1,daily:1,lonely:0,give:1,active:0};
+var BASIC={happy:1,sad:1,good:1,bad:1,nice:1,big:1,fun:1,so:1,very:1,really:1};
+function words(t){return (String(t).replace(/_{2,}/g,' ').match(/[A-Za-z][A-Za-z'’-]*/g)||[])}
+function sentences(t){
+  var clean=String(t).replace(/_{2,}/g,' ').trim();if(!clean)return [];
+  var parts=clean.split(/[.!?]+(?:\s+|$)/).map(function(s){return s.trim()}).filter(Boolean);
+  return parts;
+}
+function conns(t){
+  var low=' '+String(t).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ')+' ',out=[];
+  CONN.forEach(function(c){if(low.indexOf(' '+c+' ')>-1)out.push(c)});
+  if(out.indexOf('first')>-1&&out.indexOf('firstly')>-1)out.splice(out.indexOf('firstly'),1);
+  return out;
+}
+function describers(t){
+  var seen={},out=[];words(t).forEach(function(w){var l=w.toLowerCase().replace(/[’]/g,"'");
+    var ok=ADJSET[l]||(l.length>=6&&!NOTADJ[l]&&/(ful|ous|ive|ly)$/.test(l)&&!/^(give|alive)$/.test(l));
+    if(ok&&!seen[l]){seen[l]=1;out.push(l)}});
+  return out;
+}
+var CFG={
+ story:{minW:30,minS:3,minC:3,minD:2,
+  open:/^(first|one day|at first|in the beginning|at the start|once)\b/i,close:/\b(finally|in the end|at last|lastly|happily ever|the end)\b/i,
+  tipStruct:"Tell it in order: begin with “First,” then “Next,” and end with “Finally,”.",goodStruct:"You told the story in order — a clear beginning and a clear ending!",startLab:"Clear start (First…)",endLab:"Clear ending (Finally…)"},
+ opinion:{minW:40,minS:4,minC:2,minD:2,
+  open:/\b(i would (?:rather |much rather )?(?:choose|pick|have|like)|i'd (?:rather|choose|pick)|i think|i believe|in my opinion|my choice|i prefer|to me)\b/i,
+  close:/\b(that is why|that's why|this is why|in conclusion|to sum up|therefore|so,? (?:my|i)|that is the reason|for these reasons|i would still|i will always|so i)\b/i,
+  tipStruct:"Start with your point (“I would choose…”) and finish by saying it again (“That is why I would choose…”).",goodStruct:"You started with a clear point and finished with a clear ending — panel-ready!",startLab:"Clear point at the start",endLab:"Point again at the end"},
+ star:{minW:45,minS:4,minC:2,minD:2,
+  open:/\b(i (?:love|enjoy|do|play|practi[sc]e|sing|paint|dance|like|take part|am in|am a member|go|have been|started|joined)|my (?:favou?rite|hobby))\b/i,
+  close:/\b(i felt|i learn(?:t|ed)|i am proud|i was proud|i'm proud|that is why|so now|now i|it taught|this taught|i improved|i got better|i achieved|i won|in the end|finally|this made me|i will|that is how)\b/i,
+  tipStruct:"Try to fill all four boxes: Situation, Task, Action and Result. The Result box is where you shine!",goodStruct:"All four STAR parts are there — Situation, Task, Action and Result!",startLab:"Clear start (what you do)",endLab:"Clear ending (result / feeling)"},
+ feel:{minW:10,minS:1,minC:1,minD:1,
+  open:/^\s*i felt\b/i,close:/\bso i\b/i,
+  tipStruct:"Build it like this: “I felt ______, so I ______.”",goodStruct:"You used the frame perfectly: “I felt…, so I…”.",startLab:"Starts with “I felt…”",endLab:"Says what you did (“so I…”)"}
+};
+function analyse(kind,text,extra){
+  var c=CFG[kind],w=words(text),s=sentences(text),full=s.filter(function(x){return words(x).length>=4}),cn=conns(text),ds=describers(text);
+  if(kind==='feel'){FEEL.forEach(function(f){if(new RegExp('\\b'+f+'\\b','i').test(text)&&ds.indexOf(f)<0)ds.push(f)})}
+  if(kind==='feel')ds=ds.filter(function(x){return !BASIC[x]});
+  var start=s.length?c.open.test(s[0].trim()+' '):false;
+  var end=s.length?c.close.test(s[s.length-1]):false;
+  var struct=start&&end;
+  if(kind==='story'){var t=text.toLowerCase();struct=/\bfirst\b/.test(t)&&/\bnext\b/.test(t)&&/\bfinally\b/.test(t);start=/\bfirst\b/.test(t);end=/\bfinally\b/.test(t)}
+  if(kind==='star'){var bx=extra&&extra.boxes||[];struct=bx.length>=4&&bx.every(function(b){return words(b).length>=4});start=words(bx[0]||'').length>=4;end=words(bx[3]||'').length>=4&&c.close.test(bx[3]||'')||end}
+  if(kind==='feel'){struct=/\bi felt\s+\w+/i.test(text)&&/\bso i\b/i.test(text)}
+  var blanks=/_{2,}/.test(text);
+  var crit=[
+   {k:'len',ok:w.length>=c.minW,label:'Enough words ('+w.length+', aim for '+c.minW+'+)',tip:'Add one more detail so your answer reaches about '+c.minW+' words.'},
+   {k:'sent',ok:full.length>=c.minS,label:'Full sentences ('+full.length+', aim for '+c.minS+'+)',tip:'Try to say it in at least '+c.minS+' full sentences. One idea in each sentence, with a full stop at the end.'},
+   {k:'conn',ok:cn.length>=c.minC,label:'Linking words ('+(cn.length?cn.join(', '):'none yet')+')',tip:kind==='feel'?'Add “because” to explain your feeling: “I felt proud because I practised hard.”':'Join your ideas with linking words like “because”, “so” or “for example”.'},
+   {k:'struct',ok:struct,label:(kind==='story'?'First–Next–Finally in order':kind==='star'?'All 4 STAR parts':kind==='feel'?'“I felt…, so I…” frame':'Clear point at start and end'),tip:c.tipStruct},
+   {k:'desc',ok:ds.length>=c.minD,label:'Describing words ('+(ds.length?ds.slice(0,4).join(', '):'none yet')+')',tip:kind==='feel'?'Try a stronger feeling word, like “thrilled”, “nervous” or “relieved”, instead of “happy” or “sad”.':'Add a describing word, like “tiny”, “brave” or “exciting”, to paint a picture for the listener.'}
+  ];
+  var okN=crit.filter(function(x){return x.ok}).length;
+  var praise=[];
+  if(struct)praise.push(c.goodStruct);
+  if(cn.length>=2)praise.push('Great linking words: '+cn.slice(0,4).map(function(x){return '“'+x+'”'}).join(', ')+'. They make your ideas easy to follow.');
+  else if(cn.length===1)praise.push('Nice use of “'+cn[0]+'” to link your ideas.');
+  if(ds.length)praise.push('Lovely describing word'+(ds.length>1?'s':'')+': '+ds.slice(0,3).map(function(x){return '“'+x+'”'}).join(', ')+'.');
+  if(kind==='feel'){var strong=FEEL.filter(function(f){return !BASIC[f]&&new RegExp('\\b'+f+'\\b','i').test(text)});if(strong.length)praise.unshift('“'+strong[0]+'” is a strong feeling word — much more interesting than “happy” or “sad”!')}
+  if(w.length>=c.minW)praise.push('You said '+w.length+' words — a good, full answer!');
+  if(!praise.length)praise.push('Thank you for trying! Every answer makes your English stronger.');
+  var tip=null;
+  if(blanks)tip='Replace the ______ blanks with your own words, then check again.';
+  else{var order=['struct','conn','desc','sent','len'];for(var i=0;i<order.length;i++){var cr=crit.filter(function(x){return x.k===order[i]})[0];if(!cr.ok){tip=cr.tip;break}}}
+  if(!tip)tip='Next challenge: say your answer out loud again, smiling, without looking at the screen!';
+  return {words:w.length,sents:full.length,conns:cn,desc:ds,start:start,end:end,startLab:c.startLab,endLab:c.endLab,crit:crit,score:okN,pct:Math.round(okN*20),praise:praise.slice(0,2),tip:tip};
+}
+var FEEL='thrilled nervous proud disappointed embarrassed surprised relieved determined excited worried delighted sad happy scared calm lonely angry upset curious shy grateful confident anxious brave'.split(' ');
+
+/* ---------- state ---------- */
+var LOAD=Date.now()+'-'+Math.floor(Math.random()*1e6);
+var ST={choices:{p1:null,p2:null,pz:null,op:null,ac:null,fs:null,fw:null},tries:0,solved:false,boxes:{},done:{},res:{},t0:Date.now()};
+var KEYMAP={story:'a1',opinion:'a2',star:'a3',feel:'a4'};
+var savedBy={};['story','opinion','star','feel'].forEach(function(k){savedBy[k]=jget(K(KEYMAP[k]),null)});
+
+function persist(){
+  /* one key per activity: ks:speaking:s001:a1..a4 (newest wins when synced) */
+  var a={story:['p1','p2','pz'],opinion:['op'],star:['ac'],feel:['fs','fw']};
+  Object.keys(KEYMAP).forEach(function(kind){
+    var ids=BOXIDS[kind]||[],b={};ids.forEach(function(id){var t=BOX[id];if(t)b[id]=t.value});
+    var ch={};(a[kind]||[]).forEach(function(c){ch[c]=ST.choices[c]});
+    var any=ids.some(function(id){return b[id]})||Object.keys(ch).some(function(c){return ch[c]!=null});
+    if(!any&&!ST.done[kind])return;
+    var prev=jget(K(KEYMAP[kind]),{});
+    var o={b:b,c:ch,done:!!ST.done[kind],r:ST.res[kind]?{score:ST.res[kind].pct,words:ST.res[kind].words,sents:ST.res[kind].sents,conns:ST.res[kind].conns,desc:ST.res[kind].desc}:(prev.r||null),ts:Date.now()};
+    if(kind==='story'){o.tries=ST.tries;o.solved=ST.solved}
+    if(JSON.stringify(Object.assign({},o,{ts:0}))!==JSON.stringify(Object.assign({},prev,{ts:0})))jset(K(KEYMAP[kind]),o);
+  });
+}
+function markDay(){var d=jget(KG('days-read'),{});var t=today();if(!d[t]){d[t]=true;jset(KG('days-read'),d)}}
+
+/* ---------- builders ---------- */
+var BOX={},BOXIDS={story:[],opinion:[],star:[],feel:[]};
+function insertAt(ta,txt){
+  var v=ta.value;
+  if(!v.trim()){ta.value=txt}else{
+    var s=ta.selectionStart,e=ta.selectionEnd;
+    if(typeof s==='number'&&document.activeElement===ta&&s<v.length){ta.value=v.slice(0,s)+(/\s$/.test(v.slice(0,s))||/^[,.]/.test(txt)?'':' ')+txt+v.slice(e)}
+    else ta.value=v.replace(/\s+$/,'')+(/^[,.]/.test(txt)?'':' ')+txt;
+  }
+  ta.focus();ta.dispatchEvent(new Event('input'));
+  var p=ta.value.indexOf('___');if(p>-1&&ta.setSelectionRange){try{ta.setSelectionRange(p,p+3)}catch(e){}}
+}
+function makeBox(host,kind,id,label,sub,chips,rows,ph){
+  var d=document.createElement('div');d.className='fld';
+  d.innerHTML='<label for="t_'+id+'">'+label+(sub?'<span class="sub">'+sub+'</span>':'')+'</label><textarea id="t_'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||'Type here, or press 🎤 and speak…')+'" autocapitalize="sentences" spellcheck="true"></textarea>'+
+   '<div class="chips"></div><div class="tl"><button type="button" class="sp mic" title="Speak your answer" aria-label="Speak your answer">🎤</button><button type="button" class="sp tts" title="Hear my answer" aria-label="Hear my answer read aloud">🔊</button><span class="msg"></span></div>';
+  host.appendChild(d);
+  var ta=$('textarea',d),cb=$('.chips',d),msg=$('.msg',d);
+  BOX[id]=ta;BOXIDS[kind].push(id);
+  function fill(){cb.innerHTML='';chips().forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.onclick=function(){insertAt(ta,c)};cb.appendChild(b)})}
+  d.fill=fill;fill();
+  $('.mic',d).onclick=function(){mic(this,ta,msg)};
+  $('.tts',d).onclick=function(){if(ta.value.trim())say(ta.value);else msg.textContent='Write or say something first, then I can read it to you!'};
+  ta.addEventListener('input',function(){if(msg.textContent&&msg.textContent.indexOf('Listening')!==0)msg.textContent='';persistSoon()});
+  return d;
+}
+var pt=null;function persistSoon(){clearTimeout(pt);pt=setTimeout(persist,500)}
+function choices(host,list,key,onPick){
+  host.innerHTML='';
+  list.forEach(function(o,i){
+    var b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML=o.t;b.dataset.v=o.v;
+    b.onclick=function(){onPick(o,b)};host.appendChild(b);
+  });
+}
+function mark(host,v,cls){$$('.choice',host).forEach(function(b){b.classList.remove('sel','good','bad');if(b.dataset.v===v)b.classList.add(cls||'sel')})}
+
+/* ---------- ACTIVITY 1 ---------- */
+var P1=[{v:'friends',t:'🤝 Ask a friend for help'},{v:'door',t:'🚪 Fly straight to the Chess Door'},{v:'sleep',t:'😴 Go back to sleep'}];
+var P2=[{v:'fox',t:'🦊 A sneaky fox took it to be naughty'},{v:'firefly',t:'✨ A scared baby firefly borrowed it'},{v:'wind',t:'💨 The wind blew it away'}];
+var P2TXT={fox:'Good thinking! But it was not a fox…',firefly:'Wow, you guessed it! Great detective work!',wind:'Interesting idea! But the real answer is a surprise…'};
+var PZ=[{v:'a',t:'⬆️ Up 2 squares, then 1 square right (an L-shape)',ok:true},{v:'b',t:'↗️ Up 1 square and 1 square right (diagonal)'},{v:'c',t:'⬆️ Up 3 squares in a straight line'}];
+(function buildCells(){var g=$('#cells'),h='';for(var r=0;r<4;r++)for(var c=0;c<4;c++){h+='<rect x="'+(c*35)+'" y="'+(r*35)+'" width="35" height="35" fill="'+((r+c)%2?'#5b3a1a':'#f3dfb8')+'"/>'}
+  h+='<g font-size="9" font-family="Arial" fill="#ffe28a"><text x="12" y="150">a</text><text x="47" y="150">b</text><text x="82" y="150">c</text><text x="117" y="150">d</text><text x="-5" y="126">1</text><text x="-5" y="91">2</text><text x="-5" y="56">3</text><text x="-5" y="21">4</text></g>';
+  g.innerHTML=h})();
+choices($('#p1'),P1,'p1',function(o){ST.choices.p1=o.v;mark($('#p1'),o.v);$('#p1more').classList.remove('hidden');persist()});
+makeBox($('#p1box'),'story','p1why','Because… (optional)','Tell why you think so. One sentence is enough!',function(){return ['I think Nova will','because','I believe this because']},2,'I think Nova will … because …');
+choices($('#pz'),PZ,'pz',function(o,b){
+  ST.tries++;var m=$('#pzmsg');m.classList.remove('hidden');
+  if(o.ok){ST.choices.pz=o.v;ST.solved=true;mark($('#pz'),o.v,'good');
+    $('#kn').setAttribute('transform','translate(36 38)');
+    m.textContent='🎉 Yes! The knight jumps up 2 and across 1. Click! The Chess Door opens. Milo squeaks, "Brilliant! You are a clever puzzle solver!"';
+    $('#pzgo').classList.remove('hidden');persist();
+  }else{b.classList.add('bad');m.textContent=o.v==='b'?'Hmm, close! A knight never moves diagonally. Remember the L-shape: 2 steps one way, then 1 step sideways. Try again!':'Not quite. A knight does not go in a straight line. It makes an L-shape: 2 steps, then 1 step sideways. Try again!'}
+});
+choices($('#p2'),P2,'p2',function(o){ST.choices.p2=o.v;mark($('#p2'),o.v);$('#p2res').textContent=P2TXT[o.v];$('#p2more').classList.remove('hidden');persist()});
+makeBox($('#rbox'),'story','r1','First,','Where was the lantern, and what was missing?',function(){return ['First, the magic lantern was dark because','First, Nova the owl saw that','The crystal was gone, so']},3);
+makeBox($('#rbox'),'story','r2','Next,','What did Nova and Milo do? What was the puzzle?',function(){return ['Next, Nova asked her friend Milo','They opened the Chess Door by','The knight moved in an L-shape, so']},3);
+makeBox($('#rbox'),'story','r3','Finally,','Who took the crystal, why, and how did Nova solve the problem?',function(){return ['Finally, they found Pip, a baby firefly, who','Nova was kind, so she','In the end, the lantern']},3);
+$$('#act0 [data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+function go(id){$$('#act0 .sub').forEach(function(s){s.classList.add('hidden')});$('#'+id).classList.remove('hidden');window.scrollTo(0,0);if(id==='s3')ST.choices.p2=ST.choices.p2||null}
+
+/* ---------- ACTIVITY 2 ---------- */
+var OC=[{v:'dragon',t:'🐉 A pet dragon'},{v:'animals',t:'🦜 Talk to animals'}];
+var OCN={dragon:'a pet dragon',animals:'the power to talk to animals'};
+choices($('#oc'),OC,'op',function(o){setOp(o.v);persist()});
+function setOp(v){ST.choices.op=v;mark($('#oc'),v);$('#obox-card').classList.remove('hidden');$$('#obox .fld').forEach(function(d){d.fill()})}
+function opn(){return OCN[ST.choices.op]||'my choice'}
+makeBox($('#obox'),'opinion','o1','P — Point','Say what you choose.',function(){return ['I would choose '+opn()+'.','In my opinion, '+opn()+' is better.']},2);
+makeBox($('#obox'),'opinion','o2','R — Reason','Say why. Use “because”.',function(){return ['This is because','The main reason is that','I think this because']},3);
+makeBox($('#obox'),'opinion','o3','E — Example','Give a real or imaginary example.',function(){return ['For example,','For instance, if I had '+opn()+', I would','Imagine that']},3);
+makeBox($('#obox'),'opinion','o4','P — Point again','Finish by saying your point again.',function(){return ['That is why I would choose '+opn()+'.','So, my answer is '+opn()+'.','In conclusion,']},2);
+
+/* ---------- ACTIVITY 3 ---------- */
+var ACTS=[['piano','🎹 Piano'],['gymnastics','🤸 Gymnastics'],['cheer','📣 NOVA cheerleading'],['singing','🎤 Singing'],['art','🎨 Global Art painting'],['math','🧮 Mental math'],['games','📱 Phone games']];
+var ACN={piano:'playing the piano',gymnastics:'gymnastics',cheer:'NOVA cheerleading',singing:'singing',art:'painting for Global Art',math:'mental math',games:'phone games'};
+choices($('#ac'),ACTS.map(function(a){return {v:a[0],t:a[1]}}),'ac',function(o){setAc(o.v);persist()});
+function setAc(v){ST.choices.ac=v;mark($('#ac'),v);$('#sbox-card').classList.remove('hidden');$$('#sbox .fld').forEach(function(d){d.fill()})}
+function acn(){return ACN[ST.choices.ac]||'this activity'}
+makeBox($('#sbox'),'star','s1','S — Situation','What is it? Where and when do you do it?',function(){return ['I love '+acn()+' because','I do '+acn()+' at ______ every ______.','It is my favourite activity because']},3);
+makeBox($('#sbox'),'star','s2','T — Task','What was your goal or challenge?',function(){return ['My goal was to','The hardest part was','I wanted to get better at']},3);
+makeBox($('#sbox'),'star','s3','A — Action','What did you do? Use First, Then, After that.',function(){return ['First, I','Then, I practised by','After that, I']},3);
+makeBox($('#sbox'),'star','s4','R — Result','What happened? How did you feel? What did you learn?',function(){return ['In the end,','I felt ______ because','I learnt that','That is why I love '+acn()+'.']},3);
+
+/* ---------- ACTIVITY 4 ---------- */
+var FS=[{v:'music',t:'🎵 Your music stopped in the middle of a show!'},{v:'win',t:'🏆 Your team just won a big round!'},{v:'new',t:'👧 A new girl is sitting alone in your class.'}];
+choices($('#fc'),FS,'fs',function(o){setFs(o.v);persist()});
+function setFs(v){ST.choices.fs=v;mark($('#fc'),v);$('#fbox-card').classList.remove('hidden')}
+var fwh=$('#fw');['thrilled','nervous','proud','disappointed','embarrassed','surprised','relieved','determined'].forEach(function(w){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=w;b.onclick=function(){ST.choices.fw=w;var ta=BOX.f1;if(/I felt _{2,}/.test(ta.value)){ta.value=ta.value.replace(/(I felt )_{2,}/,'$1'+w);ta.dispatchEvent(new Event('input'))}else insertAt(ta,w)};fwh.appendChild(b)});
+makeBox($('#fbox'),'feel','f1','Your sentence','Use: I felt ______, so I ______. Then add “because…”.',function(){return ['I felt ______, so I ______.',', so I',', because','I felt']},3);
+
+/* ---------- checking + feedback ---------- */
+function textOf(kind){return BOXIDS[kind].filter(function(id){return !/^p1why$/.test(id)}).map(function(id){return BOX[id].value.trim()}).filter(Boolean).join(' ')}
+function renderFB(kind,r,quiet){
+  var host=$('#fb-'+kind),st='';for(var i=0;i<5;i++)st+=i<r.score?'⭐':'☆';
+  host.innerHTML='<h3>🔎 Your feedback</h3><div class="stars" aria-label="'+r.score+' out of 5 stars">'+st+'</div>'+
+   '<div class="stats"><span class="stat"><b>'+r.words+'</b> words</span><span class="stat"><b>'+r.sents+'</b> full sentences</span><span class="stat"><b>'+r.conns.length+'</b> linking words</span><span class="stat"><b>'+r.desc.length+'</b> describing words</span></div>'+
+   '<ul class="crit">'+r.crit.map(function(c){return '<li>'+(c.ok?'✅':'⬜')+' '+esc(c.label)+'</li>'}).join('')+'<li>'+(r.start?'✅':'⬜')+' '+esc(r.startLab)+'</li><li>'+(r.end?'✅':'⬜')+' '+esc(r.endLab)+'</li></ul>'+
+   r.praise.map(function(p){return '<div class="praise">🌟 '+esc(p)+'</div>'}).join('')+'<div class="tip">💡 <b>Next step:</b> '+esc(r.tip)+'</div>'+
+   '<p style="font-size:17px">You can change your words and press the check button again!</p>';
+  host.classList.remove('hidden');$('#nx-'+kind).classList.remove('hidden');
+  if(!quiet)host.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function check(kind){
+  var txt=textOf(kind);
+  if(words(txt).length<3){var h=$('#fb-'+kind);h.innerHTML='<h3>🙂 Let’s try a bit more</h3><p>Write or say a little more first. Tap a starter to help you!</p>';h.classList.remove('hidden');return}
+  var extra=kind==='star'?{boxes:BOXIDS.star.map(function(id){return BOX[id].value})}:null;
+  var r=analyse(kind,txt,extra);ST.res[kind]=r;ST.done[kind]=true;
+  markDay();persist();renderFB(kind,r);paintSteps();
+}
+$$('[data-check]').forEach(function(b){b.onclick=function(){check(b.dataset.check)}});
+$$('[data-next]').forEach(function(b){b.onclick=function(){show(+b.dataset.next)}});
+
+/* ---------- read-aloud buttons for story ---------- */
+$$('[data-say]').forEach(function(b){b.onclick=function(){say($('#'+b.dataset.say).textContent)}});
+
+/* ---------- navigation ---------- */
+var ACTN=['Story','Opinion','My story','Feelings','Results'];
+var cur=0;
+function paintSteps(){
+  var h=$('#steps');h.innerHTML='';
+  ['story','opinion','star','feel'].concat(['res']).forEach(function(k,i){
+    var b=document.createElement('button');b.type='button';b.textContent=(i+1)+(i===4?'🎉':'');b.title=ACTN[i];b.setAttribute('aria-label',ACTN[i]);
+    if(i===cur)b.classList.add('on');if(ST.done[k])b.classList.add('ok');
+    b.onclick=function(){show(i)};h.appendChild(b);
+  });
+}
+function show(i){
+  stopRec();try{if(TTS)speechSynthesis.cancel()}catch(e){}
+  cur=i;$$('.act').forEach(function(a,j){a.classList.toggle('on',j===i)});
+  if(i===4)results();
+  paintSteps();window.scrollTo(0,0);
+}
+
+/* ---------- results, badges, coach report ---------- */
+function stars(n){var s='';for(var i=0;i<5;i++)s+=i<n?'⭐':'☆';return s}
+var NAMES={story:'Story retell',opinion:'Fun opinion (P-R-E-P)',star:'My activity (STAR)',feel:'Feelings sentence'};
+function results(){
+  var kinds=['story','opinion','star','feel'],doneN=kinds.filter(function(k){return ST.done[k]}).length;
+  var total=Math.round(kinds.reduce(function(a,k){return a+(ST.res[k]?ST.res[k].pct:0)},0)/4);
+  var el=$('#res'),h='<h2>🎉 Your results</h2>';
+  if(!doneN){h+='<p>You have not checked any answers yet. Go back to an activity and press “Check”!</p>';el.innerHTML=h;$('#report').value='';return}
+  h+='<p class="story"><b>Session score: '+total+'%</b> · '+doneN+' of 4 activities done</p><div class="bar"><i style="width:'+total+'%"></i></div>';
+  kinds.forEach(function(k){var r=ST.res[k];h+='<div class="sumrow"><span class="nm">'+NAMES[k]+'</span><span class="stars">'+(r?stars(r.score):'–')+'</span></div>'});
+  var b=badges(total);
+  h+='<h3>🏅 Badges you earned today</h3><div class="badges">'+(b.length?b.map(function(x){return '<span class="badge">'+x[1]+'</span>'}).join(''):'<span class="pill">Finish all 4 activities to earn badges!</span>')+'</div>';
+  if(doneN<4)h+='<p class="hint">Tip: finish the other activities too, then come back here for your full report.</p>';
+  el.innerHTML=h;
+  record(total,doneN,b);
+  $('#report').value=report(total,doneN,b);
+  ST.done.res=true;
+}
+function badges(total){
+  var b=[],r=ST.res,all=['story','opinion','star','feel'].every(function(k){return ST.done[k]});
+  if(all)b.push(['first','⭐ First Session']);
+  if(flags.mic||jget(KG('badges-read'),{}).brave)b.push(['brave','🎤 Brave Voice']);
+  if(flags.listen||jget(KG('badges-read'),{}).listener)b.push(['listener','🔊 Good Listener']);
+  if(ST.solved)b.push(['detective','🧩 Puzzle Solver']);
+  if(r.opinion&&r.opinion.pct>=80)b.push(['structure','🧱 Structure Star']);
+  if(r.star&&r.star.pct>=80)b.push(['star','🌟 STAR Shine']);
+  if(r.feel&&r.feel.pct>=80)b.push(['feelings','💬 Feelings Pro']);
+  if(all&&total>=90)b.push(['perfect','🏆 Super Speaker']);
+  return b;
+}
+function record(total,doneN,b){
+  var bd=jget(KG('badges-read'),{}),ch=false;b.forEach(function(x){if(!bd[x[0]]){bd[x[0]]=true;ch=true}});if(ch)jset(KG('badges-read'),bd);
+  markDay();
+  var runs=jget(K('runs-quiz'),[]).filter(function(x){return x.id!==LOAD});
+  runs.push({ts:Date.now(),d:today(),p:total,n:4,s:doneN,id:LOAD});
+  jset(K('runs-quiz'),runs);
+}
+function report(total,doneN,b){
+  var mins=Math.max(1,Math.round((Date.now()-ST.t0)/60000));
+  var L=['KEIRA SPEAKING REPORT','Session: '+SID+' · '+TITLE,'Date: '+today()+' · about '+mins+' min on the page','Session score: '+total+'% ('+doneN+'/4 activities checked)','Used the microphone: '+(flags.mic?'yes':'no')+' · Used read-aloud: '+(flags.listen?'yes':'no'),''];
+  var pn={friends:'Ask a friend for help',door:'Fly straight to the Chess Door',sleep:'Go back to sleep'},qn={fox:'A sneaky fox',firefly:'A scared baby firefly',wind:'The wind'};
+  L.push('1) STORY — Nova the Owl');
+  L.push('Prediction 1 (what will Nova do?): '+(pn[ST.choices.p1]||'(skipped)')+(BOX.p1why.value.trim()?' — "'+BOX.p1why.value.trim()+'"':''));
+  L.push('Puzzle (knight L-move): '+(ST.solved?'solved':'not solved')+' after '+ST.tries+' '+(ST.tries===1?'try':'tries'));
+  L.push('Prediction 2 (who took the crystal?): '+(qn[ST.choices.p2]||'(skipped)'));
+  var kinds=['story','opinion','star','feel'];
+  kinds.forEach(function(k,i){
+    var r=ST.res[k];
+    if(k!=='story')L.push('',(i+1)+') '+NAMES[k].toUpperCase()+(k==='opinion'?' — '+opn():k==='star'?' — '+acn():''));
+    if(k==='feel')L.push('Situation: '+({music:'music stopped in the middle of a show',win:'team won a big round',new:'new girl sitting alone'}[ST.choices.fs]||'(skipped)'));
+    BOXIDS[k].forEach(function(id){if(id==='p1why')return;var t=BOX[id].value.trim();if(t)L.push((LAB[id]||id)+': "'+t.replace(/\s+/g,' ')+'"')});
+    L.push(r?('Auto-score: '+r.score+'/5 · '+r.words+' words · '+r.sents+' full sentences · linking words: '+(r.conns.join(', ')||'none')+' · describing words: '+(r.desc.join(', ')||'none')):'Auto-score: not done yet');
+    if(r)L.push('Next-step tip given: '+r.tip);
+  });
+  L.push('','Badges today: '+(b.length?b.map(function(x){return x[1]}).join(', '):'none yet'));
+  return L.join('\n');
+}
+var LAB={r1:'First',r2:'Next',r3:'Finally',o1:'Point',o2:'Reason',o3:'Example',o4:'Point again',s1:'Situation',s2:'Task',s3:'Action',s4:'Result',f1:'Sentence'};
+$('#copy').onclick=function(){
+  var ta=$('#report'),msg=$('#copymsg');msg.classList.remove('hidden');
+  if(!ta.value){msg.textContent='Finish at least one activity first!';return}
+  function ok(){msg.textContent='✅ Copied! Now open your chat with your coach and paste it (Ctrl+V on a computer, or press and hold → Paste on a phone).'}
+  function fallback(){try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);var r=document.execCommand('copy');if(r)ok();else msg.textContent='Please tap the box below, select all, and copy it yourself. Then paste it to your coach.'}catch(e){msg.textContent='Please tap the box below, select all, and copy it yourself. Then paste it to your coach.'}}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){navigator.clipboard.writeText(ta.value).then(ok,fallback)}else fallback();
+};
+$('#report').addEventListener('focus',function(){this.select()});
+
+/* ---------- restore saved answers ---------- */
+(function restore(){
+  var any=false;
+  Object.keys(KEYMAP).forEach(function(kind){
+    var o=savedBy[kind];if(!o)return;any=true;
+    var c=o.c||{};Object.keys(c).forEach(function(k){ST.choices[k]=c[k]});
+    if(kind==='story'){ST.tries=o.tries||0;ST.solved=!!o.solved}
+  });
+  if(ST.choices.p1){mark($('#p1'),ST.choices.p1);$('#p1more').classList.remove('hidden')}
+  if(ST.choices.op)setOp(ST.choices.op);if(ST.choices.ac)setAc(ST.choices.ac);if(ST.choices.fs)setFs(ST.choices.fs);
+  Object.keys(KEYMAP).forEach(function(kind){
+    var o=savedBy[kind];if(!o)return;
+    Object.keys(o.b||{}).forEach(function(id){if(BOX[id])BOX[id].value=o.b[id]});
+    if(o.done){var txt=textOf(kind);if(words(txt).length>=3){ST.done[kind]=true;var extra=kind==='star'?{boxes:BOXIDS.star.map(function(id){return BOX[id].value})}:null;ST.res[kind]=analyse(kind,txt,extra);renderFB(kind,ST.res[kind],true)}}
+  });
+  if(ST.choices.fw){}
+  if(any){var n=document.createElement('p');n.className='hint';n.textContent='Welcome back! Your earlier answers are saved on this device (and in the cloud if you signed in).';$('#act0 .card').appendChild(n)}
+  if(ST.choices.p2){mark($('#p2'),ST.choices.p2)}
+})();
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')persist()});
+paintSteps();
+window.__s001={ST:ST,analyse:analyse,show:show};
+})();
+</script>
+</body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Keira's Speaking Corner</title>
+<style>
+:root{--pu:#6c3bd1;--pk:#ff4f9a;--tl:#0fae9f;--yl:#ffc933;--bg:#fff7e6;--ink:#2b2350}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 "Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,#6c3bd1,#ff4f9a 70%,#ffb347);color:#fff;padding:14px 18px 20px}
+header h1{margin:6px 0 2px;font-size:32px;line-height:1.15}
+header p{margin:0;font-size:18px;opacity:.96}
+.back{color:#fff;font-size:16px;text-decoration:none;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 14px;display:inline-block}
+main{max-width:860px;margin:0 auto;padding:16px 14px 50px}
+.card{background:#fff;border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:0 4px 0 rgba(108,59,209,.15),0 6px 16px rgba(0,0,0,.08)}
+h2{font-size:26px;margin:2px 0 8px;color:var(--pu)}
+.start{display:block;text-decoration:none;text-align:center;color:#fff;border-radius:26px;padding:20px 16px;background:linear-gradient(135deg,#ff4f9a,#ff8a3d);box-shadow:0 7px 0 rgba(0,0,0,.2);margin:0 0 18px}
+.start:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.start b{display:block;font-size:30px;line-height:1.2}
+.start span{display:block;font-size:19px;margin-top:6px;opacity:.97}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}
+.st{background:#fff;border-radius:18px;padding:10px 6px;text-align:center;box-shadow:0 3px 0 rgba(108,59,209,.15)}
+.st b{display:block;font-size:30px;line-height:1.1;color:var(--pu)}.st span{font-size:15px;color:#6b6490}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.bd{border-radius:16px;padding:10px 12px;border:3px solid #ddd;background:#f4f2f8;color:#9a96ad;font-size:18px}
+.bd small{display:block;font-size:14px}
+.bd.on{border-color:var(--yl);background:#fff3c4;color:var(--ink)}
+.ses{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:3px solid #e6dcff;border-radius:18px;padding:10px 12px;margin:8px 0;text-decoration:none;color:inherit;background:#faf7ff}
+.ses:hover{border-color:var(--pu)}
+.ses .em{font-size:34px}.ses .tt{flex:1}.ses .tt b{display:block;font-size:20px}.ses .tt small{font-size:16px;color:#6b6490}
+.tag{border-radius:999px;padding:4px 12px;font-size:16px;background:#eee;color:#555;white-space:nowrap}
+.tag.done{background:#d9f5e3;color:#14803f;font-weight:700}.tag.prog{background:#fff0c9;color:#9a6200;font-weight:700}
+.tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.tool div{background:#f3eeff;border-radius:16px;padding:10px 12px;font-size:18px}.tool b{color:var(--pu)}
+@media(max-width:520px){body{font-size:19px}header h1{font-size:26px}.stats{grid-template-columns:repeat(2,1fr)}.start b{font-size:26px}}
+</style></head><body><!--ks--><script>/*ks-core*/(function(){var S="speaking",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script>
+<header>
+ <a class="back" href="../">← Study hub</a>
+ <h1>🎤 Keira's Speaking Corner</h1>
+ <p>A few fun minutes of English speaking, every day.</p>
+</header>
+<main>
+ <a class="start" id="start" href="#"><b id="stTitle">▶ Start today's session</b><span id="stSub"></span></a>
+ <div class="stats">
+  <div class="st"><b id="nStreak">0</b><span>🔥 day streak</span></div>
+  <div class="st"><b id="nDone">0</b><span>✅ sessions done</span></div>
+  <div class="st"><b id="nBest">–</b><span>⭐ best score</span></div>
+  <div class="st"><b id="nBadge">0</b><span>🏅 badges</span></div>
+ </div>
+ <div class="card"><h2>🏅 My badges</h2><div class="badges" id="badges"></div></div>
+ <div class="card"><h2>📚 My sessions</h2><div id="list"></div></div>
+ <div class="card"><h2>🧰 My speaking toolkit</h2>
+  <div class="tool">
+   <div><b>P-R-E-P</b> (opinions)<br>Point → Reason → Example → Point again</div>
+   <div><b>S-T-A-R</b> (my stories)<br>Situation → Task → Action → Result</div>
+   <div><b>Linking words</b><br>because · so · however · first · next · then · finally · for example</div>
+   <div><b>Feelings</b><br>“I felt ______, so I ______.”</div>
+  </div></div>
+</main>
+<script>window.KS_NO_RELOAD=true;
+/* ===== To add a new session: add ONE line here (newest last) and upload the session file. ===== */
+var SESSIONS=[
+ {id:'s001',file:'s001-nova-owl-lantern.html',title:'Nova the Owl and the Sleepy Lantern',emoji:'🦉',date:'2026-12-05',minutes:12}
+];
+/* ========================================================================================== */
+(function(){
+'use strict';
+var BADGES=[
+ ['first','⭐','First Session','Finish all 4 activities'],['brave','🎤','Brave Voice','Use the microphone'],['listener','🔊','Good Listener','Use read-aloud'],
+ ['detective','🧩','Puzzle Solver','Solve a story puzzle'],['structure','🧱','Structure Star','Great P-R-E-P answer'],['star','🌟','STAR Shine','Great STAR story'],
+ ['feelings','💬','Feelings Pro','Great feelings sentence'],['perfect','🏆','Super Speaker','Session score 90%+'],['streak3','🔥','3-Day Streak','Practise 3 days in a row'],['streak7','🚀','7-Day Streak','Practise 7 days in a row']];
+function S(){return window.KS_SUBJECT||'speaking'}
+function jget(k,d){try{var v=JSON.parse(localStorage.getItem('ks:'+S()+':'+k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function streak(days){
+  var d=new Date(),n=0;
+  if(!days[ymd(d)])d.setDate(d.getDate()-1);   /* today not done yet: the streak is still alive until tomorrow ends */
+  while(days[ymd(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function state(id){
+  var runs=jget(id+':runs-quiz',[]),full=runs.filter(function(r){return r.s>=4}),best=full.length?Math.max.apply(null,full.map(function(r){return r.p})):null;
+  var started=false;for(var i=1;i<=4;i++){if(jget(id+':a'+i,null))started=true}
+  return {done:full.length>0,best:best,started:started||runs.length>0,runs:full.length};
+}
+function paint(){
+  var list=SESSIONS.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),newest=list[list.length-1];
+  var days=jget('days-read',{}),st=streak(days),bd=jget('badges-read',{});
+  if(st>=3)bd.streak3=true;if(st>=7)bd.streak7=true;
+  /* streak badges are kept once earned: check the longest run in the saved days too */
+  var keys=Object.keys(days).filter(function(k){return days[k]}).sort(),best=0,run=0,prev=null;
+  keys.forEach(function(k){var t=new Date(k+'T00:00:00').getTime();run=(prev!==null&&Math.round((t-prev)/864e5)===1)?run+1:1;prev=t;if(run>best)best=run});
+  if(best>=3)bd.streak3=true;if(best>=7)bd.streak7=true;
+  var doneN=0,bestScore=null;
+  list.forEach(function(s){var x=state(s.id);if(x.done)doneN++;if(x.best!=null)bestScore=bestScore==null?x.best:Math.max(bestScore,x.best)});
+  document.getElementById('nStreak').textContent=st;document.getElementById('nDone').textContent=doneN;
+  document.getElementById('nBest').textContent=bestScore==null?'–':bestScore+'%';
+  var nb=BADGES.filter(function(b){return bd[b[0]]}).length;document.getElementById('nBadge').textContent=nb;
+  document.getElementById('badges').innerHTML=BADGES.map(function(b){var on=!!bd[b[0]];return '<div class="bd'+(on?' on':'')+'">'+(on?b[1]:'🔒')+' <b>'+esc(b[2])+'</b><small>'+esc(b[3])+'</small></div>'}).join('');
+  var a=document.getElementById('start'),ns=state(newest.id);
+  a.href=newest.file;
+  document.getElementById('stTitle').textContent=ns.done?'▶ Practise again':(ns.started?'▶ Continue today\'s session':'▶ Start today\'s session');
+  document.getElementById('stSub').textContent=newest.emoji+' '+newest.title+' · about '+newest.minutes+' minutes'+(days[ymd(new Date())]?' · ✅ You already practised today!':'');
+  document.getElementById('list').innerHTML=list.slice().reverse().map(function(s){
+    var x=state(s.id),tag=x.done?'<span class="tag done">✅ Done · '+x.best+'%</span>':x.started?'<span class="tag prog">⏳ Started</span>':'<span class="tag">⬜ Not done</span>';
+    return '<a class="ses" href="'+esc(s.file)+'"><span class="em">'+s.emoji+'</span><span class="tt"><b>'+esc(s.id.replace(/^s0*(\d+)$/i,'Session $1'))+' · '+esc(s.title)+'</b><small>'+esc(s.date)+' · about '+s.minutes+' min</small></span>'+tag+'</a>';
+  }).join('');
+}
+paint();
+addEventListener('ks-synced',paint);addEventListener('storage',paint);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')paint()});
+addEventListener('pageshow',paint);
+})();
+</script>
+</body></html>
