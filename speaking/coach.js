@@ -5,7 +5,7 @@
    with a secret key that lives only in that script). No webhook secret is ever handled in the browser.
    Signed out, no relay configured, over the daily limit, or if the send fails: falls back to copy-and-paste. */
 /* >>> EDIT ONLY THIS LINE: paste the Apps Script relay /exec URL between the quotes, e.g. 'https://script.google.com/macros/s/XXXX/exec' <<< */
-const COACH_RELAY_URL = '';
+const COACH_RELAY_URL = 'https://script.google.com/macros/s/AKfycbzy5CdA4VaQa42PdT98XNJDzos93Zp96SV6Z6Z8Cz5kLLOrXLxUpYv9uBr1nL6cRKFjfQ/exec';
 /* ^^^ empty = Send to Coach uses copy-and-paste (unless a relay is saved in her private settings, which is optional) ^^^ */
 (function () {
   'use strict';
