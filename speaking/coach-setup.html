@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,"><title>Coach link setup (parents only)</title>
+<style>body{margin:0;font:18px/1.5 "Trebuchet MS",Arial,sans-serif;background:#fff7e6;color:#2b2350}header{background:linear-gradient(135deg,#6c3bd1,#ff4f9a);color:#fff;padding:14px 18px}
+h1{margin:4px 0;font-size:24px}main{max-width:640px;margin:0 auto;padding:16px}.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin-top:10px}input{width:100%;font:inherit;padding:10px;border:2px solid #d9ccff;border-radius:12px;box-sizing:border-box}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 16px;margin:12px 8px 0 0;cursor:pointer;color:#fff;background:#6c3bd1}button.gray{background:#888}
+#st{margin-top:12px;padding:10px;border-radius:12px;background:#f3eeff}.hidden{display:none}</style></head><body><!--ks--><script>/*ks-core*/(function(){var S="speaking",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script>
+<header><h1>🔐 Coach link setup</h1><div>For a parent, on Keira's own Google account. Do this once.</div></header>
+<main>
+ <div class="card">
+  <p>1. Sign in with Google at the top <b>as Keira's account</b> (the same account she uses for progress sync).</p>
+  <p id="who">Not signed in yet.</p>
+  <p>2. Paste the coach webhook address and secret, then press Save. They are stored only in this account's private area in the study site's database. Only this account can read them. They are never shown again on this page and are not saved on this device.</p>
+  <form id="f" autocomplete="off">
+   <label for="u">Webhook address</label><input id="u" type="url" placeholder="https://…" required autocomplete="off" spellcheck="false">
+   <label for="s">Secret</label><input id="s" type="password" required autocomplete="new-password" spellcheck="false">
+   <button type="submit" id="save" disabled>Save</button><button type="button" class="gray" id="check" disabled>Check if saved</button><button type="button" class="gray" id="del" disabled>Remove</button>
+  </form>
+  <div id="st" aria-live="polite">Waiting for sign-in…</div>
+ </div>
+</main>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function st(t){$('st').textContent=t}
+function ready(){var KS=window.KS;return KS&&KS.user&&KS.writePrivate}
+function paint(){var on=!!ready();['save','check','del'].forEach(function(i){$(i).disabled=!on});
+  $('who').textContent=on?('Signed in as: '+(KS.user.email||KS.user.displayName||'this account')+'. Make sure this is Keira\u2019s account.'):'Not signed in yet.';
+  if(on&&/Waiting/.test($('st').textContent))st('Ready.');}
+setInterval(paint,700);addEventListener('ks-synced',paint);
+$('f').onsubmit=function(e){e.preventDefault();if(!ready())return;var u=$('u').value.trim(),s=$('s').value.trim();
+  if(!/^https:\/\//.test(u)||s.length<8){st('Please paste a full https:// address and the secret.');return}
+  st('Saving…');KS.writePrivate('coach',{url:u,secret:s,setAt:Date.now()}).then(function(){$('s').value='';$('u').value='';st('✅ Saved. The Send to Coach button now appears on her session pages when she is signed in.')},function(err){st('Could not save: '+(err&&err.message||err))})};
+$('check').onclick=function(){if(!ready())return;KS.readPrivate('coach').then(function(v){st(v&&v.url&&v.secret?('✅ Saved (address ends …'+String(v.url).slice(-6)+', secret hidden, set '+new Date(v.setAt||0).toLocaleString()+').'):'Nothing saved yet.')},function(err){st('Could not read: '+(err&&err.message||err))})};
+$('del').onclick=function(){if(!ready())return;KS.writePrivate('coach',null).then(function(){st('Removed. Send to Coach falls back to copy-and-paste.')},function(err){st('Could not remove: '+(err&&err.message||err))})};
+})();
+</script></body></html>

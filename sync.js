@@ -212,6 +212,16 @@
   }
   function signOut() { flush(); if (fb) fb.A.signOut(fb.auth).then(function () { setUI('out'); }); }
   KS.signIn = signIn; KS.signOut = signOut; KS.flush = flush;
+  // private per-account settings at users/{uid}/private/{name} (same owner-only rules; never copied into localStorage)
+  KS.readPrivate = function (name) {
+    if (!fb || !KS.user) return Promise.reject(new Error('signed-out'));
+    return fb.get(fb.ref(fb.db, 'users/' + KS.user.uid + '/private/' + enc(name))).then(function (s) { return s.val(); });
+  };
+  KS.writePrivate = function (name, val) {
+    if (!fb || !KS.user) return Promise.reject(new Error('signed-out'));
+    var u = {}; u[enc(name)] = val == null ? null : val;
+    return fb.update(fb.ref(fb.db, 'users/' + KS.user.uid + '/private'), u);
+  };
 
   // ---- header widget ----
   var box;
