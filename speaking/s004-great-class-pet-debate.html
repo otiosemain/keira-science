@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Speaking Session 4 · The Great Class Pet Debate</title>
+<link rel="stylesheet" href="speak.css"><style>input[type=range]{width:100%;accent-color:#6c3bd1;height:32px}
+.bubble{background:#fff;border:3px solid #ff4f9a;border-radius:20px;padding:12px 14px;font-size:20px;position:relative;margin:10px 0}
+</style></head><body><!--ks--><script>/*ks-core*/(function(){var S="speaking",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="coach.js"></script>
+<header>
+ <a class="back" href="./">← Speaking Corner</a>
+ <h1>⚖️ The Great Class Pet Debate</h1>
+ <small>Speaking Session 4 · about 14 minutes · Level 4 · P-R-E-P with a debate twist</small>
+ <div class="tools"><div class="steps" id="steps"></div><button id="slow" class="tts" type="button">🐢 Slow voice: off</button></div>
+</header>
+<main></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="rex" viewBox="0 0 80 100"><rect x="18" y="40" width="44" height="46" rx="10" fill="#9aa3b8"/><rect x="26" y="50" width="28" height="18" rx="4" fill="#3bd1e0"/><circle cx="40" cy="26" r="20" fill="#7c859c"/><path d="M22 14 L16 0 L30 10 Z M58 14 L64 0 L50 10 Z" fill="#7c859c"/><ellipse cx="40" cy="28" rx="16" ry="8" fill="#2b2350"/><circle cx="33" cy="27" r="4" fill="#ffd54a"/><circle cx="47" cy="27" r="4" fill="#ffd54a"/><circle cx="40" cy="38" r="3" fill="#2b2350"/><rect x="24" y="86" width="10" height="12" fill="#5d667d"/><rect x="46" y="86" width="10" height="12" fill="#5d667d"/><path d="M62 70 q16 6 10 22" stroke="#7c859c" stroke-width="8" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="hamster" viewBox="0 0 60 50"><ellipse cx="30" cy="30" rx="24" ry="18" fill="#f2b56b"/><ellipse cx="30" cy="36" rx="14" ry="10" fill="#fff1dc"/><circle cx="14" cy="14" r="6" fill="#f2b56b"/><circle cx="46" cy="14" r="6" fill="#f2b56b"/><circle cx="23" cy="25" r="2.5" fill="#2b2350"/><circle cx="37" cy="25" r="2.5" fill="#2b2350"/><ellipse cx="30" cy="31" rx="3" ry="2" fill="#f27a9a"/></symbol>
+</defs></svg>
+
+<script>
+var stage='<svg class="scene" viewBox="0 0 400 210" role="img" aria-label="A debate stage with two podiums, a hamster in a cage in the middle, and Rex the robot raccoon"><rect width="400" height="210" fill="#2b2160"/><polygon points="80,0 20,210 140,210" fill="#fff3b0" opacity=".18"/><polygon points="320,0 260,210 380,210" fill="#fff3b0" opacity=".18"/>'+
+ '<rect x="0" y="180" width="400" height="30" fill="#6b3f1d"/><rect x="40" y="120" width="80" height="62" rx="6" fill="#18a558"/><text x="80" y="158" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#fff">YES</text>'+
+ '<rect x="280" y="120" width="80" height="62" rx="6" fill="#e84b5b"/><text x="320" y="158" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#fff">NO</text>'+
+ '<rect x="160" y="120" width="80" height="60" rx="6" fill="none" stroke="#c9c5ff" stroke-width="3"/><path d="M168 120 v60 M184 120 v60 M200 120 v60 M216 120 v60 M232 120 v60" stroke="#c9c5ff" stroke-width="2"/><use href="#hamster" x="172" y="140" width="56" height="44"/>'+
+ '<use href="#rex" x="334" y="62" width="46" height="58"/><text x="180" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="#ffd54a">THE GREAT DEBATE</text><text x="180" y="60" text-anchor="middle" font-family="Arial" font-size="14" fill="#fff">Should every school have a class pet?</text></svg>';
+var REX={yes:'“Class pets are a bad idea! Some children are allergic to fur, and who will look after the pet during the school holidays?”',
+         no:'“Class pets are a great idea! Looking after a pet teaches children to be responsible, and animals make everyone calmer and happier.”'};
+function side(api){return api.get('a1','side')||'yes'}
+function sideWord(api){return side(api)==='yes'?'every school should have a class pet':'schools should not have class pets'}
+var C={
+ claim:{minW:10,minS:1,minC:1,minD:1,open:/\b(i believe|i think|in my opinion|i agree|i disagree|i strongly)\b/i,close:null,structLab:'States your side clearly (I believe…)',tipStruct:'Start with “I believe…” or “In my opinion…” and say your side.',goodStruct:'A clear, strong claim — the judges know exactly where you stand!',startLab:'Starts with your opinion',endLab:'Has an ending'},
+ prep:{minW:50,minS:4,minC:3,minD:2,open:/\b(i believe|i think|in my opinion|i agree|i disagree|i strongly|every school should|schools should)\b/i,close:/\b(that is why|that's why|this is why|in conclusion|to sum up|therefore|for these reasons|so i believe|so,? every|so,? schools)\b/i,
+  tipStruct:'Start with your point (“I believe…”) and finish by saying it again (“That is why I believe…”).',goodStruct:'Point at the start, point again at the end — a perfect P-R-E-P sandwich!',startLab:'Point at the start',endLab:'Point again at the end'},
+ rebut:{minW:25,minS:2,minC:2,minD:1,struct:function(t){return /\b(i understand|i see why|that is true|it is true|some people (think|say|believe)|i agree that)\b/i.test(t)&&/\b(but|however)\b/i.test(t)},structLab:'Answers politely: “I understand that…, but…”',tipStruct:'Be polite first, then disagree: “I understand that…, but…” or “That is true. However, …”.',goodStruct:'Polite and strong! “I understand…, but…” is exactly how great debaters answer.'},
+ flip:{minW:25,minS:2,minC:2,minD:1,struct:function(t){return /\bbecause\b/i.test(t)&&/\b(for example|for instance)\b/i.test(t)},structLab:'Has a reason (because) AND an example (for example)',tipStruct:'Give one reason with “because” and one example with “For example,”.',goodStruct:'You can see both sides — panels love flexible thinkers!'}
+};
+window.SESSION={id:'s004',title:'The Great Class Pet Debate',
+ badges:function(ST,all,t){var b=[];if(ST.res.a3&&ST.res.a3.pct>=80)b.push(['debater','⚖️ Debate Champ']);if(ST.res.a2&&ST.res.a2.pct>=80)b.push(['structure','🧱 Structure Star']);return b},
+ acts:[
+ {id:'a1',name:'Pick your side',title:'Pick your side 🗳️',prompt:'Should every school have a class pet? Pick a side, say how sure you are, and state your claim.',gate:true,cfg:C.claim,
+  intro:stage+'<p class="story">Today you are a <b>debater</b>! The question is: <b>Should every school have a class pet?</b> 🐹</p><div class="row"><button type="button" class="choice" data-pick="yes">✅ YES, every school should</button><button type="button" class="choice" data-pick="no">❌ NO, schools should not</button></div>'+
+   '<label for="sure"><b>How sure are you?</b> <span id="surev">3</span>/5</label><input type="range" id="sure" min="1" max="5" value="3"><div class="meter" aria-hidden="true"><i id="mt" style="width:60%;background:linear-gradient(90deg,#0fae9f,#ffc933)"></i></div>',
+  boxTitle:'Your claim',boxIntro:'Say your side in <b>one strong sentence</b>, with a quick reason.',
+  boxes:[{id:'c1',label:'My claim',short:'Claim',rows:2,chips:function(api){return ['I believe that '+sideWord(api)+' because','In my opinion,','I strongly believe']}}],
+  extraReport:function(api){return 'Side: '+(api.get('a1','side')||'(none)').toUpperCase()+' · How sure: '+(api.get('a1','sure')||3)+'/5'},
+  setup:function(sec,api){function paint(){var s=api.get('a1','side');api.$$('[data-pick]',sec).forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-pick')===s)});var v=api.get('a1','sure')||3;api.$('#sure',sec).value=v;api.$('#surev',sec).textContent=v;api.$('#mt',sec).style.width=(v*20)+'%'}
+   api.$$('[data-pick]',sec).forEach(function(b){b.onclick=function(){api.choose('a1','side',b.getAttribute('data-pick'));paint();api.unlock('a1');api.refill('a2');api.refill('a4');var r=document.getElementById('rexsays');if(r)r.textContent=REX[side(api)]}});
+   api.$('#sure',sec).oninput=function(){api.choose('a1','sure',+this.value);paint()};paint();if(api.get('a1','side'))api.unlock('a1')}},
+ {id:'a2',name:'P-R-E-P speech',title:'Your P-R-E-P speech 🎤',prompt:'Give your debate speech: Point, Reason, Example, Point again.',cfg:C.prep,
+  intro:'<p class="story">Build your speech in four parts. Use <b>two linking words</b> or more!</p><p class="hint"><b>P</b>oint → <b>R</b>eason → <b>E</b>xample → <b>P</b>oint again</p>',
+  boxes:[{id:'d1',label:'P — Point',short:'Point',rows:2,chips:function(api){return ['I believe that '+sideWord(api)+'.','In my opinion,']}},
+         {id:'d2',label:'R — Reason',short:'Reason',chips:function(api){return side(api)==='yes'?['This is because a pet teaches us to be responsible.','The main reason is that','Also,']:['This is because some children are allergic to animals.','The main reason is that','Also,']}},
+         {id:'d3',label:'E — Example',short:'Example',chips:['For example,','For instance, in my class,','Imagine that']},
+         {id:'d4',label:'P — Point again',short:'Point again',rows:2,chips:function(api){return ['That is why I believe '+sideWord(api)+'.','In conclusion,']}}]},
+ {id:'a3',name:'Debate twist',title:'Debate twist! Rex answers back 🤖',prompt:'Rex the robot raccoon argues against you. Answer him politely but firmly.',cfg:C.rebut,
+  intro:'<svg class="scene" viewBox="0 0 400 140" role="img" aria-label="Rex the robot raccoon"><rect width="400" height="140" fill="#2b2160"/><use href="#rex" x="20" y="14" width="90" height="120"/><text x="250" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="#ffd54a">Rex says…</text></svg><div class="bubble" id="rexsays"></div><div class="tl"><button class="sp tts" type="button" data-say="rexsays" aria-label="Hear Rex">🔊</button><span class="msg tts">Hear Rex</span></div><p class="hint">Great debaters stay <b>polite</b>: “I understand that…, <b>but</b>…” or “That is true. <b>However</b>, …”</p>',
+  boxes:[{id:'r1',label:'Your answer to Rex',short:'Rebuttal',rows:4,chips:['I understand that','but','That is true. However,','For example,','So, I still believe']}],
+  setup:function(sec,api){api.$('#rexsays',sec).textContent=REX[side(api)]}},
+ {id:'a4',name:'Switch sides',title:'Switch sides! 🔄',prompt:'Now argue for the OTHER side: one reason and one example.',cfg:C.flip,
+  intro:'<p class="story">Interview panels love <b>flexible thinkers</b>. Now argue for the <b>other side</b> — even if you do not agree!</p><p class="hint">One reason with <b>because</b> + one example with <b>For example</b>.</p>',
+  boxes:[{id:'f1',label:'The other side',short:'Other side',rows:4,chips:function(api){return side(api)==='yes'?['Some people think schools should not have pets because','For example,','However, I still believe']:['Some people think every school should have a class pet because','For example,','However, I still believe']}}]}
+ ]};
+
+</script>
+<script src="speak-engine.js"></script>
+</body></html>
