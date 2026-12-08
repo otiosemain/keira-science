@@ -181,6 +181,144 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 .xbs{font-weight:700;margin-top:6px;color:#1d6b3c}
 .xbmic.rec{background:#d9362b;color:#fff}
 @media(max-width:640px){.dopts{grid-template-columns:1fr}}
+
+.lvis{margin:14px 0;background:#fffdf3;border:3px solid #f0c24b;border-radius:16px;padding:10px 12px}
+.lvis .vcap{font-size:17px;color:#8a6500;margin-bottom:6px}.lvis .vcap .en{font-size:13px;color:var(--en)}
+.lvis .vstep{display:flex;gap:8px;align-items:flex-start;margin:8px 0 4px;font-size:15.5px}.lvis .vstep .en{display:block;font-size:13px;color:var(--en)}.lvis .vstep .vtx{display:block}.lvis .vstep .zh,.lvis .vstep .en{display:block}
+.lvis .vn{flex:0 0 26px;height:26px;border-radius:50%;background:#f0c24b;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lvis .vroles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.lvis .vrole{display:flex;gap:6px;align-items:flex-start;text-align:left;min-height:48px;border:2px solid #cfd8e0;background:#fff;border-radius:12px;padding:6px 8px;font:inherit;cursor:pointer}
+.lvis .vrole[aria-pressed=true][data-r=man]{border-color:#d35400;background:#fff1e6}.lvis .vrole[aria-pressed=true][data-r=res]{border-color:#1f7a4d;background:#e8f7ee}.lvis .vrole[aria-pressed=true][data-r=con]{border-color:#5d4037;background:#f3ebe7}
+.lvis .vri{font-size:20px;line-height:1.2}.lvis .vrt{display:flex;flex-direction:column;min-width:0}.lvis .vrt .zh{font-size:14.5px}.lvis .vrt .en{font-size:12px;color:var(--en)}.lvis .vrt .vrs{font-size:12.5px;color:#555}.lvis .vrt .en.vrs{font-size:11.5px}
+.lvis .vex{background:#fff;border-radius:10px;padding:6px 10px;margin:4px 0;border-left:5px solid #f0c24b}.lvis .vex .zh{font-size:16px}.lvis .vex .en{font-size:13.5px;color:var(--en)}
+.lvis .vsvg{width:100%;height:auto;display:block;border:1px solid #e6e1c8;border-radius:10px;margin:6px 0}
+.lvis .g-man,.lvis .g-res,.lvis .g-con{opacity:.55}
+.lvis[data-role=man] .g-man,.lvis[data-role=res] .g-res,.lvis[data-role=con] .g-con{opacity:1}
+.lvis[data-role=man] .g-man line{stroke-width:5}.lvis[data-role=res] .g-res .vsl{stroke-width:6}.lvis[data-role=con] .g-con circle,.lvis[data-role=con] .g-con rect{stroke-width:5;stroke:#5d4037}
+.lvis:not([data-role]) .g-man,.lvis:not([data-role]) .g-res,.lvis:not([data-role]) .g-con{opacity:1}
+.lvis .vsl-row{display:flex;gap:10px;align-items:center;margin:6px 0}
+.lvis .vstepb{flex:0 0 48px;min-width:48px;height:48px;border-radius:50%;border:2px solid #f0c24b;background:#fff;font-size:26px;font-weight:800;color:#8a6500;cursor:pointer}
+.lvis .vrange{flex:1;min-height:48px;accent-color:#d35400;touch-action:pan-y}
+.lvis .vread{background:#fff;border-radius:10px;padding:8px 12px}.lvis .vr1{font-size:16.5px;margin:2px 0}.lvis .vr1 .en{font-size:13px;color:var(--en)}.lvis .vr1 b{font-size:19px}
+.lvis .vtag{display:inline-block;background:#eef1f5;border-radius:10px;padding:1px 9px;font-size:12px;color:#445}.lvis .vtag.bk{background:#e3f6ea;color:#1d6b3c}
+.lvis .vcon{margin-top:6px;font-weight:700;color:#1d5fa6}.lvis .vcon .en{display:block;font-weight:400;font-size:13.5px;color:var(--en)}
+@media (prefers-reduced-motion:no-preference){.lvis .vsh,.lvis .vsl,.lvis .vblock,.lvis .vdist,.lvis .vdt,.lvis .vblt,.lvis .vblt2{transition:all .25s ease}}
+.lvis .vobjs{grid-template-columns:repeat(4,1fr)}.lvis .vobj{display:flex;gap:6px;align-items:center;min-height:48px;border:2px solid #cfd8e0;background:#fff;border-radius:12px;padding:6px 8px;font:inherit;cursor:pointer}
+.lvis .vobj[aria-pressed=true]{border-color:#2f7fd1;background:#eaf3ff}.lvis .vobj .zh{font-size:15px}.lvis .vobj .en{font-size:12px;color:var(--en)}
+.lvis .vfair{background:#f3ebe7;border-radius:10px;padding:6px 10px;margin:6px 0}.lvis .vfair .zh{font-size:15px}.lvis .vfair .en{font-size:13px;color:var(--en)}
+.lvis .vtab{width:100%}.lvis .vtab td{font-size:15px}.lvis .vtab .vres.y{background:#fff6c9;font-weight:700}.lvis .vtab .vres.n{background:#eef1f5}.lvis .vcon .zh{display:block}
+.lvis .vglow,.lvis .vrays{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vglow,.lvis .vrays{transition:opacity .3s}}
+@media(max-width:560px){.lvis .vroles{grid-template-columns:1fr}.lvis .vobjs{grid-template-columns:1fr 1fr}}
+
+.lvis .vobj3{grid-template-columns:repeat(3,1fr)}.lvis .vlc .zh{font-size:16px}.lvis .vlc .en{font-size:13px;color:var(--en)}.lvis .vlc>b.zh{font-size:18px;color:#1d5fa6}
+.lvis .vfo{transition:none}.lvis .vlsh,.lvis .vlb{transition:none}
+@media (prefers-reduced-motion:no-preference){.lvis .vfo{transition:transform .6s ease-in}.lvis .vlsh,.lvis .vlb{transition:opacity .3s}}
+@media(max-width:560px){.lvis .vobj3{grid-template-columns:1fr 1fr}}
+
+.lvis .vlet{display:inline-flex;width:28px;height:28px;border-radius:50%;border:2px solid #2f7fd1;color:#2f7fd1;font-weight:800;align-items:center;justify-content:center;font-size:15px}
+.lvis .vmove{width:100%;margin:6px 0}.lvis .vmk.on circle{fill:#2f7fd1}.lvis .vmk.on text{fill:#fff}
+.lvis .vstone,.lvis .vmk[data-p=B],.lvis .vearr,.lvis .vetx{transition:none}
+@media (prefers-reduced-motion:no-preference){.lvis .vstone,.lvis .vmk[data-p=B],.lvis .vearr,.lvis .vetx{transition:transform .5s ease}}
+.lvis[data-moved] .vstone,.lvis[data-moved] .vmk[data-p=B]{transform:translateX(-40px)}.lvis[data-moved] .vearr{transform:translateY(-14px) scaleY(1.35);transform-origin:40px 90px}
+@media(max-width:560px){.lvis .vpts{grid-template-columns:repeat(3,1fr)}.lvis .vpts .vobj{flex-direction:column;align-items:center;text-align:center}}
+
+.lvis .vplay{width:100%;margin:6px 0}
+
+.lvis .vwrap{width:100%;margin:6px 0}.lvis .vfa{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vfa{transition:transform .25s ease}}
+.lvis .vrange:disabled{opacity:.4}
+
+.lvis .vgo4{grid-template-columns:1fr 1fr}.lvis .vgo3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.lvis .vgo4{grid-template-columns:1fr 1fr}.lvis .vgo3{grid-template-columns:repeat(3,1fr)}}
+.lvis .vgo3 .vobj{flex-direction:column;align-items:center;text-align:center;padding:6px 4px;gap:2px}.lvis .vgo3 .vrt{align-items:center}
+.lvis[data-vis=parts][data-part] .vp{opacity:.25}.lvis[data-vis=parts][data-part=heart] .vp-heart,.lvis[data-vis=parts][data-part=vessel] .vp-vessel,.lvis[data-vis=parts][data-part=blood] .vp-blood,.lvis[data-vis=parts][data-part=lung] .vp-lung{opacity:1}
+.lvis[data-vis=parts][data-part=vessel] .vp-vessel{stroke-width:6}
+.lvis .vobj.vok{border-color:#1f7a4d;background:#e8f7ee}.lvis .vobj.vno{border-color:#c0392b;background:#fdecea}
+.lvis .vhint{margin-top:4px;color:#a04000;font-size:15px}.lvis .vhint .en{display:block;font-size:13px;color:var(--en)}
+.lvis .vq{font-weight:700;color:#1d5fa6}.lvis .vcapt .en,.lvis .vq .en{display:block;font-size:13.5px;color:var(--en);font-weight:400}
+.lvis .vagain{width:100%;margin:6px 0}.lvis .vagain[hidden]{display:none}.lvis .vcapt b,.lvis .vq b{font-size:inherit}
+.lvis .vdot,.lvis .vp{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vdot{transition:transform .6s ease}.lvis .vp{transition:opacity .25s}}
+
+.lvis[data-vis=systems][data-sys] .vlink{stroke:#e3e6ea}.lvis[data-vis=systems][data-sys] .vnode{opacity:.4}
+.lvis[data-vis=systems][data-sys=resp] .vsl-resp .vlink,.lvis[data-vis=systems][data-sys=skel] .vsl-skel .vlink,.lvis[data-vis=systems][data-sys=dig] .vsl-dig .vlink,.lvis[data-vis=systems][data-sys=exc] .vsl-exc .vlink{stroke:#e08a00;stroke-width:8}
+.lvis[data-vis=systems][data-sys=resp] .vsl-resp .vflow,.lvis[data-vis=systems][data-sys=skel] .vsl-skel .vflow,.lvis[data-vis=systems][data-sys=dig] .vsl-dig .vflow,.lvis[data-vis=systems][data-sys=exc] .vsl-exc .vflow{opacity:1}
+.lvis[data-vis=systems][data-sys=resp] .vn-resp,.lvis[data-vis=systems][data-sys=skel] .vn-skel,.lvis[data-vis=systems][data-sys=dig] .vn-dig,.lvis[data-vis=systems][data-sys=exc] .vn-exc{opacity:1}
+.lvis .vnode,.lvis .vflow,.lvis .vlink{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vnode,.lvis .vflow{transition:opacity .25s}}
+
+.lvis .vtog{width:100%;margin:6px 0}.lvis .vtog[aria-pressed=true]{border-color:#c0392b;background:#fdecea}
+.lvis[data-vis=linked][data-choke] .vair{display:none}
+.lvis .vswell{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vswell{transition:all .5s ease}}
+
+.lvis .vsyss{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.lvis .vsys{display:flex;flex-direction:column;align-items:center;text-align:center;border:2px solid #e3e6ea;background:#f7f8fa;border-radius:10px;padding:4px 2px;opacity:.45}
+.lvis .vsys .zh{font-size:14px}.lvis .vsys .en{font-size:11px;color:var(--en)}
+.lvis .vsys.on{opacity:1;border-color:#1f7a4d;background:#e8f7ee}
+.lvis .vhab .vrt .zh{font-size:13.5px}.lvis .vhab .vrt .en{font-size:11px}
+.lvis .vsys{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vsys{transition:all .25s}}
+
+.lvis .vgh{margin:8px 0 2px;font-size:15px;color:#8a6500}.lvis .vgh .en{font-size:12.5px;color:var(--en)}
+.lvis .vmeth{font-size:16px;margin-bottom:2px}.lvis .vmeth .en{font-size:13px;color:var(--en)}
+.lvis .vex .vtag{margin-top:4px}
+.lvis .vtog2[hidden]{display:none}.lvis .vtog2[aria-pressed=true]{border-color:#1f7a4d;background:#e8f7ee}
+.lvis .vtb .zh{display:block;font-size:15px}.lvis .vtb .en{display:block;font-size:13px;color:var(--en)}.lvis .vtb b,.lvis .vlost b{font-size:inherit}
+.lvis .vlost{font-weight:700;color:#c0392b}.lvis .vlost .en{font-weight:400;font-size:13px;color:var(--en)}
+.lvis .vha{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vha{transition:all .3s ease}}
+
+.lvis[data-vis=model][data-f] .vmp{opacity:.3}.lvis[data-vis=model][data-f=spike] .vmp-spike,.lvis[data-vis=model][data-f=tail] .vmp-tail,.lvis[data-vis=model][data-f=scale] .vmp-scale,.lvis[data-vis=model][data-f=skin] .vmp-skin{opacity:1}
+.lvis .vask{background:#fff;border-radius:10px;padding:6px 10px;margin:6px 0;border-left:5px solid #f0c24b}.lvis .vask .vq .zh,.lvis .vask .vq .en{display:block}
+.lvis .vfb{margin-top:4px;font-weight:700}.lvis .vfb .en{display:block;font-weight:400;font-size:13px;color:var(--en)}.lvis .vfb.y{color:#1f7a4d}.lvis .vfb.n{color:#a04000}
+.lvis .vobj.done{border-color:#1f7a4d}.lvis .vobj.done .vri{background:#1f7a4d;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.lvis .vmp{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vmp{transition:opacity .25s}}
+
+.lvis .vchain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:center;background:#fff;border-radius:10px;padding:8px;margin:6px 0;min-height:48px}
+.lvis .vslot{min-width:52px;padding:4px 6px;border:2px dashed #cfd8e0;border-radius:8px;text-align:center;font-weight:700;font-size:14px;color:#999}
+.lvis .vslot.f{border-style:solid;border-color:#1f7a4d;background:#e8f7ee;color:#1d5c38}.lvis .vslot .en{display:block;font-size:10px;font-weight:400;color:var(--en)}
+.lvis .vslot .vrole2{display:block;font-size:10px;color:#8a6500}
+.lvis .varr{font-weight:800;color:#e08a00}
+.lvis .vobj:disabled{opacity:.45}
+.lvis .vwcs .vobj{justify-content:center;text-align:center}.lvis .vwcs .vrt{align-items:center}
+.lvis .vwe{transition:none}.lvis[data-vis=web][data-c] .vwe{opacity:.25}.lvis[data-vis=web] .vwe.on{opacity:1;stroke:#e08a00;stroke-width:4;marker-end:url(#vwo)}
+.lvis[data-vis=web][data-c] .vwn{opacity:.35}.lvis[data-vis=web] .vwn.on{opacity:1}.lvis[data-vis=web] .vwn.on rect{stroke:#e08a00;fill:#fff8e1}
+.lvis .vwt .zh,.lvis .vwt .en{display:block}.lvis .vwt .en{font-size:13px;color:var(--en)}.lvis .vwt b{font-size:inherit}
+
+.lvis[data-vis=cactus][data-c] .vcp{opacity:.3}.lvis[data-vis=cactus][data-c=needle] .vcp-needle,.lvis[data-vis=cactus][data-c=root] .vcp-root,.lvis[data-vis=cactus][data-c=wax] .vcp-wax,.lvis[data-vis=cactus][data-c=store] .vcp-store,.lvis[data-vis=cactus][data-c=wax] .vcp-store{opacity:1}
+.lvis[data-vis=cactus] .vdrops{opacity:0}.lvis[data-vis=cactus][data-c=store] .vdrops{opacity:1}
+.lvis[data-vis=cactus][data-c=needle] .vcp-needle{stroke:#d35400;stroke-width:3.5}.lvis[data-vis=cactus][data-c=root] .vcp-root{stroke:#d35400}.lvis[data-vis=cactus][data-c=wax] .vwax{stroke:#ffb300;stroke-width:6}
+.lvis .vmeth{font-size:15px;margin-bottom:2px}.lvis .vex .vrs{font-size:14px;color:#555}.lvis .vex .en.vrs{font-size:12.5px}
+.lvis .vcp,.lvis .vdrops{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vcp,.lvis .vdrops{transition:opacity .25s}}
+
+.lvis.vsort .vask .vopt{min-height:64px}
+
+.lvis .vctl{display:flex;align-items:center;gap:10px;margin:6px 0;background:#fff;border-radius:12px;padding:4px 8px}.lvis .vctlt{flex:1;text-align:center;display:flex;flex-direction:column}.lvis .vctlt .zh{font-size:16px}.lvis .vctlt .en{font-size:12.5px;color:var(--en)}
+.lvis .vstepb:disabled{opacity:.35;cursor:default}
+.lvis .vbp{margin-top:6px}.lvis .vbp .vsvg{margin-top:2px}
+@media (prefers-reduced-motion:no-preference){.lvis[data-vis=bright] .vglow,.lvis[data-vis=switch] .vglow{transition:opacity .3s}}
+.lvis .vbt b,.lvis .vst2 b{font-size:inherit}.lvis .vbt .zh,.lvis .vbt .en{display:block}.lvis .vbt .en{font-size:13px;color:var(--en)}
+
+.lvis[data-vis=switch] .vcirc{display:none}.lvis[data-vis=switch][data-mode=series] .vcirc[data-m=series],.lvis[data-vis=switch][data-mode=parallel] .vcirc[data-m=parallel]{display:inline}
+.lvis[data-vis=switch] .vw{stroke:#9aa3ab}.lvis[data-vis=switch] .vw.on{stroke:#e67e22;stroke-width:4}
+.lvis[data-vis=switch] .vswg .vsw-o{display:none}.lvis[data-vis=switch] .vswg.open .vsw-o{display:inline}.lvis[data-vis=switch] .vswg.open .vsw-c{display:none}
+.lvis[data-vis=switch] .vglow{opacity:0}.lvis[data-vis=switch] .vblb.lit .vglow{opacity:.9}
+.lvis[data-vis=switch] .vsb[aria-pressed=false]{border-color:#c0392b;background:#fdecea}.lvis[data-vis=switch] .vsb[aria-pressed=true]{border-color:#1f7a4d;background:#e8f7ee}
+.lvis .vst2 .zh,.lvis .vst2 .en{display:block}.lvis .vst2 .en{font-size:13px;color:var(--en)}
+
+.lvis[data-vis=thermo][data-t] .vtp,.lvis[data-vis=thermo][data-t] .vtl{opacity:.25}
+.lvis[data-vis=thermo][data-t=bulb] .vtp-bulb,.lvis[data-vis=thermo][data-t=col] .vtp-col,.lvis[data-vis=thermo][data-t=scale] .vtp-scale,.lvis[data-vis=thermo][data-t=tube] .vtp-tube,.lvis[data-vis=thermo][data-t=grip] .vtp-grip,
+.lvis[data-vis=thermo][data-t=bulb] .vtl-bulb,.lvis[data-vis=thermo][data-t=col] .vtl-col,.lvis[data-vis=thermo][data-t=scale] .vtl-scale,.lvis[data-vis=thermo][data-t=tube] .vtl-tube,.lvis[data-vis=thermo][data-t=grip] .vtl-grip{opacity:1}
+.lvis[data-vis=thermo] .vtl{fill:#d35400}.lvis[data-vis=thermo]:not([data-t]) .vtl{fill:#444}
+.lvis[data-vis=thermo] .vey{opacity:.3}.lvis[data-vis=thermo][data-e=up] .vey-up,.lvis[data-vis=thermo][data-e=lvl] .vey-lvl,.lvis[data-vis=thermo][data-e=down] .vey-down{opacity:1}
+.lvis .vef .zh,.lvis .vef .en{display:block}.lvis .vef .en{font-size:13px;color:var(--en)}.lvis .vef b{font-size:inherit}
+.lvis .vtp,.lvis .vtl,.lvis .vey{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vtp,.lvis .vtl,.lvis .vey{transition:opacity .25s}}
+
+.lvis[data-vis=boil] .vbp-pt,.lvis[data-vis=boil] .vbp-sg,.lvis[data-vis=boil] .vbl{opacity:0}.lvis[data-vis=boil] .vbp-pt.on,.lvis[data-vis=boil] .vbp-sg.on,.lvis[data-vis=boil] .vbl.on{opacity:1}
+.lvis .vbm .zh,.lvis .vbm .en{display:block}.lvis .vbm .en{font-size:13px;color:var(--en)}.lvis .vbm b{font-size:inherit}
+
+.lvis[data-vis=particles] .vpm[data-m=hot][aria-pressed=true]{border-color:#c0392b;background:#fdecea}.lvis[data-vis=particles] .vpm[data-m=cool][aria-pressed=true]{border-color:#1f5fa6;background:#e8f1fc}
+.lvis .vpt .zh,.lvis .vpt .en{display:block}.lvis .vpt .en{font-size:13px;color:var(--en)}.lvis .vpt b{font-size:inherit}
+
+.lvis[data-vis=gaps] .vgsun{display:none}.lvis[data-vis=gaps][data-w=day] .vgsun{display:inline}.lvis[data-vis=gaps][data-w=day] .vgmoon{display:none}
+.lvis[data-vis=gaps][data-w=night] .vgsky{fill:#3f4f7a}
+.lvis[data-vis=gaps][data-th=rail] .vgwire,.lvis[data-vis=gaps][data-th=wire] .vgrail{display:none}
+.lvis .vgt2 .zh,.lvis .vgt2 .en{display:block}.lvis .vgt2 .en{font-size:13px;color:var(--en)}.lvis .vgt2 b{font-size:inherit}
 </style></head>
 <body><!--ks--><script>/*ks-core*/(function(){var S="science",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="../voice.js" data-dir="audio/unit06-heat/" defer></script>
 <header><div class="hi">👋 Keira，你好！今天也一起加油吧！ <span class="en">Hi Keira! Let's learn something new today!</span></div><p style="margin:8px 0 0"><a href="./" style="color:#fff;text-decoration:none;font-size:15px;opacity:.95">🏠 首页 Home</a></p><h1><span class="uic">🌡️</span>单元 6：热<small>Unit 6: Heat</small></h1>
@@ -206,14 +344,70 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <marker id="ab113" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fdb"/></marker>
 <marker id="ag113" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker>
 <marker id="ao113" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker>
-</defs><rect x="120" y="95" width="560" height="34" rx="17" fill="#f4fbff" stroke="#7aa7c7" stroke-width="3"/><circle cx="120" cy="112" r="28" fill="#d9362b" stroke="#7aa7c7" stroke-width="3"/><rect x="120" y="106" width="185" height="12" fill="#d9362b"/><line x1="170" y1="95" x2="170" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="170" y="90" text-anchor="middle" font-size="11" fill="#25303b" >0</text><line x1="215" y1="95" x2="215" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="260" y1="95" x2="260" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="260" y="90" text-anchor="middle" font-size="11" fill="#25303b" >20</text><line x1="305" y1="95" x2="305" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="350" y1="95" x2="350" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="350" y="90" text-anchor="middle" font-size="11" fill="#25303b" >40</text><line x1="395" y1="95" x2="395" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="440" y1="95" x2="440" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="440" y="90" text-anchor="middle" font-size="11" fill="#25303b" >60</text><line x1="485" y1="95" x2="485" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="530" y1="95" x2="530" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="530" y="90" text-anchor="middle" font-size="11" fill="#25303b" >80</text><line x1="575" y1="95" x2="575" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="620" y1="95" x2="620" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="620" y="90" text-anchor="middle" font-size="11" fill="#25303b" >100</text><text x="640" y="90" text-anchor="middle" font-size="12" fill="#25303b" font-weight="700" >°C</text><rect x="680" y="100" width="70" height="24" rx="6" fill="#c9d6e0"/><line x1="110" y1="140" x2="110" y2="159" stroke="#8a96a3" stroke-width="1.5"/><text x="110" y="185" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">玻璃泡</text><text x="110" y="199" text-anchor="middle" font-size="11" fill="#1a6f8f">Bulb</text><line x1="250" y1="118" x2="290" y2="159" stroke="#8a96a3" stroke-width="1.5"/><text x="290" y="185" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">酒精柱</text><text x="290" y="199" text-anchor="middle" font-size="11" fill="#1a6f8f">Alcohol column</text><line x1="500" y1="129" x2="500" y2="159" stroke="#8a96a3" stroke-width="1.5"/><text x="500" y="185" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">玻璃管</text><text x="500" y="199" text-anchor="middle" font-size="11" fill="#1a6f8f">Glass tube</text><line x1="715" y1="124" x2="715" y2="159" stroke="#8a96a3" stroke-width="1.5"/><text x="715" y="185" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">捏手处</text><text x="715" y="199" text-anchor="middle" font-size="11" fill="#1a6f8f">Handle</text><text x="400" y="30" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">刻度 Scale（摄氏度 °C）</text><text x="400" y="44.5" text-anchor="middle" font-size="11.5" fill="#1a6f8f">酒精柱随冷热程度上升或下降 the column rises/falls with hotness</text><text x="400" y="222" text-anchor="middle" font-size="12" fill="#1a6f8f" >图中读数 reading ≈ 30°C（视线与液面平行 eye level with the liquid）</text></svg></div></div><figcaption>🖼️ 温度计的部分 <span class="en">Parts of a thermometer</span></figcaption></figure><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">读温度计时，眼睛应该在哪里？</div><div class="en">Where should your eye be when reading a thermometer?</div></div><div class="lopts"><button class="lo" data-k="0">从上面往下看<span class="en">looking down from above</span></button><button class="lo" data-k="1">与液柱的弯月面平行<span class="en">level with the meniscus</span></button><button class="lo" data-k="2">从下面往上看<span class="en">looking up from below</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">斜着看会读错数字。</div><div class="en">Looking at an angle gives a wrong reading.</div></div></div><div class="lsrc">S6 p.130-132</div></div>
-<div class="chunk"><div class="cnum">步骤 4 <span class="en">Step 4</span></div><h4>冰点、沸点和室温 <span class="en">Freezing point, boiling point and room temperature</span></h4><div class="cbody"><div class="zh">水的<mark>冰点</mark>是 <mark>0°C</mark>，<mark>沸点</mark>是 <mark>100°C</mark>。水沸腾后继续加热，温度<mark>保持不变</mark>。热水放在室内，温度会降到<mark>室温</mark>（约 25°C 至 27°C）然后不变。不同的液体有不同的沸点。</div><div class="en">Water <mark>freezes at 0°C</mark> and <mark>boils at 100°C</mark>. Once boiling, more heating keeps it <mark>at the same temperature</mark>. Hot water left in a room cools to <mark>room temperature</mark> (about 25–27°C) and then stays there. Different liquids have different boiling points.</div></div><div class="lq" data-a="2"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">水已经沸腾了，再继续加热 5 分钟，温度会怎样？</div><div class="en">Water is already boiling. After 5 more minutes of heating, the temperature…</div></div><div class="lopts"><button class="lo" data-k="0">降到 90°C<span class="en">drops to 90°C</span></button><button class="lo" data-k="1">升到 120°C<span class="en">rises to 120°C</span></button><button class="lo" data-k="2">保持在 100°C<span class="en">stays at 100°C</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">沸腾时温度保持不变。</div><div class="en">The temperature stays constant while boiling.</div></div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么放在桌上的热水不会一直冷到 0°C？</div><div class="en">Why doesn&#x27;t hot water on the table keep cooling to 0°C?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">热水只会把热传给<mark>较冷的空气</mark>，直到和周围一样温度（<mark>室温</mark>）。温度一样了，就没有热再流出去，温度便保持不变。</div><div class="en">The water only loses heat to the <mark>cooler air</mark> until it is the same temperature (<mark>room temperature</mark>). Then no more heat flows out, so it stays the same.</div></div></div><div class="lsrc">S6 p.133-134</div></div>
+</defs><rect x="120" y="95" width="560" height="34" rx="17" fill="#f4fbff" stroke="#7aa7c7" stroke-width="3"/><circle cx="120" cy="112" r="28" fill="#d9362b" stroke="#7aa7c7" stroke-width="3"/><rect x="120" y="106" width="185" height="12" fill="#d9362b"/><line x1="170" y1="95" x2="170" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="170" y="90" text-anchor="middle" font-size="11" fill="#25303b" >0</text><line x1="215" y1="95" x2="215" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="260" y1="95" x2="260" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="260" y="90" text-anchor="middle" font-size="11" fill="#25303b" >20</text><line x1="305" y1="95" x2="305" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="350" y1="95" x2="350" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="350" y="90" text-anchor="middle" font-size="11" fill="#25303b" >40</text><line x1="395" y1="95" x2="395" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="440" y1="95" x2="440" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="440" y="90" text-anchor="middle" font-size="11" fill="#25303b" >60</text><line x1="485" y1="95" x2="485" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="530" y1="95" x2="530" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="530" y="90" text-anchor="middle" font-size="11" fill="#25303b" >80</text><line x1="575" y1="95" x2="575" y2="105" stroke="#25303b" stroke-width="1.5"/><line x1="620" y1="95" x2="620" y2="110" stroke="#25303b" stroke-width="1.5"/><text x="620" y="90" text-anchor="middle" font-size="11" fill="#25303b" >100</text><text x="640" y="90" text-anchor="middle" font-size="12" fill="#25303b" font-weight="700" >°C</text><rect x="680" y="100" width="70" height="24" rx="6" fill="#c9d6e0"/><line x1="110" y1="140" x2="110" y2="159" stroke="#8a96a3" stroke-width="1.5"/><text x="110" y="185" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">玻璃泡</text><text x="110" y="199" text-anchor="middle" font-size="11" fill="#1a6f8f">Bulb</text><line x1="250" y1="118" x2="290" y2="159" stroke="#8a96a3" stroke-width="1.5"/><text x="290" y="185" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">酒精柱</text><text x="290" y="199" text-anchor="middle" font-size="11" fill="#1a6f8f">Alcohol column</text><line x1="500" y1="129" x2="500" y2="159" stroke="#8a96a3" stroke-width="1.5"/><text x="500" y="185" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">玻璃管</text><text x="500" y="199" text-anchor="middle" font-size="11" fill="#1a6f8f">Glass tube</text><line x1="715" y1="124" x2="715" y2="159" stroke="#8a96a3" stroke-width="1.5"/><text x="715" y="185" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">捏手处</text><text x="715" y="199" text-anchor="middle" font-size="11" fill="#1a6f8f">Handle</text><text x="400" y="30" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700">刻度 Scale（摄氏度 °C）</text><text x="400" y="44.5" text-anchor="middle" font-size="11.5" fill="#1a6f8f">酒精柱随冷热程度上升或下降 the column rises/falls with hotness</text><text x="400" y="222" text-anchor="middle" font-size="12" fill="#1a6f8f" >图中读数 reading ≈ 30°C（视线与液面平行 eye level with the liquid）</text></svg></div></div><figcaption>🖼️ 温度计的部分 <span class="en">Parts of a thermometer</span></figcaption></figure><figure class="lvis" data-vis="thermo">
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">点一个名称，找出它在<b>酒精温度计</b>的哪里。</div><div class="en">Tap a name to find that part of the <b>alcohol thermometer</b>.</div></span></div>
+<div class="vroles vgo3"><button type="button" class="vobj" data-t="bulb" aria-pressed="false"><span class="vrt"><b class="zh">玻璃泡</b><span class="en">bulb</span></span></button><button type="button" class="vobj" data-t="col" aria-pressed="false"><span class="vrt"><b class="zh">酒精柱</b><span class="en">alcohol column</span></span></button><button type="button" class="vobj" data-t="scale" aria-pressed="false"><span class="vrt"><b class="zh">刻度</b><span class="en">scale</span></span></button><button type="button" class="vobj" data-t="tube" aria-pressed="false"><span class="vrt"><b class="zh">玻璃管</b><span class="en">glass tube</span></span></button><button type="button" class="vobj" data-t="grip" aria-pressed="false"><span class="vrt"><b class="zh">捏手处</b><span class="en">grip</span></span></button></div>
+<svg class="vsvg" viewBox="0 0 360 120" role="img" aria-label="酒精温度计的各部分 Parts of an alcohol thermometer">
+<rect width="360" height="120" fill="#fff"/>
+<g class="vtp vtp-tube"><rect x="40" y="40" width="300" height="12" rx="6" fill="#eef7fb" stroke="#7fa7b8" stroke-width="2"/></g>
+<g class="vtp vtp-col"><rect x="40" y="43" width="170" height="6" rx="3" fill="#e53935"/></g>
+<g class="vtp vtp-bulb"><ellipse cx="38" cy="46" rx="14" ry="9" fill="#e53935" stroke="#8e1b18" stroke-width="2"/></g>
+<g class="vtp vtp-scale"><path d="M70 52v12" stroke="#555" stroke-width="1.2"/><path d="M79 52v7" stroke="#555" stroke-width="1.2"/><path d="M88 52v7" stroke="#555" stroke-width="1.2"/><path d="M97 52v7" stroke="#555" stroke-width="1.2"/><path d="M106 52v7" stroke="#555" stroke-width="1.2"/><path d="M115 52v12" stroke="#555" stroke-width="1.2"/><path d="M124 52v7" stroke="#555" stroke-width="1.2"/><path d="M133 52v7" stroke="#555" stroke-width="1.2"/><path d="M142 52v7" stroke="#555" stroke-width="1.2"/><path d="M151 52v7" stroke="#555" stroke-width="1.2"/><path d="M160 52v12" stroke="#555" stroke-width="1.2"/><path d="M169 52v7" stroke="#555" stroke-width="1.2"/><path d="M178 52v7" stroke="#555" stroke-width="1.2"/><path d="M187 52v7" stroke="#555" stroke-width="1.2"/><path d="M196 52v7" stroke="#555" stroke-width="1.2"/><path d="M205 52v12" stroke="#555" stroke-width="1.2"/><path d="M214 52v7" stroke="#555" stroke-width="1.2"/><path d="M223 52v7" stroke="#555" stroke-width="1.2"/><path d="M232 52v7" stroke="#555" stroke-width="1.2"/><path d="M241 52v7" stroke="#555" stroke-width="1.2"/><path d="M250 52v12" stroke="#555" stroke-width="1.2"/><path d="M259 52v7" stroke="#555" stroke-width="1.2"/><path d="M268 52v7" stroke="#555" stroke-width="1.2"/><path d="M277 52v7" stroke="#555" stroke-width="1.2"/><path d="M286 52v7" stroke="#555" stroke-width="1.2"/><path d="M295 52v12" stroke="#555" stroke-width="1.2"/></g>
+<g class="vtp vtp-grip"><circle cx="334" cy="46" r="9" fill="none" stroke="#1f7a4d" stroke-width="3"/></g>
+<g font-size="12" font-weight="700" fill="#444" text-anchor="middle"><text class="vtl vtl-bulb" x="38" y="80">玻璃泡</text><text class="vtl vtl-col" x="130" y="30">酒精柱</text><text class="vtl vtl-scale" x="180" y="84">刻度</text><text class="vtl vtl-tube" x="270" y="30">玻璃管</text><text class="vtl vtl-grip" x="330" y="80">捏手处</text></g>
+</svg>
+<div class="vex vtpx" hidden></div>
+<div class="vstep"><span class="vn">2</span><span class="vtx"><div class="zh">读取读数时，眼睛要放在哪里？选一个视线。</div><div class="en">When you read it, where should your eye be? Choose a line of sight.</div></span></div>
+<div class="vroles vgo3"><button type="button" class="vobj veye" data-e="up" data-ok="0" aria-pressed="false"><span class="vri">👁️</span><span class="vrt"><b class="zh">从上面看</b><span class="en">from above</span></span></button><button type="button" class="vobj veye" data-e="lvl" data-ok="1" aria-pressed="false"><span class="vri">👁️</span><span class="vrt"><b class="zh">与弯月面平行</b><span class="en">level with the meniscus</span></span></button><button type="button" class="vobj veye" data-e="down" data-ok="0" aria-pressed="false"><span class="vri">👁️</span><span class="vrt"><b class="zh">从下面看</b><span class="en">from below</span></span></button></div>
+<svg class="vsvg veyes" viewBox="0 0 360 190" role="img" aria-label="读取温度计读数时的视线 Where to put your eye when reading a thermometer">
+<rect width="360" height="190" fill="#fff"/>
+<rect x="120" y="20" width="30" height="160" rx="6" fill="#eef7fb" stroke="#7fa7b8" stroke-width="2"/>
+<rect x="126" y="100" width="18" height="80" fill="#e53935"/><path d="M126 100q9 -6 18 0" fill="#e53935" stroke="#8e1b18" stroke-width="1.5"/>
+<path d="M150 170h18" stroke="#555" stroke-width="1.5"/><text x="174" y="174" font-size="12" fill="#444">60</text><path d="M150 156h10" stroke="#555" stroke-width="1.5"/><path d="M150 142h10" stroke="#555" stroke-width="1.5"/><path d="M150 128h10" stroke="#555" stroke-width="1.5"/><path d="M150 114h10" stroke="#555" stroke-width="1.5"/><path d="M150 100h18" stroke="#555" stroke-width="1.5"/><text x="174" y="104" font-size="12" fill="#444">70</text><path d="M150 86h10" stroke="#555" stroke-width="1.5"/><path d="M150 72h10" stroke="#555" stroke-width="1.5"/><path d="M150 58h10" stroke="#555" stroke-width="1.5"/><path d="M150 44h10" stroke="#555" stroke-width="1.5"/><path d="M150 30h18" stroke="#555" stroke-width="1.5"/><text x="174" y="34" font-size="12" fill="#444">80</text>
+<g class="vey vey-up"><text x="40" y="52" font-size="24">👁️</text><path d="M68 46L124 100" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/></g>
+<g class="vey vey-lvl"><text x="40" y="108" font-size="24">👁️</text><path d="M68 100H124" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="5 4"/></g>
+<g class="vey vey-down"><text x="40" y="168" font-size="24">👁️</text><path d="M68 156L124 100" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/></g>
+<text x="240" y="104" font-size="13" font-weight="700" fill="#444">← 弯月面</text><text x="252" y="120" font-size="11" fill="#1b6a85">meniscus</text>
+</svg>
+<div class="vread"><div class="vr1 vef"></div><span class="vtag">🖼️ 仿照课本 p.132 的放大图，读数 70°C 跟课本的图一样 <span class="en">based on the magnified picture on p.132; the 70°C reading matches the textbook picture</span></span></div>
+<div class="vcon" hidden><div class="zh">温度计里的酒精柱会根据周围的冷热程度而<b>上升或下降</b>。读数时，视线要与酒精柱或水银柱的<b>弯月面平行</b>。</div>
+<div class="en">The alcohol column <b>rises or falls</b> with how hot or cold it is around it. When reading, keep your eye <b>level with the meniscus</b> of the alcohol or mercury column.</div></div>
+<div class="src">📗 课本 S6 p.131-132</div></figure><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">读温度计时，眼睛应该在哪里？</div><div class="en">Where should your eye be when reading a thermometer?</div></div><div class="lopts"><button class="lo" data-k="0">从上面往下看<span class="en">looking down from above</span></button><button class="lo" data-k="1">与液柱的弯月面平行<span class="en">level with the meniscus</span></button><button class="lo" data-k="2">从下面往上看<span class="en">looking up from below</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">斜着看会读错数字。</div><div class="en">Looking at an angle gives a wrong reading.</div></div></div><div class="lsrc">S6 p.130-132</div></div>
+<div class="chunk"><div class="cnum">步骤 4 <span class="en">Step 4</span></div><h4>冰点、沸点和室温 <span class="en">Freezing point, boiling point and room temperature</span></h4><div class="cbody"><div class="zh">水的<mark>冰点</mark>是 <mark>0°C</mark>，<mark>沸点</mark>是 <mark>100°C</mark>。水沸腾后继续加热，温度<mark>保持不变</mark>。热水放在室内，温度会降到<mark>室温</mark>（约 25°C 至 27°C）然后不变。不同的液体有不同的沸点。</div><div class="en">Water <mark>freezes at 0°C</mark> and <mark>boils at 100°C</mark>. Once boiling, more heating keeps it <mark>at the same temperature</mark>. Hot water left in a room cools to <mark>room temperature</mark> (about 25–27°C) and then stays there. Different liquids have different boiling points.</div></div><figure class="lvis" data-vis="boil" data-i="0" data-pts='[[0, 0], [2, 0], [4, 0], [6, 25], [8, 50], [10, 75], [12, 100], [14, 100], [16, 100]]'>
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">活动 2：用本生灯加热烧杯里的冰块至水沸腾，每隔 2 分钟测量一次。拉动时间，看看温度怎样变化。</div><div class="en">Activity 2: ice in a beaker is heated until the water boils, measured every 2 minutes. Move the time and watch the temperature.</div></span></div>
+<div class="vsl-row"><button type="button" class="vstepb" data-d="-1" aria-label="早 2 分钟 2 min earlier">−</button>
+<input class="vrange" type="range" min="0" max="8" step="1" value="0" aria-label="时间 time"><button type="button" class="vstepb" data-d="1" aria-label="晚 2 分钟 2 min later">+</button></div>
+<svg class="vsvg" viewBox="0 0 360 230" role="img" aria-label="冰块受热至水沸腾的线形图 Line graph of ice heated until the water boils">
+<rect width="360" height="230" fill="#fff"/><path d="M50 30V196.0" stroke="#e3eef5"/><path d="M84 30V196.0" stroke="#e3eef5"/><path d="M118 30V196.0" stroke="#e3eef5"/><path d="M152 30V196.0" stroke="#e3eef5"/><path d="M186 30V196.0" stroke="#e3eef5"/><path d="M220 30V196.0" stroke="#e3eef5"/><path d="M254 30V196.0" stroke="#e3eef5"/><path d="M288 30V196.0" stroke="#e3eef5"/><path d="M322 30V196.0" stroke="#e3eef5"/><path d="M50 196.0H322" stroke="#e3eef5"/><text x="44" y="200.0" font-size="10" text-anchor="end" fill="#555">-20</text><path d="M50 170.0H322" stroke="#e3eef5"/><text x="44" y="174.0" font-size="10" text-anchor="end" fill="#555">0</text><path d="M50 144.0H322" stroke="#e3eef5"/><text x="44" y="148.0" font-size="10" text-anchor="end" fill="#555">20</text><path d="M50 118.0H322" stroke="#e3eef5"/><text x="44" y="122.0" font-size="10" text-anchor="end" fill="#555">40</text><path d="M50 92.0H322" stroke="#e3eef5"/><text x="44" y="96.0" font-size="10" text-anchor="end" fill="#555">60</text><path d="M50 66.0H322" stroke="#e3eef5"/><text x="44" y="70.0" font-size="10" text-anchor="end" fill="#555">80</text><path d="M50 40.0H322" stroke="#e3eef5"/><text x="44" y="44.0" font-size="10" text-anchor="end" fill="#555">100</text><path d="M50 170.0H330M50 30V196.0" stroke="#333" stroke-width="1.5"/><text x="50" y="210.0" font-size="10" text-anchor="middle" fill="#555">0</text><text x="84" y="210.0" font-size="10" text-anchor="middle" fill="#555">2</text><text x="118" y="210.0" font-size="10" text-anchor="middle" fill="#555">4</text><text x="152" y="210.0" font-size="10" text-anchor="middle" fill="#555">6</text><text x="186" y="210.0" font-size="10" text-anchor="middle" fill="#555">8</text><text x="220" y="210.0" font-size="10" text-anchor="middle" fill="#555">10</text><text x="254" y="210.0" font-size="10" text-anchor="middle" fill="#555">12</text><text x="288" y="210.0" font-size="10" text-anchor="middle" fill="#555">14</text><text x="322" y="210.0" font-size="10" text-anchor="middle" fill="#555">16</text>
+<text x="14" y="22" font-size="11" fill="#333">温度 (°C)</text><text x="322" y="224.0" font-size="11" text-anchor="end" fill="#333">时间（分钟）time (min)</text>
+<line class="vbp-sg" data-i="1" x1="50" y1="170.0" x2="84" y2="170.0" stroke="#d35400" stroke-width="2.5"/><line class="vbp-sg" data-i="2" x1="84" y1="170.0" x2="118" y2="170.0" stroke="#d35400" stroke-width="2.5"/><line class="vbp-sg" data-i="3" x1="118" y1="170.0" x2="152" y2="137.5" stroke="#d35400" stroke-width="2.5"/><line class="vbp-sg" data-i="4" x1="152" y1="137.5" x2="186" y2="105.0" stroke="#d35400" stroke-width="2.5"/><line class="vbp-sg" data-i="5" x1="186" y1="105.0" x2="220" y2="72.5" stroke="#d35400" stroke-width="2.5"/><line class="vbp-sg" data-i="6" x1="220" y1="72.5" x2="254" y2="40.0" stroke="#d35400" stroke-width="2.5"/><line class="vbp-sg" data-i="7" x1="254" y1="40.0" x2="288" y2="40.0" stroke="#d35400" stroke-width="2.5"/><line class="vbp-sg" data-i="8" x1="288" y1="40.0" x2="322" y2="40.0" stroke="#d35400" stroke-width="2.5"/><circle class="vbp-pt" data-i="0" cx="50" cy="170.0" r="4.5" fill="#d35400"/><circle class="vbp-pt" data-i="1" cx="84" cy="170.0" r="4.5" fill="#d35400"/><circle class="vbp-pt" data-i="2" cx="118" cy="170.0" r="4.5" fill="#d35400"/><circle class="vbp-pt" data-i="3" cx="152" cy="137.5" r="4.5" fill="#d35400"/><circle class="vbp-pt" data-i="4" cx="186" cy="105.0" r="4.5" fill="#d35400"/><circle class="vbp-pt" data-i="5" cx="220" cy="72.5" r="4.5" fill="#d35400"/><circle class="vbp-pt" data-i="6" cx="254" cy="40.0" r="4.5" fill="#d35400"/><circle class="vbp-pt" data-i="7" cx="288" cy="40.0" r="4.5" fill="#d35400"/><circle class="vbp-pt" data-i="8" cx="322" cy="40.0" r="4.5" fill="#d35400"/>
+<g class="vbl vbl-f"><text x="118" y="158.0" font-size="11" font-weight="700" text-anchor="middle" fill="#1f5fa6">冰点 0°C</text></g>
+<g class="vbl vbl-b"><text x="254" y="30.0" font-size="11" font-weight="700" text-anchor="middle" fill="#c0392b">沸点 100°C</text></g>
+<line class="vbcur" x1="50" y1="30" x2="50" y2="196.0" stroke="#2f7fd1" stroke-width="1.5" stroke-dasharray="4 3"/>
+</svg>
+<div class="vread"><div class="vr1"><span class="zh">第 <b class="vbt0">0</b> 分钟：<b class="vbc0">0</b>°C</span> <span class="en">minute <span class="vbt1">0</span>: <span class="vbc1">0</span>°C</span></div><div class="vr1 vbm"></div>
+<span class="vtag bk">📗 读自课本 S6 p.134 的线形图 <span class="en">read off the textbook line graph</span></span></div>
+<div class="vcon" hidden><div class="zh">水的<b>冰点是 0°C</b>，<b>沸点是 100°C</b>。当水达到沸点后，温度就会<b>保持不变</b>。</div>
+<div class="en">Water's <b>freezing point is 0°C</b> and its <b>boiling point is 100°C</b>. Once the water reaches its boiling point, the temperature <b>stays the same</b>.</div></div>
+<div class="src">📗 课本 S6 p.133-134</div></figure><div class="lq" data-a="2"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">水已经沸腾了，再继续加热 5 分钟，温度会怎样？</div><div class="en">Water is already boiling. After 5 more minutes of heating, the temperature…</div></div><div class="lopts"><button class="lo" data-k="0">降到 90°C<span class="en">drops to 90°C</span></button><button class="lo" data-k="1">升到 120°C<span class="en">rises to 120°C</span></button><button class="lo" data-k="2">保持在 100°C<span class="en">stays at 100°C</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">沸腾时温度保持不变。</div><div class="en">The temperature stays constant while boiling.</div></div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么放在桌上的热水不会一直冷到 0°C？</div><div class="en">Why doesn&#x27;t hot water on the table keep cooling to 0°C?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">热水只会把热传给<mark>较冷的空气</mark>，直到和周围一样温度（<mark>室温</mark>）。温度一样了，就没有热再流出去，温度便保持不变。</div><div class="en">The water only loses heat to the <mark>cooler air</mark> until it is the same temperature (<mark>room temperature</mark>). Then no more heat flows out, so it stays the same.</div></div></div><div class="lsrc">S6 p.133-134</div></div>
 <div class="big"><b>⭐ 大道理</b> <span class="en">Big idea</span><div class="zh">热是会流动的能，总是从热流向冷；温度告诉我们有多热。</div><div class="en">Heat is energy that flows from hot to cold; temperature tells us how hot something is.</div></div>
 <div class="xb" data-i="0" data-kw="[[&quot;能&quot;, &quot;energy&quot;], [&quot;温度&quot;, &quot;temperature&quot;], [&quot;温度计&quot;, &quot;thermometer&quot;], [&quot;热流向冷&quot;, &quot;hot to cold&quot;], [&quot;0°C&quot;, &quot;0°C&quot;], [&quot;100°C&quot;, &quot;100°C&quot;]]"><div class="bt">🗣️ 用自己的话说一说 <span class="en">Explain it back</span></div><div class="zh">热和温度是什么？热怎样流动？</div><div class="en">What are heat and temperature, and which way does heat flow?</div><div class="xbw"><textarea class="xbt" placeholder="用你自己的话写（或按 🎤 说出来）。 Write it in your own words (or tap 🎤 and say it)."></textarea><div class="xbb"><button class="btn alt xbmic" hidden>🎤 说出来 Say it</button><button class="btn xbgo">✅ 对照参考答案 Compare</button></div><div class="xbr" hidden><div class="xbm"><b class="kwl">⭐ 参考答案 Model answer</b><div class="zh"><mark>热是一种能</mark>，<mark>温度</mark>是<mark>冷热程度</mark>，用<mark>温度计</mark>以 <mark>°C</mark> 测量。热总是<mark>从热的地方流向冷的地方</mark>：受热温度升高，散热温度下降。水的冰点 <mark>0°C</mark>，沸点 <mark>100°C</mark>。</div><div class="en"><mark>Heat is energy</mark>; <mark>temperature</mark> is <mark>how hot or cold</mark> something is, measured with a <mark>thermometer</mark> in <mark>°C</mark>. Heat always flows <mark>from hot to cold</mark>: gaining heat raises temperature, losing heat lowers it. Water freezes at <mark>0°C</mark> and boils at <mark>100°C</mark>.</div></div><div class="xbk"><div class="xbkh">🔑 你用到了哪些关键词？（自动打勾，你也可以自己改） <span class="en">Which keywords did you use? (ticked automatically – you can change them)</span></div><label class="xbkw"><input type="checkbox" data-k="0"> <b>能</b> <span class="en">energy</span></label><label class="xbkw"><input type="checkbox" data-k="1"> <b>温度</b> <span class="en">temperature</span></label><label class="xbkw"><input type="checkbox" data-k="2"> <b>温度计</b> <span class="en">thermometer</span></label><label class="xbkw"><input type="checkbox" data-k="3"> <b>热流向冷</b> <span class="en">hot to cold</span></label><label class="xbkw"><input type="checkbox" data-k="4"> <b>0°C</b> <span class="en">0°C</span></label><label class="xbkw"><input type="checkbox" data-k="5"> <b>100°C</b> <span class="en">100°C</span></label><div class="xbs"></div></div></div></div></div>
 <div class="readrow"><button class="ld" data-l="0">☐ 我学会了这一课 I've learned this lesson</button></div></section>
 <section class="lsec" id="l2"><h3><span class="sic">🔥</span><span class="zh">第 2 课 · 6.2 热对物质的影响（热胀冷缩）</span><span class="en">Lesson 2 · 6.2 Effects of Heat on Matter (Thermal Expansion and Contraction)</span></h3>
 <div class="hook"><div class="bt">🤔 你有没有想过…… <span class="en">Have you ever wondered…</span></div><div class="zh">为什么火车铁轨之间要留一点空隙？</div><div class="en">Why are small gaps left between railway tracks?</div><button class="btn alt lrv">💡 看看答案 Reveal</button><div class="lans" hidden><div class="zh">天气热时铁轨会<mark>膨胀</mark>变长，空隙让它有地方伸长，才不会弯曲变形。</div><div class="en">On hot days the rails <mark>expand</mark>; the gaps give them room so they don&#x27;t bend out of shape.</div></div></div>
-<div class="chunk"><div class="cnum">步骤 1 <span class="en">Step 1</span></div><h4>受热膨胀，散热收缩 <span class="en">Expand when heated, contract when cooled</span></h4><div class="cbody"><div class="zh">物质<mark>受热</mark>后变热、温度上升并<mark>膨胀</mark>（变大）；<mark>散热</mark>后变冷、温度下降并<mark>收缩</mark>（变小）。原因是受热时粒子的<mark>振动幅度加大</mark>，需要更多空间。</div><div class="en">When a substance <mark>gains heat</mark> it gets hotter and <mark>expands</mark>; when it <mark>loses heat</mark> it cools and <mark>contracts</mark>. Heated particles <mark>vibrate more widely</mark> and need more room.</div></div><div class="analog"><b>🔁 打个比方</b> <span class="en">Think of it like this</span><div class="zh">像一群人跳舞：音乐越快（越热），动作越大，大家就要站得越开。</div><div class="en">Like a crowd dancing: the faster the music (hotter), the bigger their moves, so they spread out.</div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">物质受热后会怎样？</div><div class="en">What happens when a substance is heated?</div></div><div class="lopts"><button class="lo" data-k="0">膨胀<span class="en">it expands</span></button><button class="lo" data-k="1">收缩<span class="en">it contracts</span></button><button class="lo" data-k="2">没有变化<span class="en">nothing</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">受热膨胀，散热收缩。</div><div class="en">Heat → expand; cool → contract.</div></div></div><div class="lsrc">S6 p.138</div></div>
+<div class="chunk"><div class="cnum">步骤 1 <span class="en">Step 1</span></div><h4>受热膨胀，散热收缩 <span class="en">Expand when heated, contract when cooled</span></h4><div class="cbody"><div class="zh">物质<mark>受热</mark>后变热、温度上升并<mark>膨胀</mark>（变大）；<mark>散热</mark>后变冷、温度下降并<mark>收缩</mark>（变小）。原因是受热时粒子的<mark>振动幅度加大</mark>，需要更多空间。</div><div class="en">When a substance <mark>gains heat</mark> it gets hotter and <mark>expands</mark>; when it <mark>loses heat</mark> it cools and <mark>contracts</mark>. Heated particles <mark>vibrate more widely</mark> and need more room.</div></div><div class="analog"><b>🔁 打个比方</b> <span class="en">Think of it like this</span><div class="zh">像一群人跳舞：音乐越快（越热），动作越大，大家就要站得越开。</div><div class="en">Like a crowd dancing: the faster the music (hotter), the bigger their moves, so they spread out.</div></div><figure class="lvis" data-vis="particles" data-m="mid">
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">物质由粒子组成。让这块物质<b>受热</b>或<b>散热</b>，看看粒子和物质的大小怎样变化。</div><div class="en">Matter is made of particles. Make this block <b>gain</b> or <b>lose heat</b> and watch the particles and the size of the block.</div></span></div>
+<div class="vroles vgo3"><button type="button" class="vobj vpm" data-m="cool" aria-pressed="false"><span class="vri">❄️</span><span class="vrt"><b class="zh">散热</b><span class="en">loses heat</span></span></button><button type="button" class="vobj vpm" data-m="mid" aria-pressed="true"><span class="vri">🌡️</span><span class="vrt"><b class="zh">开始</b><span class="en">start</span></span></button><button type="button" class="vobj vpm" data-m="hot" aria-pressed="false"><span class="vri">🔥</span><span class="vrt"><b class="zh">受热</b><span class="en">gains heat</span></span></button></div>
+<svg class="vsvg" viewBox="0 0 360 170" role="img" aria-label="物质里的粒子示意图 Particles inside a substance (illustration)"><rect width="360" height="170" fill="#fff"/>
+<rect class="vpbox" x="110" y="35" width="140" height="100" rx="6" fill="#eef4fb" stroke="#1f5fa6" stroke-width="2.5" stroke-dasharray="6 4"/><circle class="vpd" data-i="0" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="1" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="2" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="3" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="4" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="5" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="6" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="7" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="8" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="9" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="10" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="11" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="12" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="13" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/><circle class="vpd" data-i="14" r="9" fill="#5c9ded" stroke="#1f5fa6" stroke-width="1.5"/>
+<text class="vpw" x="180" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#444"></text></svg>
+<div class="vread"><div class="vr1 vpt"></div><span class="vtag">🖼️ 示意图，粒子的大小和动作不按比例 <span class="en">illustration; particle size and movement are not to scale</span></span></div>
+<div class="vcon" hidden><div class="zh">物质<b>受热</b>后会变得较热、温度上升和<b>膨胀</b>；<b>散热</b>后会变得较冷、温度下降和<b>收缩</b>。</div>
+<div class="en">A substance that <b>gains heat</b> gets hotter, rises in temperature and <b>expands</b>; one that <b>loses heat</b> gets colder, drops in temperature and <b>contracts</b>.</div></div>
+<div class="src">📗 课本 S6 p.138（含教师的话）</div></figure><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">物质受热后会怎样？</div><div class="en">What happens when a substance is heated?</div></div><div class="lopts"><button class="lo" data-k="0">膨胀<span class="en">it expands</span></button><button class="lo" data-k="1">收缩<span class="en">it contracts</span></button><button class="lo" data-k="2">没有变化<span class="en">nothing</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">受热膨胀，散热收缩。</div><div class="en">Heat → expand; cool → contract.</div></div></div><div class="lsrc">S6 p.138</div></div>
 <div class="chunk"><div class="cnum">步骤 2 <span class="en">Step 2</span></div><h4>三个小实验 <span class="en">Three little experiments</span></h4><div class="cbody"><div class="zh"><mark>铁球和铁环</mark>：加热后铁球穿不过铁环，放进冷水后又穿得过。<mark>彩色水</mark>：放进热水水位上升，冷水中下降。<mark>气球套在瓶口</mark>：瓶放热水气球胀大，冷水中变小。固体、液体、气体都会热胀冷缩。</div><div class="en"><mark>Ball and ring</mark>: after heating, the ball won&#x27;t pass through; after cooling it will. <mark>Coloured water</mark>: level rises in hot water, falls in cold. <mark>Balloon on a bottle</mark>: grows in hot water, shrinks in cold. Solids, liquids and gases all expand and contract.</div></div><figure class="fig"><div class="dgrow"><div class="dgw"><svg class="dg" viewBox="0 0 860 280" role="img" aria-label="铁球与铁环 ball and ring" xmlns="http://www.w3.org/2000/svg" style="max-width:860px"><defs>
 <marker id="ak115" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#25303b"/></marker>
 <marker id="ar115" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9362b"/></marker>
@@ -240,7 +434,21 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <marker id="ao206" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker>
 </defs><rect x="0" y="0" width="640" height="340" rx="14" fill="#ffffff"/><line x1="320" y1="20" x2="320" y2="120" stroke="#25303b" stroke-width="3"/><ellipse cx="320" cy="200" rx="36" ry="10" fill="none" stroke="#555" stroke-width="8"/><line x1="320" y1="20" x2="320" y2="200" stroke="#25303b" stroke-width="3"/><circle cx="320" cy="230" r="30" fill="#5aa0e8" stroke="#25303b" stroke-width="2"/><line x1="356" y1="200" x2="470" y2="200" stroke="#555" stroke-width="8"/><text x="480" y="205" text-anchor="start" font-size="14" fill="#25303b" font-weight="700" >铁环 Ring</text><rect x="250" y="250" width="140" height="80" rx="8" fill="#bfe0ff" opacity=".8"/><text x="320" y="300" text-anchor="middle" font-size="13" fill="#25303b" >冷水 cold water</text><text x="140" y="120" text-anchor="middle" font-size="22" fill="#25303b" font-weight="700" >冷却后</text><text x="140" y="145" text-anchor="middle" font-size="14" fill="#1a6f8f" >After cooling</text><text x="140" y="190" text-anchor="middle" font-size="16" fill="#2e9e5b" font-weight="700" >✔ 穿过 passes</text></svg><div class="acap"><div class="zh">把铁球放进冷水：铁球<b>散热收缩</b>，又能穿过铁环。</div><div class="en">Put the ball in cold water: it <b>contracts</b> and passes through again.</div></div></div><div class="actl"><button class="btn alt ap">⬅ 上一步</button><span class="apos">1 / 3</span><button class="btn alt an">下一步 ➡</button><button class="btn alt aplay">▶ 播放 Play</button></div></div><div class="tryit"><b>🏠 自己试试</b> <span class="en">Try it yourself</span><div class="zh">请大人帮忙：把一个凹陷的乒乓球放进热水里，看看会发生什么，然后说说原因。</div><div class="en">With an adult: put a dented ping-pong ball into hot water. What happens? Explain why.</div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">加热后的铁球为什么穿不过铁环？</div><div class="en">Why can&#x27;t the heated ball pass through the ring?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">铁球<mark>受热膨胀</mark>，变得比铁环的洞大。</div><div class="en">The ball <mark>expands when heated</mark> and becomes bigger than the hole.</div></div></div><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">凹陷的乒乓球放进热水后恢复原状，是因为？</div><div class="en">A dented ping-pong ball pops back in hot water because…</div></div><div class="lopts"><button class="lo" data-k="0">水跑进了球里<span class="en">water gets inside</span></button><button class="lo" data-k="1">里面的空气受热膨胀<span class="en">the air inside expands</span></button><button class="lo" data-k="2">塑料变软又变硬<span class="en">the plastic melts</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">球里的空气受热膨胀，把凹陷推出来。</div><div class="en">The air inside expands and pushes the dent out.</div></div></div><div class="lsrc">S6 p.136-137</div></div>
 <div class="chunk"><div class="cnum">步骤 3 <span class="en">Step 3</span></div><h4>一个特别的例外：水结冰 <span class="en">A special exception: water freezing</span></h4><div class="cbody"><div class="zh">水散热时会收缩，但降到<mark>冰点（0°C）</mark>结成冰时反而会<mark>膨胀</mark>。所以冰块会浮在水面，装满水的瓶子放进冷冻格可能会裂开。</div><div class="en">Water contracts as it cools, but when it <mark>freezes at 0°C</mark> it <mark>expands</mark>. That is why ice floats and a full bottle of water can crack in the freezer.</div></div><div class="misc"><b>🚫 别误会！</b> <span class="en">Don't be fooled!</span><div class="mw">❌ <span class="zh">所有东西变冷都会收缩。</span><span class="en">Everything contracts when it gets colder.</span></div><div class="mr">✅ <span class="zh">水降到 0°C <mark>结冰时会膨胀</mark>，这是特殊的膨胀现象。</span><span class="en">Water <mark>expands when it freezes</mark> at 0°C – a special case.</span></div></div><div class="lq" data-a="2"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">把装满水、盖紧的玻璃瓶放进冷冻格，可能会怎样？</div><div class="en">A full, tightly closed glass bottle of water is put in the freezer. What may happen?</div></div><div class="lopts"><button class="lo" data-k="0">瓶子变大<span class="en">the bottle grows</span></button><button class="lo" data-k="1">水变少<span class="en">the water disappears</span></button><button class="lo" data-k="2">瓶子裂开<span class="en">the bottle cracks</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">水结冰时膨胀，挤破瓶子。</div><div class="en">Water expands as it freezes and cracks the bottle.</div></div></div><div class="lsrc">S6 p.138</div></div>
-<div class="chunk"><div class="cnum">步骤 4 <span class="en">Step 4</span></div><h4>生活中的热胀冷缩 <span class="en">Expansion and contraction in daily life</span></h4><div class="cbody"><div class="zh">铁轨、桥面和人行道地砖之间留<mark>空隙</mark>，避免热天膨胀而变形或裂开；电线<mark>松松地</mark>挂着，避免冷天收缩被扯断。拧不开的金属瓶盖浸热水会膨胀变松；温度计和消防喷头也利用这个原理。</div><div class="en">Gaps are left in rails, bridges and pavements so they don&#x27;t buckle or crack when they expand on hot days; power lines hang <mark>loosely</mark> so they don&#x27;t snap when they contract in the cold. A stuck metal lid loosens in hot water; thermometers and sprinklers use the same idea.</div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么电线要松松地挂在电线杆上？</div><div class="en">Why are power lines hung loosely?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">天气冷时电线会<mark>收缩</mark>变短；挂得太紧会被扯断。</div><div class="en">In cold weather the wires <mark>contract</mark>; if they were tight they could snap.</div></div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">金属瓶盖拧不开，最好的方法是？</div><div class="en">A metal jar lid is stuck. The best trick is to…</div></div><div class="lopts"><button class="lo" data-k="0">把瓶盖浸在热水里<span class="en">dip the lid in hot water</span></button><button class="lo" data-k="1">把瓶子放进冰箱<span class="en">put the jar in the fridge</span></button><button class="lo" data-k="2">用锤子敲<span class="en">hit it with a hammer</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">金属盖受热膨胀，就容易拧开。</div><div class="en">The metal lid expands and loosens.</div></div></div><div class="lsrc">S6 p.139-145</div></div>
+<div class="chunk"><div class="cnum">步骤 4 <span class="en">Step 4</span></div><h4>生活中的热胀冷缩 <span class="en">Expansion and contraction in daily life</span></h4><div class="cbody"><div class="zh">铁轨、桥面和人行道地砖之间留<mark>空隙</mark>，避免热天膨胀而变形或裂开；电线<mark>松松地</mark>挂着，避免冷天收缩被扯断。拧不开的金属瓶盖浸热水会膨胀变松；温度计和消防喷头也利用这个原理。</div><div class="en">Gaps are left in rails, bridges and pavements so they don&#x27;t buckle or crack when they expand on hot days; power lines hang <mark>loosely</mark> so they don&#x27;t snap when they contract in the cold. A stuck metal lid loosens in hot water; thermometers and sprinklers use the same idea.</div></div><figure class="lvis" data-vis="gaps" data-th="rail" data-c="1" data-w="night">
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">活动 7：选铁轨或电线，选情况 1 或情况 2，再从晚上换到白天，看看会发生什么。</div><div class="en">Activity 7: choose the rails or the power lines, choose case 1 or case 2, then switch between night and day and see what happens.</div></span></div>
+<div class="vroles vgo4"><button type="button" class="vobj vgt" data-th="rail" aria-pressed="true"><span class="vri">🚆</span><span class="vrt"><b class="zh">火车铁轨</b><span class="en">railway track</span></span></button><button type="button" class="vobj vgt" data-th="wire" aria-pressed="false"><span class="vri">🔌</span><span class="vrt"><b class="zh">电线</b><span class="en">power lines</span></span></button></div><div class="vroles vgo4"><button type="button" class="vobj vgc" data-c="1" aria-pressed="true"><span class="vrt"><b class="zh">情况 1</b><span class="en vgce"></span></span></button><button type="button" class="vobj vgc" data-c="2" aria-pressed="false"><span class="vrt"><b class="zh">情况 2</b><span class="en vgce"></span></span></button></div>
+<svg class="vsvg" viewBox="0 0 360 170" role="img" aria-label="铁轨和电线的热胀冷缩示意图 Rails and power lines expanding and contracting (illustration)">
+<rect class="vgsky" width="360" height="170" fill="#e3f2fd"/><circle class="vgsun" cx="320" cy="30" r="16" fill="#ffd54a"/><circle class="vgmoon" cx="320" cy="30" r="13" fill="#fff8e1"/>
+<g class="vgrail"><rect y="120" width="360" height="50" fill="#c8b48a"/><g fill="#8d6e63"><rect x="10" y="128" width="12" height="30"/><rect x="40" y="128" width="12" height="30"/><rect x="70" y="128" width="12" height="30"/><rect x="100" y="128" width="12" height="30"/><rect x="130" y="128" width="12" height="30"/><rect x="160" y="128" width="12" height="30"/><rect x="190" y="128" width="12" height="30"/><rect x="220" y="128" width="12" height="30"/><rect x="250" y="128" width="12" height="30"/><rect x="280" y="128" width="12" height="30"/><rect x="310" y="128" width="12" height="30"/><rect x="340" y="128" width="12" height="30"/></g>
+ <path class="vgr1" d="" fill="none" stroke="#546e7a" stroke-width="7"/><path class="vgr2" d="" fill="none" stroke="#546e7a" stroke-width="7"/></g>
+<g class="vgwire"><rect y="140" width="360" height="30" fill="#a5d6a7"/><path d="M60 140V40M300 140V40" stroke="#6d4c41" stroke-width="7"/><path class="vgw1" d="" fill="none" stroke="#263238" stroke-width="2.5"/><path class="vgw2" d="" fill="none" stroke="#263238" stroke-width="2.5"/></g>
+<text class="vgx" x="180" y="108" text-anchor="middle" font-size="22"></text></svg>
+<div class="vroles vgo4"><button type="button" class="vobj vgw" data-w="night" aria-pressed="true"><span class="vri">🌙</span><span class="vrt"><b class="zh">晚上（冷）</b><span class="en">night (cool)</span></span></button><button type="button" class="vobj vgw" data-w="day" aria-pressed="false"><span class="vri">☀️</span><span class="vrt"><b class="zh">白天（热）</b><span class="en">day (hot)</span></span></button></div>
+<div class="vread"><div class="vr1 vgt2"></div><span class="vtag">🖼️ 示意图，变化放大了，不是测量数据 <span class="en">illustration; the changes are exaggerated, not measured data</span></span></div>
+<div class="vcon" hidden><div class="zh">人们应用了<b>热胀冷缩</b>的原理来建造各种设施：火车铁轨间留<b>空隙</b>，电线<b>松弛地</b>悬挂在电杆上。</div>
+<div class="en">People use <b>expansion and contraction</b> when they build things: <b>gaps</b> are left between rails, and power lines hang <b>loosely</b> on the poles.</div></div>
+<div class="src">📗 课本 S6 p.139-140</div></figure><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么电线要松松地挂在电线杆上？</div><div class="en">Why are power lines hung loosely?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">天气冷时电线会<mark>收缩</mark>变短；挂得太紧会被扯断。</div><div class="en">In cold weather the wires <mark>contract</mark>; if they were tight they could snap.</div></div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">金属瓶盖拧不开，最好的方法是？</div><div class="en">A metal jar lid is stuck. The best trick is to…</div></div><div class="lopts"><button class="lo" data-k="0">把瓶盖浸在热水里<span class="en">dip the lid in hot water</span></button><button class="lo" data-k="1">把瓶子放进冰箱<span class="en">put the jar in the fridge</span></button><button class="lo" data-k="2">用锤子敲<span class="en">hit it with a hammer</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">金属盖受热膨胀，就容易拧开。</div><div class="en">The metal lid expands and loosens.</div></div></div><div class="lsrc">S6 p.139-145</div></div>
 <div class="big"><b>⭐ 大道理</b> <span class="en">Big idea</span><div class="zh">热让东西“变大”，冷让东西“变小”——建造铁轨、桥梁和电线时都要想到它。</div><div class="en">Heat makes things &quot;grow&quot;, cold makes them &quot;shrink&quot; – builders must plan for it in rails, bridges and power lines.</div></div>
 <div class="xb" data-i="1" data-kw="[[&quot;膨胀&quot;, &quot;expand&quot;], [&quot;收缩&quot;, &quot;contract&quot;], [&quot;粒子&quot;, &quot;particle&quot;], [&quot;铁轨&quot;, &quot;rail&quot;], [&quot;空隙&quot;, &quot;gap&quot;], [&quot;温度计&quot;, &quot;thermometer&quot;]]"><div class="bt">🗣️ 用自己的话说一说 <span class="en">Explain it back</span></div><div class="zh">热对物质有什么影响？生活中怎样应用？</div><div class="en">What does heat do to matter, and how do we use it in daily life?</div><div class="xbw"><textarea class="xbt" placeholder="用你自己的话写（或按 🎤 说出来）。 Write it in your own words (or tap 🎤 and say it)."></textarea><div class="xbb"><button class="btn alt xbmic" hidden>🎤 说出来 Say it</button><button class="btn xbgo">✅ 对照参考答案 Compare</button></div><div class="xbr" hidden><div class="xbm"><b class="kwl">⭐ 参考答案 Model answer</b><div class="zh">物质<mark>受热膨胀</mark>，<mark>散热收缩</mark>，因为粒子<mark>振动</mark>得更快或更慢。所以<mark>铁轨</mark>要留<mark>空隙</mark>，电线在热天比较<mark>松</mark>；<mark>温度计</mark>和<mark>热气球</mark>也是这样工作的。</div><div class="en">Matter <mark>expands when heated</mark> and <mark>contracts when cooled</mark>, because its particles <mark>vibrate</mark> faster or slower. So <mark>rails</mark> need <mark>gaps</mark>, power lines <mark>sag</mark> on hot days, and <mark>thermometers</mark> and <mark>hot-air balloons</mark> work this way.</div></div><div class="xbk"><div class="xbkh">🔑 你用到了哪些关键词？（自动打勾，你也可以自己改） <span class="en">Which keywords did you use? (ticked automatically – you can change them)</span></div><label class="xbkw"><input type="checkbox" data-k="0"> <b>膨胀</b> <span class="en">expand</span></label><label class="xbkw"><input type="checkbox" data-k="1"> <b>收缩</b> <span class="en">contract</span></label><label class="xbkw"><input type="checkbox" data-k="2"> <b>粒子</b> <span class="en">particle</span></label><label class="xbkw"><input type="checkbox" data-k="3"> <b>铁轨</b> <span class="en">rail</span></label><label class="xbkw"><input type="checkbox" data-k="4"> <b>空隙</b> <span class="en">gap</span></label><label class="xbkw"><input type="checkbox" data-k="5"> <b>温度计</b> <span class="en">thermometer</span></label><div class="xbs"></div></div></div></div></div>
 <div class="readrow"><button class="ld" data-l="1">☐ 我学会了这一课 I've learned this lesson</button></div></section>
@@ -523,4 +731,335 @@ document.querySelectorAll('.dq[data-a]').forEach(function(q){var a=+q.dataset.a,
    rec.onend=function(){rec=null;mic.classList.remove('rec');mic.textContent='🎤 说出来 Say it';};
    try{rec.start();mic.classList.add('rec');mic.textContent='⏹ 停止 Stop';}catch(e){rec=null;}};}
  });})();
+
+// ---------- SB-7 interactive visuals ----------
+document.querySelectorAll('figure.lvis[data-vis=shadow]').forEach(function(f){
+ var d0=+f.dataset.d0,d1=+f.dataset.d1,l0=+f.dataset.l0,l1=+f.dataset.l1,r=f.querySelector('.vrange'),$=function(s){return f.querySelector(s)};
+ function L(d){return l0+(l1-l0)*(d-d0)/(d1-d0);}
+ function paint(){var d=+r.value,l=L(d),bx=40+d*10,hpx=l*13,top=95-hpx/2;
+  $('.vblock').setAttribute('x',bx);$('.vdist').setAttribute('x2',bx);$('.vdt').setAttribute('x',(55+bx)/2);
+  $('.vblt').setAttribute('x',bx+7);$('.vblt2').setAttribute('x',bx+7);
+  $('.vsh').setAttribute('y',top);$('.vsh').setAttribute('height',hpx);$('.vsl').setAttribute('y1',top);$('.vsl').setAttribute('y2',top+hpx);
+  $('.vbeam').setAttribute('points','40,95 330,'+top+' 330,'+(top+hpx));
+  $('.vd').textContent=d;var ls=(Math.round(l*10)/10);$('.vl').textContent=(Number.isInteger(ls)?ls:ls.toFixed(1));
+  var tg=$('.vtag'),bk=(d===d0||d===d1);tg.className='vtag'+(bk?' bk':'');
+  tg.innerHTML=bk?'📗 课本数据 <span class="en">textbook reading · S1 p.4</span>':'≈ 估计值 <span class="en">estimate between the two textbook readings</span>';
+  $('.vcon').innerHTML='<span class="zh">'+(d<=d0+2?'木块靠近光源 → 影子大。':d>=d1-2?'木块远离光源 → 影子小。':'距离越远，影子越小。')+'</span><span class="en">'+(d<=d0+2?'Block close to the lamp → big shadow.':d>=d1-2?'Block far from the lamp → small shadow.':'The further away, the smaller the shadow.')+'</span>';}
+ r.addEventListener('input',paint);
+ f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){r.value=Math.min(d1,Math.max(d0,+r.value+ +b.dataset.s));paint();};});
+ f.querySelectorAll('.vrole').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true',k=b.dataset.r;
+  f.querySelectorAll('.vrole').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-role');}else{b.setAttribute('aria-pressed','true');f.dataset.role=k;f.querySelector('.vex[data-r='+k+']').hidden=false;}};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=circuit]').forEach(function(f){var tried={};
+ f.querySelectorAll('.vobj').forEach(function(b){b.onclick=function(){var k=b.dataset.o,on=b.dataset.c==='1';
+  f.querySelectorAll('.vobj').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.querySelectorAll('.vo').forEach(function(g){g.style.display=g.classList.contains('vo-'+k)?'':'none'});f.querySelector('.vgap').style.display='none';
+  f.querySelector('.vglow').setAttribute('opacity',on?'1':'0');f.querySelector('.vrays').setAttribute('opacity',on?'1':'0');
+  var td=f.querySelector('tr[data-o='+k+'] .vres');td.className='vres '+(on?'y':'n');td.innerHTML=on?'💡 亮 <span class="en">lights up</span>':'⚫ 不亮 <span class="en">does not light</span>';
+  tried[k]=1;if(Object.keys(tried).length===4)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=float]').forEach(function(f){var tried={};
+ f.querySelectorAll('.vobj').forEach(function(b){b.onclick=function(){var k=b.dataset.o,fl=b.dataset.f==='1',g=f.querySelector('.vfo[data-o='+k+']'),x=g.dataset.x;
+  f.querySelectorAll('.vobj').forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});
+  g.style.display='';g.style.transform='translate('+x+'px,34px)';g.dataset.at='';g.getBoundingClientRect();
+  requestAnimationFrame(function(){g.style.transform='translate('+x+'px,'+(fl?70:164)+'px)';g.dataset.at=fl?'top':'bottom';});
+  var td=f.querySelector('tr[data-o='+k+'] .vres');td.className='vres '+(fl?'y':'n');td.innerHTML=fl?'⬆️ 浮 <span class="en">floats</span>':'⬇️ 沉 <span class="en">sinks</span>';
+  tried[k]=1;if(Object.keys(tried).length===6)f.querySelector('.vcon').hidden=false;};});});
+document.querySelectorAll('figure.lvis[data-vis=light]').forEach(function(f){
+ var SH=['0.12','0.5','1'],LB=['1','0.45','0'];
+ f.querySelectorAll('.vobj').forEach(function(b){b.onclick=function(){var c=+b.dataset.c,m=f.querySelector('.vmat');
+  f.querySelectorAll('.vobj').forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});
+  m.style.display='';m.setAttribute('fill',b.dataset.fill);f.querySelector('.vlsh').setAttribute('opacity',SH[c]);f.querySelector('.vlb').setAttribute('opacity',LB[c]);
+  f.querySelector('.vlc0').hidden=true;f.querySelectorAll('.vlc').forEach(function(d){d.hidden=+d.dataset.c!==c});f.dataset.cat=c;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=lever]').forEach(function(f){
+ f.querySelectorAll('.vpt').forEach(function(b){b.onclick=function(){var k=b.dataset.p;
+  f.querySelectorAll('.vpt').forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});
+  f.querySelectorAll('.vmk').forEach(function(m){m.classList.toggle('on',m.dataset.p===k)});
+  f.querySelectorAll('.vex').forEach(function(x){x.hidden=x.dataset.p!==k});};});
+ var mv=f.querySelector('.vmove');mv.onclick=function(){var on=mv.getAttribute('aria-pressed')!=='true';mv.setAttribute('aria-pressed',on?'true':'false');
+  if(on){f.dataset.moved='1';}else{f.removeAttribute('data-moved');}f.querySelector('.vcon').hidden=!on;};});
+
+document.querySelectorAll('figure.lvis[data-vis=pendulum]').forEach(function(f){
+ var btn=f.querySelector('.vplay'),P=[].slice.call(f.querySelectorAll('.vpd')),RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0,t0=0,DUR=20,A=26;
+ function per(g){return 0.8*Math.sqrt(+g.dataset.l/60);}
+ function cnt(g,t){return Math.floor(t/per(g));}
+ function show(t){f.querySelector('.vt').textContent=Math.floor(t);f.querySelector('.vcs').textContent=cnt(P[0],t);f.querySelector('.vcl').textContent=cnt(P[1],t);}
+ function pose(t){P.forEach(function(g){var x=g.querySelector('line').getAttribute('x1');g.setAttribute('transform','rotate('+(A*Math.cos(2*Math.PI*t/per(g))).toFixed(2)+' '+x+' 22)');});}
+ function label(run){btn.setAttribute('aria-pressed',run?'true':'false');btn.querySelector('.vri').textContent=run?'⏸️':'▶️';
+  btn.querySelector('b').textContent=run?'停止':'开始摆动（20 秒）';btn.querySelector('.en').textContent=run?'stop':'start swinging (20 s)';}
+ function stop(){cancelAnimationFrame(raf);raf=0;label(false);pose(0);}
+ function tick(now){if(!t0)t0=now;var t=Math.min(DUR,(now-t0)/1000);pose(t);show(t);if(t>=2)f.querySelector('.vcon').hidden=false;if(t>=DUR){stop();show(DUR);return;}raf=requestAnimationFrame(tick);}
+ btn.onclick=function(){if(raf){stop();return;}
+  if(RM){show(DUR);f.querySelector('.vcon').hidden=false;return;}
+  t0=0;label(true);raf=requestAnimationFrame(tick);};
+ f.dataset.ready='1';});
+
+document.querySelectorAll('figure.lvis[data-vis=elbow]').forEach(function(f){
+ var r=f.querySelector('.vrange'),w=f.querySelector('.vwrap'),fa=f.querySelector('.vfa');
+ function paint(){var a=+r.value;fa.setAttribute('transform','rotate('+(-a)+' 175 140)');f.dataset.angle=a;
+  f.querySelector('.vst').innerHTML=a===0?'手臂<b>伸直</b> <span class="en">arm <b>straight</b></span>':'手臂在肘关节<b>弯曲</b> <span class="en">arm <b>bent</b> at the elbow</span>';}
+ r.addEventListener('input',paint);
+ f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){if(r.disabled)return;r.value=Math.min(135,Math.max(0,+r.value+ +b.dataset.s));paint();};});
+ w.onclick=function(){var on=w.getAttribute('aria-pressed')!=='true';w.setAttribute('aria-pressed',on?'true':'false');
+  f.querySelector('.vcard').style.display=on?'':'none';r.disabled=on;if(on){r.value=0;paint();}f.querySelector('.vcon').hidden=!on;
+  f.querySelectorAll('.vstepb').forEach(function(b){b.disabled=on});};
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=parts]').forEach(function(f){
+ var seen={};
+ f.querySelectorAll('.vobj[data-p]').forEach(function(b){b.onclick=function(){var k=b.dataset.p,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-p]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-part');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.part=k;f.querySelector('.vex[data-p='+k+']').hidden=false;seen[k]=1;
+  if(Object.keys(seen).length>=4)f.querySelector('.vcon').hidden=false;};});});
+document.querySelectorAll('figure.lvis[data-vis=route]').forEach(function(f){
+ var R=JSON.parse(f.dataset.route),P=JSON.parse(f.dataset.pos),i=0,dot=f.querySelector('.vdot'),C={b:'#2a6fdb',r:'#d9362b'},$=function(s){return f.querySelector(s)};
+ function bi(a){return '<span class="zh">'+a[0]+'</span><span class="en">'+a[1]+'</span>';}
+ function paint(){var s=R[i],p=P[s.at];dot.setAttribute('transform','translate('+p[0]+' '+p[1]+')');dot.querySelector('circle').setAttribute('fill',C[s.c]);
+  f.dataset.at=s.at;f.dataset.step=i;$('.vcapt').innerHTML=bi(s.cap);$('.vhint').hidden=true;
+  f.querySelectorAll('.vobj[data-go]').forEach(function(b){b.classList.remove('vok','vno');b.disabled=!s.nx;});
+  if(s.nx){$('.vq').innerHTML=bi(['下一站去哪里？','Where next?']);$('.vcon').hidden=true;$('.vagain').hidden=true;}
+  else{$('.vq').innerHTML='';$('.vcon').hidden=false;$('.vagain').hidden=false;}}
+ f.querySelectorAll('.vobj[data-go]').forEach(function(b){b.onclick=function(){var s=R[i];if(!s.nx)return;
+  if(b.dataset.go===s.nx){i++;paint();}
+  else{b.classList.add('vno');var h=$('.vhint');h.innerHTML='🤔 还不是这里哦。'+bi(s.hint).replace('<span class="en">','<span class="en">Not yet. ');h.hidden=false;}};});
+ $('.vagain').onclick=function(){i=0;paint();};
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=systems]').forEach(function(f){
+ var seen={};
+ f.querySelectorAll('.vobj[data-s]').forEach(function(b){b.onclick=function(){var k=b.dataset.s,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-s]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-sys');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.sys=k;f.querySelector('.vex[data-s='+k+']').hidden=false;seen[k]=1;
+  if(Object.keys(seen).length>=4)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=linked]').forEach(function(f){
+ function sh(sel,on){f.querySelectorAll(sel).forEach(function(e){e.style.display=on?'':'none'});}
+ f.querySelectorAll('.vtog').forEach(function(b){b.onclick=function(){var t=b.dataset.t,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');
+  f.querySelector('.vcon[data-t='+t+']').hidden=!on;
+  if(t==='choke'){sh('.vfood',on);if(on)f.dataset.choke='1';else f.removeAttribute('data-choke');}
+  else{sh('.vbone',!on);sh('.vbroke',on);sh('.vves',!on);sh('.vvesb',on);sh('.vdrops',on);sh('.vswt',on);
+   var w=f.querySelector('.vswell');w.setAttribute('rx',on?70:10);w.setAttribute('ry',on?48:8);w.setAttribute('opacity',on?'.85':'0');}
+  var c=b.querySelector('b'),e=b.querySelector('.en');
+  if(t==='choke'){c.textContent=on?'把食物移走':'让食物卡在食道入口';e.textContent=on?'clear the food':'food gets stuck at the top of the food pipe';}
+  else{c.textContent=on?'重新开始':'让手部骨头折断';e.textContent=on?'start again':'the arm bone breaks';}};});});
+
+document.querySelectorAll('figure.lvis[data-vis=habits]').forEach(function(f){
+ var seen={},n=f.querySelectorAll('.vobj[data-h]').length;
+ f.querySelectorAll('.vobj[data-h]').forEach(function(b){b.onclick=function(){var k=b.dataset.h,on=b.getAttribute('aria-pressed')==='true',S=on?[]:b.dataset.sys.split(' ');
+  f.querySelectorAll('.vobj[data-h]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  f.querySelectorAll('.vsys').forEach(function(t){t.classList.toggle('on',S.indexOf(t.dataset.k)>=0)});
+  if(on){f.removeAttribute('data-h');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.h=k;f.querySelector('.vex[data-h='+k+']').hidden=false;seen[k]=1;
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis.vexpl').forEach(function(f){
+ var seen={},n=f.querySelectorAll('.vobj[data-x]').length;
+ f.querySelectorAll('.vobj[data-x]').forEach(function(b){b.onclick=function(){var k=b.dataset.x,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-x]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-x');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.x=k;var e=f.querySelector('.vex[data-x='+k+']');e.hidden=false;seen[k]=1;
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;
+  var r=e.getBoundingClientRect();if(r.bottom>innerHeight-60||r.top<0)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};});});
+document.querySelectorAll('figure.lvis[data-vis=climate]').forEach(function(f){
+ var $=function(s){return f.querySelector(s)},T={
+  fur:['住在北极的麝牛、驯鹿、北极狐和北极熊身上覆盖着<b>厚毛</b>，能锁住热气，减少身体的热量向外散失。','Musk oxen, reindeer, Arctic foxes and polar bears are covered in <b>thick fur</b> that traps heat and reduces heat loss.','S6 p.50'],
+  fat:['北极海豹和海象的<b>小耳朵、短尾巴和皮下的厚脂肪</b>能帮助它们减少热量散失。','The <b>small ears, short tails and thick fat under the skin</b> of Arctic seals and walruses help them lose less heat.','S6 p.51'],
+  ears:['野兔和耳廓狐利用它们的<b>大耳朵散热</b>。','Hares and fennec foxes use their <b>big ears to lose heat</b>.','S6 p.53'],
+  cold:['生活在寒冷地区的动物以自身的外形特征和特殊本能来<b>保暖</b>。','Animals in cold places use their body features and instincts to <b>keep warm</b>.','S6 p.50'],
+  hot:['沙漠的气候<b>炎热干燥</b>，动物要想办法<b>散热</b>、保持凉爽。','The desert is <b>hot and dry</b>; animals need ways to <b>lose heat</b> and stay cool.','S6 p.52']};
+ function on(k){return $('.vtog2[data-t='+k+']').getAttribute('aria-pressed')==='true';}
+ function paint(){var m=f.dataset.mode,cold=m==='cold',fur=cold&&on('fur'),fat=cold&&on('fat'),ears=!cold&&on('ears');
+  $('.vbg').setAttribute('fill',cold?'#e3f2fd':'#fff4e0');$('.vcold').style.display=cold?'':'none';$('.vhot').style.display=cold?'none':'';
+  f.querySelectorAll('.vtog2').forEach(function(b){b.hidden=b.dataset.m!==m;});
+  $('.vfur').style.display=fur?'':'none';$('.vfat').style.display=fat?'':'none';
+  var big=ears;$('.vearl').setAttribute('d',big?'M150 92L118 30L172 82z':(fat?'M156 90L152 76L166 86z':'M150 92L140 60L168 84z'));
+  $('.vearr').setAttribute('d',big?'M210 92L242 30L188 82z':(fat?'M204 90L208 76L194 86z':'M210 92L220 60L192 84z'));
+  $('.vearh').style.display=ears?'':'none';
+  var L=cold?(34-(fur?13:0)-(fat?11:0)):14,lvl=cold?(fur&&fat?2:(fur||fat?1:0)):(ears?3:4);
+  f.querySelectorAll('.vha').forEach(function(a){var t=+a.dataset.a*Math.PI/180,r=62;a.setAttribute('x1',(Math.cos(t)*r*1.0).toFixed(1));a.setAttribute('y1',(Math.sin(t)*r*0.68).toFixed(1));
+   a.setAttribute('x2',(Math.cos(t)*(r+L)).toFixed(1));a.setAttribute('y2',(Math.sin(t)*(r+L)*0.68).toFixed(1));});
+  f.dataset.lvl=lvl;
+  var W=[['身体散失<b>很多</b>热量 → 很冷！','The body loses <b>a lot</b> of heat → very cold!'],['散失的热量<b>减少了</b>','Heat loss is <b>reduced</b>'],['散失的热量<b>很少</b> → 能保暖','Very <b>little</b> heat is lost → stays warm'],['大耳朵帮助<b>散热</b> → 保持凉爽','Big ears help <b>lose heat</b> → stays cool'],['天气炎热，身体要想办法<b>散热</b>','It is hot; the body needs a way to <b>lose heat</b>']][lvl];
+  $('.vlost').innerHTML='<span class="zh">'+W[0]+'</span> <span class="en">'+W[1]+'</span>';
+  var k=ears?'ears':(cold&&fat?'fat':(cold&&fur?'fur':m)),t=T[k];
+  $('.vtb').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span><span class="vtag bk">📗 课本 '+t[2]+'</span>';}
+ f.querySelectorAll('.vmode').forEach(function(b){b.onclick=function(){f.dataset.mode=b.dataset.mode;f.querySelectorAll('.vmode').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});
+ f.querySelectorAll('.vtog2').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=model]').forEach(function(f){
+ var got={};
+ f.querySelectorAll('.vobj[data-f]').forEach(function(b){b.onclick=function(){var k=b.dataset.f;
+  f.querySelectorAll('.vobj[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.querySelectorAll('.vask').forEach(function(a){a.hidden=a.dataset.f!==k});f.dataset.f=k;};});
+ f.querySelectorAll('.vask').forEach(function(a){var fb=a.querySelector('.vfb');
+  a.querySelectorAll('.vopt').forEach(function(o){o.onclick=function(){a.querySelectorAll('.vopt').forEach(function(x){x.classList.remove('vok','vno')});
+   if(o.dataset.ok==='1'){o.classList.add('vok');fb.className='vfb y';fb.innerHTML='✅ 对了！<span class="en">Correct!</span>';got[a.dataset.f]=1;
+    f.querySelector('.vobj[data-f='+a.dataset.f+']').classList.add('done');var c=Object.keys(got).length;f.querySelector('.vseen').textContent=c;if(c>=4)f.querySelector('.vcon').hidden=false;}
+   else{o.classList.add('vno');fb.className='vfb n';fb.innerHTML='🤔 再想一想：这个特征怎样帮助动物生存？<span class="en">Think again: how does this feature help the animal survive?</span>';}
+   fb.hidden=false;};});});});
+
+document.querySelectorAll('figure.lvis[data-vis=chain]').forEach(function(f){
+ var O=f.dataset.order.split(' '),i=0,S=f.querySelectorAll('.vslot'),h=f.querySelector('.vhint');
+ function reset(){i=0;S.forEach(function(s){s.className='vslot';s.textContent='?'});f.querySelectorAll('.vobj[data-c]').forEach(function(b){b.disabled=false;b.classList.remove('vno')});
+  h.hidden=true;f.querySelector('.vcon').hidden=true;f.querySelector('.vagain').hidden=true;f.dataset.i=0;}
+ f.querySelectorAll('.vobj[data-c]').forEach(function(b){b.onclick=function(){if(b.disabled)return;f.querySelectorAll('.vobj[data-c]').forEach(function(x){x.classList.remove('vno')});
+  if(b.dataset.c===O[i]){var s=S[i];s.className='vslot f';s.innerHTML=b.querySelector('.zh').textContent+'<span class="en">'+b.querySelector('.en').textContent+'</span><span class="vrole2">'+(i===0?'生产者 producer':'消费者 consumer')+'</span>';
+   b.disabled=true;h.hidden=true;i++;f.dataset.i=i;if(i===O.length){f.querySelector('.vcon').hidden=false;f.querySelector('.vagain').hidden=false;}}
+  else{b.classList.add('vno');h.hidden=false;h.innerHTML=i===0?'🤔 食物链从<b>自己制造食物</b>的生物开始。<span class="en">A food chain starts with the living thing that <b>makes its own food</b>.</span>':'🤔 想一想：谁<b>吃</b>'+S[i-1].firstChild.textContent+'？<span class="en">Think: who <b>eats</b> the one before?</span>';}};});
+ f.querySelector('.vagain').onclick=reset;reset();});
+document.querySelectorAll('figure.lvis[data-vis=web]').forEach(function(f){
+ var C=f.dataset.chains.split('|').map(function(c){return c.split(' ')}),N=JSON.parse(f.dataset.names),seen={};
+ f.querySelectorAll('.vwc').forEach(function(b){b.onclick=function(){var k=b.dataset.c,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vwc').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vwe,.vwn').forEach(function(e){e.classList.remove('on')});
+  if(on){f.removeAttribute('data-c');f.querySelector('.vwt').innerHTML='';return;}
+  b.setAttribute('aria-pressed','true');f.dataset.c=k;var L=k==='all'?C:[C[+k]];
+  L.forEach(function(c){c.forEach(function(n,j){f.querySelector('.vwn[data-n='+n+']').classList.add('on');if(j)f.querySelector('.vwe[data-e="'+c[j-1]+'-'+n+'"]').classList.add('on');});});
+  if(k==='all'){f.querySelector('.vwt').innerHTML='<span class="zh">5 条食物链连在一起 = <b>食物网</b></span><span class="en">5 food chains joined together = a <b>food web</b></span>';f.querySelector('.vcon').hidden=false;}
+  else{var c=C[+k];f.querySelector('.vwt').innerHTML='<span class="zh">'+c.map(function(n){return N[n][0]}).join(' → ')+'</span><span class="en">'+c.map(function(n){return N[n][1]}).join(' → ')+'</span>';}
+  seen[k]=1;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=cactus]').forEach(function(f){
+ var seen={};
+ f.querySelectorAll('.vobj[data-c]').forEach(function(b){b.onclick=function(){var k=b.dataset.c,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-c]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-c');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.c=k;f.querySelector('.vex[data-c='+k+']').hidden=false;seen[k]=1;
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=4)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis.vsort').forEach(function(f){
+ var got={},n=f.querySelectorAll('.vobj[data-f]').length;
+ f.querySelectorAll('.vobj[data-f]').forEach(function(b){b.onclick=function(){var k=b.dataset.f;
+  f.querySelectorAll('.vobj[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.querySelectorAll('.vask').forEach(function(a){a.hidden=a.dataset.f!==k});f.dataset.f=k;
+  var a=f.querySelector('.vask[data-f='+k+']'),r=a.getBoundingClientRect();if(r.bottom>innerHeight-40||r.top<0)a.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};});
+ f.querySelectorAll('.vask').forEach(function(a){var fb=a.querySelector('.vfb');
+  a.querySelectorAll('.vopt').forEach(function(o){o.onclick=function(){a.querySelectorAll('.vopt').forEach(function(x){x.classList.remove('vok','vno')});
+   if(o.dataset.p===a.dataset.a){o.classList.add('vok');fb.className='vfb y';fb.innerHTML='✅ 对了！<span class="en">Correct!</span>';a.querySelector('.vtb').hidden=false;got[a.dataset.f]=1;
+    f.querySelector('.vobj[data-f='+a.dataset.f+']').classList.add('done');var c=Object.keys(got).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;}
+   else{o.classList.add('vno');fb.className='vfb n';fb.innerHTML='🤔 再想一想：这个特征对付的是<b>缺水</b>、<b>寒冷</b>还是<b>强风</b>？<span class="en">Think again: is this feature for <b>too little water</b>, <b>cold</b> or <b>strong wind</b>?</span>';}
+   fb.hidden=false;};});});});
+
+(function(){
+ function cell(x,y){return '<line x1="'+(x-4)+'" y1="'+(y-13)+'" x2="'+(x-4)+'" y2="'+(y+13)+'" stroke="#333" stroke-width="2.5"/><line x1="'+(x+4)+'" y1="'+(y-7)+'" x2="'+(x+4)+'" y2="'+(y+7)+'" stroke="#333" stroke-width="5"/>';}
+ function bulb(x,y,g){return '<circle class="vglow" cx="'+x+'" cy="'+y+'" r="19" fill="#ffd54a" style="opacity:'+g+'"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#333" stroke-width="2.2"/><path d="M'+(x-7)+' '+(y-7)+'l14 14M'+(x+7)+' '+(y-7)+'l-14 14" stroke="#333" stroke-width="2"/>';}
+ function cells(m,y){var w=18*m,x0=180-w/2,s='<line x1="30" y1="'+y+'" x2="'+(x0)+'" y2="'+y+'" stroke="#555" stroke-width="2.5"/><line x1="'+(x0+w)+'" y1="'+y+'" x2="330" y2="'+y+'" stroke="#555" stroke-width="2.5"/>';
+  for(var i=0;i<m;i++){s+=cell(x0+9+18*i,y);if(i)s+='<line x1="'+(x0+18*i-1)+'" y1="'+y+'" x2="'+(x0+18*i+5)+'" y2="'+y+'" stroke="#555" stroke-width="2.5"/>';}return s;}
+ function glow(e){return Math.min(1,.12+.28*e);}
+ function series(b,m){var s='<rect width="360" height="180" fill="#fff"/>'+cells(m,30)+'<path d="M30 30V135H330V30" fill="none" stroke="#555" stroke-width="2.5"/>',g=glow(m/b);
+  for(var i=0;i<b;i++){var x=30+300*(i+1)/(b+1);s+='<rect x="'+(x-12)+'" y="130" width="24" height="10" fill="#fff"/>'+bulb(x,135,g);}return s;}
+ function parallel(b,m){var s='<rect width="360" height="180" fill="#fff"/>'+cells(m,22),y0=66,st=b>1?(152-y0)/(b-1):0,g=glow(m);
+  s+='<path d="M30 22V'+(y0+st*(b-1))+'M330 22V'+(y0+st*(b-1))+'" fill="none" stroke="#555" stroke-width="2.5"/>';
+  for(var i=0;i<b;i++){var y=y0+st*i;s+='<line x1="30" y1="'+y+'" x2="330" y2="'+y+'" stroke="#555" stroke-width="2.5"/><rect x="'+(88+60*i)+'" y="'+(y-5)+'" width="24" height="10" fill="#fff"/>'+bulb(100+60*i,y,g);}return s;}
+ var MSG={b1:['增加灯泡：<b>串联</b>电路的灯泡<b>变暗</b>，<b>并联</b>电路的灯泡亮度<b>保持不变</b>。','More bulbs: bulbs in <b>series</b> get <b>dimmer</b>; bulbs in <b>parallel</b> <b>stay the same</b>.'],
+  b0:['减少灯泡：串联电路的灯泡变亮一些，并联电路的灯泡亮度不变。','Fewer bulbs: series bulbs get a little brighter; parallel bulbs stay the same.'],
+  m1:['增加干电池：<b>两种电路</b>的灯泡都<b>更亮</b>，因为电流加强了。','More dry cells: bulbs in <b>both circuits</b> get <b>brighter</b>, because the current is stronger.'],
+  m0:['减少干电池：两种电路的灯泡都变暗。','Fewer dry cells: bulbs in both circuits get dimmer.'],
+  st:['比一比：<b>并联电路的灯泡比串联电路的亮</b>。','Compare: <b>the parallel bulbs are brighter than the series bulbs</b>.']};
+ document.querySelectorAll('figure.lvis[data-vis=bright]').forEach(function(f){
+  var L={b:[2,4],m:[1,3]},tried={};
+  function paint(msg){var b=+f.dataset.b,m=+f.dataset.m;
+   f.querySelector('.vbc[data-c=s]').innerHTML=series(b,m);f.querySelector('.vbc[data-c=p]').innerHTML=parallel(b,m);
+   f.querySelectorAll('.vnum').forEach(function(n){n.textContent=f.dataset[n.dataset.k];});
+   f.querySelectorAll('.vstepb').forEach(function(x){var k=x.dataset.k,v=+f.dataset[k]+ +x.dataset.d;x.disabled=v<L[k][0]||v>L[k][1];});
+   var t=MSG[msg||'st'];f.querySelector('.vbt').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';}
+  f.querySelectorAll('.vstepb').forEach(function(x){x.onclick=function(){var k=x.dataset.k,d=+x.dataset.d,v=+f.dataset[k]+d;if(v<L[k][0]||v>L[k][1])return;
+   f.dataset[k]=v;tried[k]=1;paint(k+(d>0?'1':'0'));if(tried.b&&tried.m)f.querySelector('.vcon').hidden=false;};});
+  paint();});
+})();
+
+document.querySelectorAll('figure.lvis[data-vis=switch]').forEach(function(f){
+ var seen={};
+ function paint(){var ser=f.dataset.mode==='series',s1=f.dataset.s1==='1',s2=f.dataset.s2==='1',A,B;
+  if(ser){A=B=s1&&s2;}else{A=s1;B=s2;}
+  f.querySelectorAll('.vcirc[data-m='+f.dataset.mode+'] .vswg').forEach(function(g){g.classList.toggle('open',f.dataset[g.dataset.s.toLowerCase()]!=='1');});
+  f.querySelectorAll('.vcirc[data-m='+f.dataset.mode+'] .vblb').forEach(function(g){g.classList.toggle('lit',g.dataset.b==='A'?A:B);});
+  f.querySelectorAll('.vcirc[data-m=series] .vw-all').forEach(function(w){w.classList.toggle('on',s1&&s2);});
+  f.querySelectorAll('.vcirc[data-m=parallel] .vw-main').forEach(function(w){w.classList.toggle('on',s1||s2);});
+  f.querySelectorAll('.vcirc[data-m=parallel] .vw-1').forEach(function(w){w.classList.toggle('on',s1);});
+  f.querySelectorAll('.vcirc[data-m=parallel] .vw-2').forEach(function(w){w.classList.toggle('on',s2);});
+  f.querySelectorAll('.vsb').forEach(function(b){var on=f.dataset[b.dataset.s.toLowerCase()]==='1';b.setAttribute('aria-pressed',on?'true':'false');
+   b.querySelector('.vst').textContent=on?'按下（接通）':'拉上（断开）';b.querySelector('.vste').textContent=on?'closed':'open';});
+  var t;if(s1&&s2)t=['两个开关都按下：电路完整，<b>灯泡 A 和 B 都发亮</b>。','Both switches closed: the circuit is complete, so <b>bulbs A and B both light</b>.'];
+  else if(ser)t=['在串联电路中，当其中一个开关被拉上时，电流的通路会中断，因此<b>灯泡全熄灭</b>。','In a series circuit, opening one switch breaks the only path for the current, so <b>all the bulbs go out</b>.'];
+  else t=['在并联电路中，电流有几条通路，每条通路的开关只是控制<b>各别的灯泡</b>。当其中一个开关被拉上时，<b>只有该开关所控制的灯泡会熄灭</b>，其他的灯泡依然会发亮。','In a parallel circuit the current has several paths, and each switch controls <b>its own bulb</b>. Opening one switch puts out <b>only the bulb it controls</b>; the others stay lit.'];
+  if(!(s1&&s2))seen[f.dataset.mode]=1;
+  f.querySelector('.vst2').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';
+  if(seen.series&&seen.parallel)f.querySelector('.vcon').hidden=false;}
+ f.querySelectorAll('.vmd').forEach(function(b){b.onclick=function(){f.dataset.mode=b.dataset.m;f.dataset.s1='1';f.dataset.s2='1';
+  f.querySelectorAll('.vmd').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});
+ f.querySelectorAll('.vsb').forEach(function(b){b.onclick=function(){var k=b.dataset.s.toLowerCase();f.dataset[k]=f.dataset[k]==='1'?'0':'1';paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=thermo]').forEach(function(f){
+ var T={bulb:['<b>玻璃泡</b>：装着酒精，浸进要测量的东西里。','<b>Bulb</b>: holds the alcohol; it goes into what you measure.'],col:['<b>酒精柱</b>：会根据周围的冷热程度而上升或下降。','<b>Alcohol column</b>: rises or falls with how hot or cold it is.'],
+  scale:['<b>刻度</b>：读出温度是多少<b>摄氏度（°C）</b>。','<b>Scale</b>: shows the temperature in <b>degrees Celsius (°C)</b>.'],tube:['<b>玻璃管</b>：酒精柱在里面上升或下降。','<b>Glass tube</b>: the column moves up and down inside it.'],
+  grip:['<b>捏手处</b>：以直立的方式拿着这里。','<b>Grip</b>: hold the thermometer upright here.']},seen={},eyeok=0;
+ function done(){if(Object.keys(seen).length>=5&&eyeok)f.querySelector('.vcon').hidden=false;}
+ f.querySelectorAll('.vobj[data-t]').forEach(function(b){b.onclick=function(){var k=b.dataset.t;f.querySelectorAll('.vobj[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.dataset.t=k;var e=f.querySelector('.vtpx');e.innerHTML='<div class="zh">'+T[k][0]+'</div><div class="en">'+T[k][1]+'</div><span class="vtag bk">📗 课本 S6 p.131-132</span>';e.hidden=false;seen[k]=1;done();};});
+ f.querySelectorAll('.veye').forEach(function(b){b.onclick=function(){f.querySelectorAll('.veye').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');x.classList.remove('vok','vno')});
+  f.dataset.e=b.dataset.e;var ok=b.dataset.ok==='1';b.classList.add(ok?'vok':'vno');
+  f.querySelector('.vef').innerHTML=ok?'<span class="zh">✅ 对了！视线与<b>弯月面平行</b>，读数是 <b>70°C</b>。</span><span class="en">✅ Right! Eye <b>level with the meniscus</b>: the reading is <b>70°C</b>.</span>'
+   :'<span class="zh">❌ 课本打了 ✗：斜着看，读数会<b>不准确</b>。</span><span class="en">❌ The textbook marks this ✗: looking at an angle gives an <b>inaccurate</b> reading.</span>';
+  if(ok)eyeok=1;done();};});});
+
+document.querySelectorAll('figure.lvis[data-vis=boil]').forEach(function(f){
+ var P=JSON.parse(f.dataset.pts),r=f.querySelector('.vrange'),maxi=0;
+ function paint(){var i=+r.value,t=P[i][0],c=P[i][1];if(i>maxi)maxi=i;f.dataset.i=i;
+  f.querySelectorAll('.vbp-pt').forEach(function(p){p.classList.toggle('on',+p.dataset.i<=i)});f.querySelectorAll('.vbp-sg').forEach(function(p){p.classList.toggle('on',+p.dataset.i<=i)});
+  f.querySelector('.vbl-f').classList.toggle('on',i>=2);f.querySelector('.vbl-b').classList.toggle('on',i>=6);
+  var x=50+t*17;f.querySelector('.vbcur').setAttribute('x1',x);f.querySelector('.vbcur').setAttribute('x2',x);
+  f.querySelector('.vbt0').textContent=t;f.querySelector('.vbt1').textContent=t;f.querySelector('.vbc0').textContent=c;f.querySelector('.vbc1').textContent=c;
+  var m=i<2?['冰块受热，但温度还是 0°C。','The ice is heated but stays at 0°C.']:i===2?['<b>冰点</b>：水开始变成冰块时的温度是冰点，即 <b>0°C</b>。','<b>Freezing point</b>: the temperature at which water starts turning into ice, <b>0°C</b>.']
+   :i<6?['继续加热，温度随着时间<b>逐渐上升</b>。','With more heating, the temperature <b>rises steadily</b> with time.']:i===6?['<b>沸点</b>：水开始变成水蒸气时的温度是 <b>100°C</b>。','<b>Boiling point</b>: the temperature where water starts turning into steam is <b>100°C</b>.']
+   :['水达到 100°C 后仍持续加热，温度<b>保持不变</b>。','Heating goes on after 100°C, but the temperature <b>stays the same</b>.'];
+  f.querySelector('.vbm').innerHTML='<span class="zh">'+m[0]+'</span><span class="en">'+m[1]+'</span>';
+  f.querySelectorAll('.vstepb').forEach(function(b){var v=i+ +b.dataset.d;b.disabled=v<0||v>P.length-1;});
+  if(maxi>=P.length-1)f.querySelector('.vcon').hidden=false;}
+ r.oninput=paint;f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){var v=+r.value+ +b.dataset.d;if(v<0||v>P.length-1)return;r.value=v;paint();};});paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=particles]').forEach(function(f){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,D=f.querySelectorAll('.vpd'),box=f.querySelector('.vpbox'),seen={},raf=0,vis=true,t0=0;
+ var S={cool:{w:118,a:1.2,c:'#8fb8f2',t:['<b>散热</b>：粒子的振动幅度<b>减少</b>，靠得较近，物质<b>收缩</b>，温度下降。','<b>Loses heat</b>: the particles vibrate <b>less</b> and sit closer, so the substance <b>contracts</b> and its temperature drops.']},
+  mid:{w:140,a:2.5,c:'#5c9ded',t:['粒子一直在振动。选“受热”或“散热”看看。','The particles are always vibrating. Choose “gains heat” or “loses heat”.']},
+  hot:{w:176,a:5,c:'#e57373',t:['<b>受热</b>：粒子的振动幅度<b>加大</b>，需要更多空间，物质<b>膨胀</b>，温度上升。','<b>Gains heat</b>: the particles vibrate <b>more widely</b> and need more room, so the substance <b>expands</b> and its temperature rises.']}};
+ function base(i,w){var c=i%5,r=Math.floor(i/5),x0=180-w/2,h=100*(w/140);return [x0+w*(c+.5)/5,85-h/2+h*(r+.5)/3];}
+ function draw(now){var s=S[f.dataset.m],w=s.w,h=100*(w/140);box.setAttribute('x',180-w/2);box.setAttribute('width',w);box.setAttribute('y',85-h/2);box.setAttribute('height',h);
+  D.forEach(function(d,i){var b=base(i,w),k=RM?0:(now||0)/1000,dx=s.a*Math.sin(k*9+i*1.7),dy=s.a*Math.cos(k*8+i*2.3);d.setAttribute('cx',(b[0]+dx).toFixed(1));d.setAttribute('cy',(b[1]+dy).toFixed(1));d.setAttribute('fill',s.c);});
+  f.querySelector('.vpw').textContent=f.dataset.m==='hot'?'↔ 变大 expands':f.dataset.m==='cool'?'→← 变小 contracts':'';}
+ function loop(now){draw(now);if(!RM&&vis)raf=requestAnimationFrame(loop);else raf=0;}
+ function paint(){var t=S[f.dataset.m].t;f.querySelector('.vpt').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';draw(performance.now());if(!RM&&vis&&!raf)raf=requestAnimationFrame(loop);}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf&&!RM)raf=requestAnimationFrame(loop);}).observe(f);
+ f.querySelectorAll('.vpm').forEach(function(b){b.onclick=function(){f.dataset.m=b.dataset.m;f.querySelectorAll('.vpm').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  seen[b.dataset.m]=1;if(seen.hot&&seen.cool)f.querySelector('.vcon').hidden=false;paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=gaps]').forEach(function(f){
+ var seen={},$=function(s){return f.querySelector(s)};
+ var CE={rail:{1:'gap left',2:'no gap'},wire:{1:'hung loosely',2:'pulled tight'}},CZ={rail:{1:'有空隙',2:'没有空隙'},wire:{1:'松弛',2:'拉紧'}};
+ function paint(){var th=f.dataset.th,c=f.dataset.c,day=f.dataset.w==='day',t,x='';
+  f.querySelectorAll('.vgc').forEach(function(b){b.querySelector('.zh').textContent='情况 '+b.dataset.c+'：'+CZ[th][b.dataset.c];b.querySelector('.vgce').textContent='case '+b.dataset.c+': '+CE[th][b.dataset.c];});
+  if(th==='rail'){var g=c==='1'?(day?3:12):0,L=day?6:0,y=124;
+   if(c==='2'&&day){$('.vgr1').setAttribute('d','M0 '+y+'H120Q170 '+(y-34)+' 180 '+(y-34));$('.vgr2').setAttribute('d','M180 '+(y-34)+'Q190 '+(y-34)+' 240 '+y+'H360');x='⚠️';
+    t=['没有空隙：天气热时，铁轨<b>膨胀</b>却没有地方伸长，就会<b>弯曲变形</b>。','No gap: on a hot day the rails <b>expand</b> with nowhere to go, so they <b>bend out of shape</b>.'];}
+   else{$('.vgr1').setAttribute('d','M0 '+y+'H'+(180-g/2));$('.vgr2').setAttribute('d','M'+(180+g/2)+' '+y+'H360');
+    t=c==='1'?(day?['天气热时铁轨<b>膨胀</b>变长，空隙变小，但铁轨不会变形。','On a hot day the rails <b>expand</b> and the gap gets smaller, but the rails don\'t bend.']:['晚上天气冷，铁轨<b>收缩</b>，空隙比较大。','At night it is cool, so the rails <b>contract</b> and the gap is wider.'])
+     :['晚上天气冷，铁轨收缩，接在一起没有空隙。','At night the rails contract and meet with no gap.'];}
+   if(c==='1')t=[t[0]+' 火车铁轨间的空隙是为了<b>避免铁轨在天气热时因膨胀而变形</b>。',t[1]+' The gaps are there <b>so the rails don\'t bend when they expand on hot days</b>.'];}
+  else{var sag=c==='1'?(day?70:52):(day?30:8),sag2=sag+14;
+   if(c==='2'&&!day){$('.vgw1').setAttribute('d','M60 50Q110 58 150 66');$('.vgw2').setAttribute('d','M300 50Q250 58 210 66');x='⚡';
+    t=['拉紧的电线：天气冷时电线<b>收缩</b>，被<b>扯断</b>了！','Tight lines: in the cold the wires <b>contract</b> and <b>snap</b>!'];}
+   else{$('.vgw1').setAttribute('d','M60 50Q180 '+(50+sag*2)+' 300 50');$('.vgw2').setAttribute('d','M60 66Q180 '+(66+sag*2)+' 300 66');
+    t=day?['白天天气热，电线<b>膨胀</b>变长，垂得比较低。','In the hot day the wires <b>expand</b> and sag lower.']:['晚上天气冷，松弛的电线<b>收缩</b>变短，但还有空间，不会扯断。','At night the loose wires <b>contract</b>, but there is enough slack, so they don\'t snap.'];}
+   if(c==='1')t=[t[0]+' 松弛的电线悬挂在电杆上是为了<b>防止电线在天气冷时因收缩而扯断</b>。',t[1]+' Lines hang loosely <b>so they don\'t snap when they contract in cold weather</b>.'];}
+  $('.vgx').textContent=x;$('.vgt2').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';
+  if(x)seen[th]=1;if(seen.rail&&seen.wire)$('.vcon').hidden=false;}
+ function grp(cls,attr){f.querySelectorAll(cls).forEach(function(b){b.onclick=function(){f.dataset[attr]=b.dataset[attr];f.querySelectorAll(cls).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});}
+ grp('.vgt','th');grp('.vgc','c');grp('.vgw','w');paint();});
 </script></body></html>
