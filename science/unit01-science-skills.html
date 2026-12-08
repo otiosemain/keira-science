@@ -226,6 +226,59 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 
 .lvis .vwrap{width:100%;margin:6px 0}.lvis .vfa{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vfa{transition:transform .25s ease}}
 .lvis .vrange:disabled{opacity:.4}
+
+.lvis .vgo4{grid-template-columns:1fr 1fr}.lvis .vgo3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.lvis .vgo4{grid-template-columns:1fr 1fr}.lvis .vgo3{grid-template-columns:repeat(3,1fr)}}
+.lvis .vgo3 .vobj{flex-direction:column;align-items:center;text-align:center;padding:6px 4px;gap:2px}.lvis .vgo3 .vrt{align-items:center}
+.lvis[data-vis=parts][data-part] .vp{opacity:.25}.lvis[data-vis=parts][data-part=heart] .vp-heart,.lvis[data-vis=parts][data-part=vessel] .vp-vessel,.lvis[data-vis=parts][data-part=blood] .vp-blood,.lvis[data-vis=parts][data-part=lung] .vp-lung{opacity:1}
+.lvis[data-vis=parts][data-part=vessel] .vp-vessel{stroke-width:6}
+.lvis .vobj.vok{border-color:#1f7a4d;background:#e8f7ee}.lvis .vobj.vno{border-color:#c0392b;background:#fdecea}
+.lvis .vhint{margin-top:4px;color:#a04000;font-size:15px}.lvis .vhint .en{display:block;font-size:13px;color:var(--en)}
+.lvis .vq{font-weight:700;color:#1d5fa6}.lvis .vcapt .en,.lvis .vq .en{display:block;font-size:13.5px;color:var(--en);font-weight:400}
+.lvis .vagain{width:100%;margin:6px 0}.lvis .vagain[hidden]{display:none}.lvis .vcapt b,.lvis .vq b{font-size:inherit}
+.lvis .vdot,.lvis .vp{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vdot{transition:transform .6s ease}.lvis .vp{transition:opacity .25s}}
+
+.lvis[data-vis=systems][data-sys] .vlink{stroke:#e3e6ea}.lvis[data-vis=systems][data-sys] .vnode{opacity:.4}
+.lvis[data-vis=systems][data-sys=resp] .vsl-resp .vlink,.lvis[data-vis=systems][data-sys=skel] .vsl-skel .vlink,.lvis[data-vis=systems][data-sys=dig] .vsl-dig .vlink,.lvis[data-vis=systems][data-sys=exc] .vsl-exc .vlink{stroke:#e08a00;stroke-width:8}
+.lvis[data-vis=systems][data-sys=resp] .vsl-resp .vflow,.lvis[data-vis=systems][data-sys=skel] .vsl-skel .vflow,.lvis[data-vis=systems][data-sys=dig] .vsl-dig .vflow,.lvis[data-vis=systems][data-sys=exc] .vsl-exc .vflow{opacity:1}
+.lvis[data-vis=systems][data-sys=resp] .vn-resp,.lvis[data-vis=systems][data-sys=skel] .vn-skel,.lvis[data-vis=systems][data-sys=dig] .vn-dig,.lvis[data-vis=systems][data-sys=exc] .vn-exc{opacity:1}
+.lvis .vnode,.lvis .vflow,.lvis .vlink{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vnode,.lvis .vflow{transition:opacity .25s}}
+
+.lvis .vtog{width:100%;margin:6px 0}.lvis .vtog[aria-pressed=true]{border-color:#c0392b;background:#fdecea}
+.lvis[data-vis=linked][data-choke] .vair{display:none}
+.lvis .vswell{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vswell{transition:all .5s ease}}
+
+.lvis .vsyss{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.lvis .vsys{display:flex;flex-direction:column;align-items:center;text-align:center;border:2px solid #e3e6ea;background:#f7f8fa;border-radius:10px;padding:4px 2px;opacity:.45}
+.lvis .vsys .zh{font-size:14px}.lvis .vsys .en{font-size:11px;color:var(--en)}
+.lvis .vsys.on{opacity:1;border-color:#1f7a4d;background:#e8f7ee}
+.lvis .vhab .vrt .zh{font-size:13.5px}.lvis .vhab .vrt .en{font-size:11px}
+.lvis .vsys{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vsys{transition:all .25s}}
+
+.lvis .vgh{margin:8px 0 2px;font-size:15px;color:#8a6500}.lvis .vgh .en{font-size:12.5px;color:var(--en)}
+.lvis .vmeth{font-size:16px;margin-bottom:2px}.lvis .vmeth .en{font-size:13px;color:var(--en)}
+.lvis .vex .vtag{margin-top:4px}
+.lvis .vtog2[hidden]{display:none}.lvis .vtog2[aria-pressed=true]{border-color:#1f7a4d;background:#e8f7ee}
+.lvis .vtb .zh{display:block;font-size:15px}.lvis .vtb .en{display:block;font-size:13px;color:var(--en)}.lvis .vtb b,.lvis .vlost b{font-size:inherit}
+.lvis .vlost{font-weight:700;color:#c0392b}.lvis .vlost .en{font-weight:400;font-size:13px;color:var(--en)}
+.lvis .vha{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vha{transition:all .3s ease}}
+
+.lvis[data-vis=model][data-f] .vmp{opacity:.3}.lvis[data-vis=model][data-f=spike] .vmp-spike,.lvis[data-vis=model][data-f=tail] .vmp-tail,.lvis[data-vis=model][data-f=scale] .vmp-scale,.lvis[data-vis=model][data-f=skin] .vmp-skin{opacity:1}
+.lvis .vask{background:#fff;border-radius:10px;padding:6px 10px;margin:6px 0;border-left:5px solid #f0c24b}.lvis .vask .vq .zh,.lvis .vask .vq .en{display:block}
+.lvis .vfb{margin-top:4px;font-weight:700}.lvis .vfb .en{display:block;font-weight:400;font-size:13px;color:var(--en)}.lvis .vfb.y{color:#1f7a4d}.lvis .vfb.n{color:#a04000}
+.lvis .vobj.done{border-color:#1f7a4d}.lvis .vobj.done .vri{background:#1f7a4d;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.lvis .vmp{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vmp{transition:opacity .25s}}
+
+.lvis .vchain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:center;background:#fff;border-radius:10px;padding:8px;margin:6px 0;min-height:48px}
+.lvis .vslot{min-width:52px;padding:4px 6px;border:2px dashed #cfd8e0;border-radius:8px;text-align:center;font-weight:700;font-size:14px;color:#999}
+.lvis .vslot.f{border-style:solid;border-color:#1f7a4d;background:#e8f7ee;color:#1d5c38}.lvis .vslot .en{display:block;font-size:10px;font-weight:400;color:var(--en)}
+.lvis .vslot .vrole2{display:block;font-size:10px;color:#8a6500}
+.lvis .varr{font-weight:800;color:#e08a00}
+.lvis .vobj:disabled{opacity:.45}
+.lvis .vwcs .vobj{justify-content:center;text-align:center}.lvis .vwcs .vrt{align-items:center}
+.lvis .vwe{transition:none}.lvis[data-vis=web][data-c] .vwe{opacity:.25}.lvis[data-vis=web] .vwe.on{opacity:1;stroke:#e08a00;stroke-width:4;marker-end:url(#vwo)}
+.lvis[data-vis=web][data-c] .vwn{opacity:.35}.lvis[data-vis=web] .vwn.on{opacity:1}.lvis[data-vis=web] .vwn.on rect{stroke:#e08a00;fill:#fff8e1}
+.lvis .vwt .zh,.lvis .vwt .en{display:block}.lvis .vwt .en{font-size:13px;color:var(--en)}.lvis .vwt b{font-size:inherit}
 </style></head>
 <body><!--ks--><script>/*ks-core*/(function(){var S="science",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="../voice.js" data-dir="audio/unit01-science-skills/" defer></script>
 <header><div class="hi">👋 Keira，你好！今天也一起加油吧！ <span class="en">Hi Keira! Let's learn something new today!</span></div><p style="margin:8px 0 0"><a href="./" style="color:#fff;text-decoration:none;font-size:15px;opacity:.95">🏠 首页 Home</a></p><h1><span class="uic">🔬</span>单元 1：科学技能<small>Unit 1: Scientific Skills</small></h1>
@@ -305,7 +358,7 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <circle cx="128" cy="150" r="5" fill="#2c3e50"/><circle cx="232" cy="150" r="5" fill="#2c3e50"/>
 <text class="vgap" x="180" y="176" text-anchor="middle" font-size="12" fill="#888">把物体接在这里 the object goes here</text>
 <g class="vo vo-tp" style="display:none"><line x1="135" y1="150" x2="225" y2="150" stroke="#c8a165" stroke-width="5" stroke-linecap="round"/></g><g class="vo vo-pc" style="display:none"><path d="M140 150h70a8 8 0 0 0 0-14h-62a6 6 0 0 0 0 10h54" fill="none" stroke="#8a96a3" stroke-width="3.5"/></g><g class="vo vo-nl" style="display:none"><rect x="138" y="146" width="80" height="7" fill="#7b8794"/><rect x="132" y="140" width="7" height="20" fill="#5f6b77"/><path d="M218 146l10 3.5-10 3.5z" fill="#7b8794"/></g><g class="vo vo-st" style="display:none"><rect x="135" y="143" width="90" height="14" rx="4" fill="#fff" stroke="#e74c3c" stroke-width="2"/><path d="M150 143v14M170 143v14M190 143v14M210 143v14" stroke="#e74c3c" stroke-width="3"/></g>
-<text x="60" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#444">电池 Cell</text><text x="180" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#444">灯泡 Bulb</text>
+<text x="88" y="98" font-size="12" font-weight="700" fill="#444">电池</text><text x="88" y="112" font-size="11" fill="#1b6a85">Cell</text><text x="180" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#444">灯泡 Bulb</text>
 </svg>
 <div class="vfair"><b class="zh">🔒 每次都用同一个电路：同一个电池、同一个灯泡、同样的电线，只换物体。</b><div class="en">The same circuit every time: same cell, same bulb, same wires – only the object changes.</div></div>
 <div class="vstep"><span class="vn">2</span><span class="vtx"><div class="zh">四个物体都试过后，看结果表。</div><div class="en">After testing all four objects, look at the results table.</div></span></div>
@@ -795,4 +848,120 @@ document.querySelectorAll('figure.lvis[data-vis=elbow]').forEach(function(f){
   f.querySelector('.vcard').style.display=on?'':'none';r.disabled=on;if(on){r.value=0;paint();}f.querySelector('.vcon').hidden=!on;
   f.querySelectorAll('.vstepb').forEach(function(b){b.disabled=on});};
  paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=parts]').forEach(function(f){
+ var seen={};
+ f.querySelectorAll('.vobj[data-p]').forEach(function(b){b.onclick=function(){var k=b.dataset.p,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-p]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-part');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.part=k;f.querySelector('.vex[data-p='+k+']').hidden=false;seen[k]=1;
+  if(Object.keys(seen).length>=4)f.querySelector('.vcon').hidden=false;};});});
+document.querySelectorAll('figure.lvis[data-vis=route]').forEach(function(f){
+ var R=JSON.parse(f.dataset.route),P=JSON.parse(f.dataset.pos),i=0,dot=f.querySelector('.vdot'),C={b:'#2a6fdb',r:'#d9362b'},$=function(s){return f.querySelector(s)};
+ function bi(a){return '<span class="zh">'+a[0]+'</span><span class="en">'+a[1]+'</span>';}
+ function paint(){var s=R[i],p=P[s.at];dot.setAttribute('transform','translate('+p[0]+' '+p[1]+')');dot.querySelector('circle').setAttribute('fill',C[s.c]);
+  f.dataset.at=s.at;f.dataset.step=i;$('.vcapt').innerHTML=bi(s.cap);$('.vhint').hidden=true;
+  f.querySelectorAll('.vobj[data-go]').forEach(function(b){b.classList.remove('vok','vno');b.disabled=!s.nx;});
+  if(s.nx){$('.vq').innerHTML=bi(['下一站去哪里？','Where next?']);$('.vcon').hidden=true;$('.vagain').hidden=true;}
+  else{$('.vq').innerHTML='';$('.vcon').hidden=false;$('.vagain').hidden=false;}}
+ f.querySelectorAll('.vobj[data-go]').forEach(function(b){b.onclick=function(){var s=R[i];if(!s.nx)return;
+  if(b.dataset.go===s.nx){i++;paint();}
+  else{b.classList.add('vno');var h=$('.vhint');h.innerHTML='🤔 还不是这里哦。'+bi(s.hint).replace('<span class="en">','<span class="en">Not yet. ');h.hidden=false;}};});
+ $('.vagain').onclick=function(){i=0;paint();};
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=systems]').forEach(function(f){
+ var seen={};
+ f.querySelectorAll('.vobj[data-s]').forEach(function(b){b.onclick=function(){var k=b.dataset.s,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-s]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-sys');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.sys=k;f.querySelector('.vex[data-s='+k+']').hidden=false;seen[k]=1;
+  if(Object.keys(seen).length>=4)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=linked]').forEach(function(f){
+ function sh(sel,on){f.querySelectorAll(sel).forEach(function(e){e.style.display=on?'':'none'});}
+ f.querySelectorAll('.vtog').forEach(function(b){b.onclick=function(){var t=b.dataset.t,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');
+  f.querySelector('.vcon[data-t='+t+']').hidden=!on;
+  if(t==='choke'){sh('.vfood',on);if(on)f.dataset.choke='1';else f.removeAttribute('data-choke');}
+  else{sh('.vbone',!on);sh('.vbroke',on);sh('.vves',!on);sh('.vvesb',on);sh('.vdrops',on);sh('.vswt',on);
+   var w=f.querySelector('.vswell');w.setAttribute('rx',on?70:10);w.setAttribute('ry',on?48:8);w.setAttribute('opacity',on?'.85':'0');}
+  var c=b.querySelector('b'),e=b.querySelector('.en');
+  if(t==='choke'){c.textContent=on?'把食物移走':'让食物卡在食道入口';e.textContent=on?'clear the food':'food gets stuck at the top of the food pipe';}
+  else{c.textContent=on?'重新开始':'让手部骨头折断';e.textContent=on?'start again':'the arm bone breaks';}};});});
+
+document.querySelectorAll('figure.lvis[data-vis=habits]').forEach(function(f){
+ var seen={},n=f.querySelectorAll('.vobj[data-h]').length;
+ f.querySelectorAll('.vobj[data-h]').forEach(function(b){b.onclick=function(){var k=b.dataset.h,on=b.getAttribute('aria-pressed')==='true',S=on?[]:b.dataset.sys.split(' ');
+  f.querySelectorAll('.vobj[data-h]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  f.querySelectorAll('.vsys').forEach(function(t){t.classList.toggle('on',S.indexOf(t.dataset.k)>=0)});
+  if(on){f.removeAttribute('data-h');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.h=k;f.querySelector('.vex[data-h='+k+']').hidden=false;seen[k]=1;
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis.vexpl').forEach(function(f){
+ var seen={},n=f.querySelectorAll('.vobj[data-x]').length;
+ f.querySelectorAll('.vobj[data-x]').forEach(function(b){b.onclick=function(){var k=b.dataset.x,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-x]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-x');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.x=k;var e=f.querySelector('.vex[data-x='+k+']');e.hidden=false;seen[k]=1;
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;
+  var r=e.getBoundingClientRect();if(r.bottom>innerHeight-60||r.top<0)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};});});
+document.querySelectorAll('figure.lvis[data-vis=climate]').forEach(function(f){
+ var $=function(s){return f.querySelector(s)},T={
+  fur:['住在北极的麝牛、驯鹿、北极狐和北极熊身上覆盖着<b>厚毛</b>，能锁住热气，减少身体的热量向外散失。','Musk oxen, reindeer, Arctic foxes and polar bears are covered in <b>thick fur</b> that traps heat and reduces heat loss.','S6 p.50'],
+  fat:['北极海豹和海象的<b>小耳朵、短尾巴和皮下的厚脂肪</b>能帮助它们减少热量散失。','The <b>small ears, short tails and thick fat under the skin</b> of Arctic seals and walruses help them lose less heat.','S6 p.51'],
+  ears:['野兔和耳廓狐利用它们的<b>大耳朵散热</b>。','Hares and fennec foxes use their <b>big ears to lose heat</b>.','S6 p.53'],
+  cold:['生活在寒冷地区的动物以自身的外形特征和特殊本能来<b>保暖</b>。','Animals in cold places use their body features and instincts to <b>keep warm</b>.','S6 p.50'],
+  hot:['沙漠的气候<b>炎热干燥</b>，动物要想办法<b>散热</b>、保持凉爽。','The desert is <b>hot and dry</b>; animals need ways to <b>lose heat</b> and stay cool.','S6 p.52']};
+ function on(k){return $('.vtog2[data-t='+k+']').getAttribute('aria-pressed')==='true';}
+ function paint(){var m=f.dataset.mode,cold=m==='cold',fur=cold&&on('fur'),fat=cold&&on('fat'),ears=!cold&&on('ears');
+  $('.vbg').setAttribute('fill',cold?'#e3f2fd':'#fff4e0');$('.vcold').style.display=cold?'':'none';$('.vhot').style.display=cold?'none':'';
+  f.querySelectorAll('.vtog2').forEach(function(b){b.hidden=b.dataset.m!==m;});
+  $('.vfur').style.display=fur?'':'none';$('.vfat').style.display=fat?'':'none';
+  var big=ears;$('.vearl').setAttribute('d',big?'M150 92L118 30L172 82z':(fat?'M156 90L152 76L166 86z':'M150 92L140 60L168 84z'));
+  $('.vearr').setAttribute('d',big?'M210 92L242 30L188 82z':(fat?'M204 90L208 76L194 86z':'M210 92L220 60L192 84z'));
+  $('.vearh').style.display=ears?'':'none';
+  var L=cold?(34-(fur?13:0)-(fat?11:0)):14,lvl=cold?(fur&&fat?2:(fur||fat?1:0)):(ears?3:4);
+  f.querySelectorAll('.vha').forEach(function(a){var t=+a.dataset.a*Math.PI/180,r=62;a.setAttribute('x1',(Math.cos(t)*r*1.0).toFixed(1));a.setAttribute('y1',(Math.sin(t)*r*0.68).toFixed(1));
+   a.setAttribute('x2',(Math.cos(t)*(r+L)).toFixed(1));a.setAttribute('y2',(Math.sin(t)*(r+L)*0.68).toFixed(1));});
+  f.dataset.lvl=lvl;
+  var W=[['身体散失<b>很多</b>热量 → 很冷！','The body loses <b>a lot</b> of heat → very cold!'],['散失的热量<b>减少了</b>','Heat loss is <b>reduced</b>'],['散失的热量<b>很少</b> → 能保暖','Very <b>little</b> heat is lost → stays warm'],['大耳朵帮助<b>散热</b> → 保持凉爽','Big ears help <b>lose heat</b> → stays cool'],['天气炎热，身体要想办法<b>散热</b>','It is hot; the body needs a way to <b>lose heat</b>']][lvl];
+  $('.vlost').innerHTML='<span class="zh">'+W[0]+'</span> <span class="en">'+W[1]+'</span>';
+  var k=ears?'ears':(cold&&fat?'fat':(cold&&fur?'fur':m)),t=T[k];
+  $('.vtb').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span><span class="vtag bk">📗 课本 '+t[2]+'</span>';}
+ f.querySelectorAll('.vmode').forEach(function(b){b.onclick=function(){f.dataset.mode=b.dataset.mode;f.querySelectorAll('.vmode').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});
+ f.querySelectorAll('.vtog2').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=model]').forEach(function(f){
+ var got={};
+ f.querySelectorAll('.vobj[data-f]').forEach(function(b){b.onclick=function(){var k=b.dataset.f;
+  f.querySelectorAll('.vobj[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.querySelectorAll('.vask').forEach(function(a){a.hidden=a.dataset.f!==k});f.dataset.f=k;};});
+ f.querySelectorAll('.vask').forEach(function(a){var fb=a.querySelector('.vfb');
+  a.querySelectorAll('.vopt').forEach(function(o){o.onclick=function(){a.querySelectorAll('.vopt').forEach(function(x){x.classList.remove('vok','vno')});
+   if(o.dataset.ok==='1'){o.classList.add('vok');fb.className='vfb y';fb.innerHTML='✅ 对了！<span class="en">Correct!</span>';got[a.dataset.f]=1;
+    f.querySelector('.vobj[data-f='+a.dataset.f+']').classList.add('done');var c=Object.keys(got).length;f.querySelector('.vseen').textContent=c;if(c>=4)f.querySelector('.vcon').hidden=false;}
+   else{o.classList.add('vno');fb.className='vfb n';fb.innerHTML='🤔 再想一想：这个特征怎样帮助动物生存？<span class="en">Think again: how does this feature help the animal survive?</span>';}
+   fb.hidden=false;};});});});
+
+document.querySelectorAll('figure.lvis[data-vis=chain]').forEach(function(f){
+ var O=f.dataset.order.split(' '),i=0,S=f.querySelectorAll('.vslot'),h=f.querySelector('.vhint');
+ function reset(){i=0;S.forEach(function(s){s.className='vslot';s.textContent='?'});f.querySelectorAll('.vobj[data-c]').forEach(function(b){b.disabled=false;b.classList.remove('vno')});
+  h.hidden=true;f.querySelector('.vcon').hidden=true;f.querySelector('.vagain').hidden=true;f.dataset.i=0;}
+ f.querySelectorAll('.vobj[data-c]').forEach(function(b){b.onclick=function(){if(b.disabled)return;f.querySelectorAll('.vobj[data-c]').forEach(function(x){x.classList.remove('vno')});
+  if(b.dataset.c===O[i]){var s=S[i];s.className='vslot f';s.innerHTML=b.querySelector('.zh').textContent+'<span class="en">'+b.querySelector('.en').textContent+'</span><span class="vrole2">'+(i===0?'生产者 producer':'消费者 consumer')+'</span>';
+   b.disabled=true;h.hidden=true;i++;f.dataset.i=i;if(i===O.length){f.querySelector('.vcon').hidden=false;f.querySelector('.vagain').hidden=false;}}
+  else{b.classList.add('vno');h.hidden=false;h.innerHTML=i===0?'🤔 食物链从<b>自己制造食物</b>的生物开始。<span class="en">A food chain starts with the living thing that <b>makes its own food</b>.</span>':'🤔 想一想：谁<b>吃</b>'+S[i-1].firstChild.textContent+'？<span class="en">Think: who <b>eats</b> the one before?</span>';}};});
+ f.querySelector('.vagain').onclick=reset;reset();});
+document.querySelectorAll('figure.lvis[data-vis=web]').forEach(function(f){
+ var C=f.dataset.chains.split('|').map(function(c){return c.split(' ')}),N=JSON.parse(f.dataset.names),seen={};
+ f.querySelectorAll('.vwc').forEach(function(b){b.onclick=function(){var k=b.dataset.c,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vwc').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vwe,.vwn').forEach(function(e){e.classList.remove('on')});
+  if(on){f.removeAttribute('data-c');f.querySelector('.vwt').innerHTML='';return;}
+  b.setAttribute('aria-pressed','true');f.dataset.c=k;var L=k==='all'?C:[C[+k]];
+  L.forEach(function(c){c.forEach(function(n,j){f.querySelector('.vwn[data-n='+n+']').classList.add('on');if(j)f.querySelector('.vwe[data-e="'+c[j-1]+'-'+n+'"]').classList.add('on');});});
+  if(k==='all'){f.querySelector('.vwt').innerHTML='<span class="zh">5 条食物链连在一起 = <b>食物网</b></span><span class="en">5 food chains joined together = a <b>food web</b></span>';f.querySelector('.vcon').hidden=false;}
+  else{var c=C[+k];f.querySelector('.vwt').innerHTML='<span class="zh">'+c.map(function(n){return N[n][0]}).join(' → ')+'</span><span class="en">'+c.map(function(n){return N[n][1]}).join(' → ')+'</span>';}
+  seen[k]=1;};});});
 </script></body></html>
