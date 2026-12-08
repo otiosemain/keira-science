@@ -426,18 +426,27 @@ var ST={choices:{p1:null,p2:null,pz:null,op:null,ac:null,fs:null,fw:null},tries:
 var KEYMAP={story:'a1',opinion:'a2',star:'a3',feel:'a4'};
 var savedBy={};['story','opinion','star','feel'].forEach(function(k){savedBy[k]=jget(K(KEYMAP[k]),null)});
 
+var BT={},CT={};   /* per-item edit times for this page load (only edited items are written; storage keeps the rest) */
+function mergeLocal(mine,stored){   /* fallback when sync.js is not loaded: same rules as KS.speakMerge */
+  var o=JSON.parse(JSON.stringify(stored||{}));['b','c'].forEach(function(f){o[f]=o[f]||{};o[f+'t']=o[f+'t']||{};Object.keys(mine[f]).forEach(function(k){if(!(k in o[f])||(+mine[f+'t'][k]||0)>=(+o[f+'t'][k]||+o.ts||0)){o[f][k]=mine[f][k];o[f+'t'][k]=mine[f+'t'][k]}})});
+  o.done=!!(o.done||mine.done);if('solved' in mine)o.solved=!!(o.solved||mine.solved);if('tries' in mine)o.tries=Math.max(+o.tries||0,mine.tries);
+  if(mine.r&&(!o.r||mine.r.score>=o.r.score))o.r=mine.r;var bs=Math.max(+o.best||-1,o.r?o.r.score:-1);if(bs>=0)o.best=bs;o.ts=Math.max(+o.ts||0,mine.ts);return o}
 function persist(){
-  /* one key per activity: ks:speaking:s001:a1..a4 (newest wins when synced) */
+  /* one key per activity: ks:speaking:s001:a1..a4. Field-level merge with what is stored (and synced), never a blind overwrite. */
   var a={story:['p1','p2','pz'],opinion:['op'],star:['ac'],feel:['fs','fw']};
   Object.keys(KEYMAP).forEach(function(kind){
-    var ids=BOXIDS[kind]||[],b={};ids.forEach(function(id){var t=BOX[id];if(t)b[id]=t.value});
-    var ch={};(a[kind]||[]).forEach(function(c){ch[c]=ST.choices[c]});
-    var any=ids.some(function(id){return b[id]})||Object.keys(ch).some(function(c){return ch[c]!=null});
-    if(!any&&!ST.done[kind])return;
-    var prev=jget(K(KEYMAP[kind]),{});
-    var o={b:b,c:ch,done:!!ST.done[kind],r:ST.res[kind]?{score:ST.res[kind].pct,words:ST.res[kind].words,sents:ST.res[kind].sents,conns:ST.res[kind].conns,desc:ST.res[kind].desc}:(prev.r||null),ts:Date.now()};
-    if(kind==='story'){o.tries=ST.tries;o.solved=ST.solved}
-    if(JSON.stringify(Object.assign({},o,{ts:0}))!==JSON.stringify(Object.assign({},prev,{ts:0})))jset(K(KEYMAP[kind]),o);
+    var key=K(KEYMAP[kind]),now=Date.now(),mine={b:{},bt:{},c:{},ct:{},done:!!ST.done[kind],ts:now},any=false;
+    (BOXIDS[kind]||[]).forEach(function(id){if(BT[id]&&BOX[id]){mine.b[id]=BOX[id].value;mine.bt[id]=BT[id];any=true}});
+    (a[kind]||[]).forEach(function(c){if(CT[c]&&ST.choices[c]!=null){mine.c[c]=ST.choices[c];mine.ct[c]=CT[c];any=true}});
+    if(ST.res[kind]){var R=ST.res[kind];mine.r={score:R.pct,words:R.words,sents:R.sents,conns:R.conns,desc:R.desc};any=true}
+    if(kind==='story'&&(ST.tries||ST.solved)){mine.tries=ST.tries;mine.solved=ST.solved;any=true}
+    if(!any&&!mine.done)return;
+    var raw=null;try{raw=localStorage.getItem(key)}catch(e){}
+    var out;
+    if(window.KS&&KS.speakMerge&&raw){out=KS.speakMerge(key,JSON.stringify(mine),raw)}
+    else out=JSON.stringify(raw?mergeLocal(mine,jget(key,{})):mine);
+    var cmp=function(x){try{var o=JSON.parse(x);delete o.ts;return JSON.stringify(o)}catch(e){return x}};
+    if(!raw||cmp(out)!==cmp(raw)){try{localStorage.setItem(key,out)}catch(e){}}
   });
 }
 function markDay(){var d=jget(KG('days-read'),{});var t=today();if(!d[t]){d[t]=true;jset(KG('days-read'),d)}}
@@ -465,7 +474,7 @@ function makeBox(host,kind,id,label,sub,chips,rows,ph){
   d.fill=fill;fill();
   $('.mic',d).onclick=function(){mic(this,ta,msg)};
   $('.tts',d).onclick=function(){if(ta.value.trim())say(ta.value);else msg.textContent='Write or say something first, then I can read it to you!'};
-  ta.addEventListener('input',function(){if(msg.textContent&&msg.textContent.indexOf('Listening')!==0)msg.textContent='';persistSoon()});
+  ta.addEventListener('input',function(){BT[id]=Date.now();if(msg.textContent&&msg.textContent.indexOf('Listening')!==0)msg.textContent='';persistSoon()});
   return d;
 }
 var pt=null;function persistSoon(){clearTimeout(pt);pt=setTimeout(persist,500)}
@@ -473,7 +482,7 @@ function choices(host,list,key,onPick){
   host.innerHTML='';
   list.forEach(function(o,i){
     var b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML=o.t;b.dataset.v=o.v;
-    b.onclick=function(){onPick(o,b)};host.appendChild(b);
+    b.onclick=function(){CT[key]=Date.now();onPick(o,b)};host.appendChild(b);
   });
 }
 function mark(host,v,cls){$$('.choice',host).forEach(function(b){b.classList.remove('sel','good','bad');if(b.dataset.v===v)b.classList.add(cls||'sel')})}
@@ -529,7 +538,7 @@ makeBox($('#sbox'),'star','s4','R — Result','What happened? How did you feel? 
 var FS=[{v:'music',t:'🎵 Your music stopped in the middle of a show!'},{v:'win',t:'🏆 Your team just won a big round!'},{v:'new',t:'👧 A new girl is sitting alone in your class.'}];
 choices($('#fc'),FS,'fs',function(o){setFs(o.v);persist()});
 function setFs(v){ST.choices.fs=v;mark($('#fc'),v);$('#fbox-card').classList.remove('hidden')}
-var fwh=$('#fw');['thrilled','nervous','proud','disappointed','embarrassed','surprised','relieved','determined'].forEach(function(w){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=w;b.onclick=function(){ST.choices.fw=w;var ta=BOX.f1;if(/I felt _{2,}/.test(ta.value)){ta.value=ta.value.replace(/(I felt )_{2,}/,'$1'+w);ta.dispatchEvent(new Event('input'))}else insertAt(ta,w)};fwh.appendChild(b)});
+var fwh=$('#fw');['thrilled','nervous','proud','disappointed','embarrassed','surprised','relieved','determined'].forEach(function(w){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=w;b.onclick=function(){ST.choices.fw=w;CT.fw=Date.now();var ta=BOX.f1;if(/I felt _{2,}/.test(ta.value)){ta.value=ta.value.replace(/(I felt )_{2,}/,'$1'+w);ta.dispatchEvent(new Event('input'))}else insertAt(ta,w)};fwh.appendChild(b)});
 makeBox($('#fbox'),'feel','f1','Your sentence','Use: I felt ______, so I ______. Then add “because…”.',function(){return ['I felt ______, so I ______.',', so I',', because','I felt']},3);
 
 /* ---------- checking + feedback ---------- */

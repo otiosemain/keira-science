@@ -75,10 +75,43 @@
     if (best && tail.indexOf(best) < 0) tail.unshift(best);     // never lose the best score
     return tail;
   }
+  // ---- Speaking Corner (ks:speaking:sNNN:aN answer records): field-level merge so neither side is ever lost ----
+  // answers/choices: per item, the most recent edit wins (bt/ct = per-item edit times, falling back to the record ts);
+  // done/solved: OR; tries/best score: max; r (auto-score) = the higher score. Applies ONLY to ks:speaking: keys.
+  function speakMergeAnswer(lv, lt, cv, ct) {
+    var A = J(lv, null), B = J(cv, null);
+    if (!A || typeof A !== 'object' || Array.isArray(A)) return cv; if (!B || typeof B !== 'object' || Array.isArray(B)) return lv;
+    var ta = +A.ts || lt || 0, tb = +B.ts || ct || 0, newer = ta >= tb ? A : B, o = {}, k;
+    for (k in (ta >= tb ? B : A)) o[k] = (ta >= tb ? B : A)[k];
+    for (k in newer) o[k] = newer[k];
+    function items(f, ft) {
+      var va = A[f] || {}, vb = B[f] || {}, ma = A[ft] || {}, mb = B[ft] || {}, out = {}, outt = {}, seen = {};
+      Object.keys(va).concat(Object.keys(vb)).forEach(function (i) {
+        if (seen[i]) return; seen[i] = 1;
+        var x = +ma[i] || ta, y = +mb[i] || tb;
+        if (!(i in vb) || ((i in va) && x >= y)) { out[i] = va[i]; outt[i] = x; } else { out[i] = vb[i]; outt[i] = y; }
+      });
+      o[f] = out; o[ft] = outt;
+    }
+    items('b', 'bt'); items('c', 'ct');
+    o.done = !!(A.done || B.done);
+    if ('solved' in A || 'solved' in B) o.solved = !!(A.solved || B.solved);
+    if ('tries' in A || 'tries' in B) o.tries = Math.max(+A.tries || 0, +B.tries || 0);
+    var sa = A.r && A.r.score != null ? +A.r.score : -1, sb = B.r && B.r.score != null ? +B.r.score : -1;
+    o.r = sa < 0 && sb < 0 ? (newer.r || null) : (sa > sb ? A.r : sb > sa ? B.r : newer.r);
+    var best = Math.max(+A.best || -1, +B.best || -1, sa, sb); if (best >= 0) o.best = best;
+    o.ts = Math.max(ta, tb);
+    return JSON.stringify(o);
+  }
+  function speakMerge(sub, lv, lt, cv, ct) {
+    if (/^s\d+:a\d+$/.test(sub)) return speakMergeAnswer(lv, lt, cv, ct);
+    return null;                                    // -read maps (days, badges) and runs-quiz use the general union rules below
+  }
   // returns merged string value (or null if both missing)
   function mergeValue(key, lv, lt, cv, ct) {
     if (lv == null) return cv; if (cv == null) return lv; if (lv === cv) return lv;
     var sub = split(key) ? split(key)[1] : key, newerLocal = lt >= ct;
+    if (key.indexOf(PFX + 'speaking:') === 0) { var sm = speakMerge(sub, lv, lt, cv, ct); if (sm != null) return sm; }
     if (sub === 'mistakes' || /-xb$/.test(sub)) {  // my-mistakes list / explain-it-back notes: per item, the newer entry (t) wins
       var ma = J(lv, {}), mb = J(cv, {}), mo = {};
       Object.keys(ma).concat(Object.keys(mb)).forEach(function (k) { var x = ma[k], y = mb[k]; mo[k] = !x ? y : !y ? x : ((+y.t || 0) > (+x.t || 0) ? y : x); });
@@ -109,6 +142,7 @@
     return newerLocal ? lv : cv;                   // totals (tot-*), anything else: newest wins
   }
   KS._mergeValue = mergeValue;                   // exposed for tests
+  KS.speakMerge = function (key, lv, cv) { return mergeValue(key, lv, 0, cv, 0); };   // speaking pages merge their in-memory answers with storage
 
   function pullAndMerge() {
     return fb.get(fb.ref(fb.db, 'users/' + KS.user.uid + '/kv')).then(function (snap) {
