@@ -58,7 +58,8 @@ h2{font-size:26px;margin:2px 0 8px;color:var(--pu)}
 <script>window.KS_NO_RELOAD=true;
 /* ===== To add a new session: add ONE line here (newest last) and upload the session file. ===== */
 var SESSIONS=[
- {id:'s001',file:'s001-nova-owl-lantern.html',title:'Nova the Owl and the Sleepy Lantern',emoji:'🦉',date:'2026-12-05',minutes:12}
+ {id:'s001',file:'s001-nova-owl-lantern.html',title:'Nova the Owl and the Sleepy Lantern',emoji:'🦉',date:'2026-12-05',minutes:12},
+ {id:'s002',file:'s002-picture-detective-science-fair.html',title:'Picture Detective: The Animal Science Fair',emoji:'🔍',date:'2026-12-08',minutes:12}
 ];
 /* ========================================================================================== */
 (function(){
@@ -66,7 +67,7 @@ var SESSIONS=[
 var BADGES=[
  ['first','⭐','First Session','Finish all 4 activities'],['brave','🎤','Brave Voice','Use the microphone'],['listener','🔊','Good Listener','Use read-aloud'],
  ['detective','🧩','Puzzle Solver','Solve a story puzzle'],['structure','🧱','Structure Star','Great P-R-E-P answer'],['star','🌟','STAR Shine','Great STAR story'],
- ['feelings','💬','Feelings Pro','Great feelings sentence'],['perfect','🏆','Super Speaker','Session score 90%+'],['streak3','🔥','3-Day Streak','Practise 3 days in a row'],['streak7','🚀','7-Day Streak','Practise 7 days in a row']];
+ ['feelings','💬','Feelings Pro','Great feelings sentence'],['perfect','🏆','Super Speaker','Session score 90%+'],['picture','🖼️','Picture Pro','Finish a picture session'],['storyarc','📚','Story Builder','Great beginning-middle-end story'],['debater','⚖️','Debate Champ','Answer the other side politely'],['interview','🎙️','Interview Ready','Finish the panel interview'],['streak3','🔥','3-Day Streak','Practise 3 days in a row'],['streak7','🚀','7-Day Streak','Practise 7 days in a row']];
 function S(){return window.KS_SUBJECT||'speaking'}
 function jget(k,d){try{var v=JSON.parse(localStorage.getItem('ks:'+S()+':'+k));return v==null?d:v}catch(e){return d}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
