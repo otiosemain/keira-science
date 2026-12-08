@@ -300,6 +300,35 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 .lvis[data-vis=switch] .vglow{opacity:0}.lvis[data-vis=switch] .vblb.lit .vglow{opacity:.9}
 .lvis[data-vis=switch] .vsb[aria-pressed=false]{border-color:#c0392b;background:#fdecea}.lvis[data-vis=switch] .vsb[aria-pressed=true]{border-color:#1f7a4d;background:#e8f7ee}
 .lvis .vst2 .zh,.lvis .vst2 .en{display:block}.lvis .vst2 .en{font-size:13px;color:var(--en)}
+
+.lvis[data-vis=thermo][data-t] .vtp,.lvis[data-vis=thermo][data-t] .vtl{opacity:.25}
+.lvis[data-vis=thermo][data-t=bulb] .vtp-bulb,.lvis[data-vis=thermo][data-t=col] .vtp-col,.lvis[data-vis=thermo][data-t=scale] .vtp-scale,.lvis[data-vis=thermo][data-t=tube] .vtp-tube,.lvis[data-vis=thermo][data-t=grip] .vtp-grip,
+.lvis[data-vis=thermo][data-t=bulb] .vtl-bulb,.lvis[data-vis=thermo][data-t=col] .vtl-col,.lvis[data-vis=thermo][data-t=scale] .vtl-scale,.lvis[data-vis=thermo][data-t=tube] .vtl-tube,.lvis[data-vis=thermo][data-t=grip] .vtl-grip{opacity:1}
+.lvis[data-vis=thermo] .vtl{fill:#d35400}.lvis[data-vis=thermo]:not([data-t]) .vtl{fill:#444}
+.lvis[data-vis=thermo] .vey{opacity:.3}.lvis[data-vis=thermo][data-e=up] .vey-up,.lvis[data-vis=thermo][data-e=lvl] .vey-lvl,.lvis[data-vis=thermo][data-e=down] .vey-down{opacity:1}
+.lvis .vef .zh,.lvis .vef .en{display:block}.lvis .vef .en{font-size:13px;color:var(--en)}.lvis .vef b{font-size:inherit}
+.lvis .vtp,.lvis .vtl,.lvis .vey{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vtp,.lvis .vtl,.lvis .vey{transition:opacity .25s}}
+
+.lvis[data-vis=boil] .vbp-pt,.lvis[data-vis=boil] .vbp-sg,.lvis[data-vis=boil] .vbl{opacity:0}.lvis[data-vis=boil] .vbp-pt.on,.lvis[data-vis=boil] .vbp-sg.on,.lvis[data-vis=boil] .vbl.on{opacity:1}
+.lvis .vbm .zh,.lvis .vbm .en{display:block}.lvis .vbm .en{font-size:13px;color:var(--en)}.lvis .vbm b{font-size:inherit}
+
+.lvis[data-vis=particles] .vpm[data-m=hot][aria-pressed=true]{border-color:#c0392b;background:#fdecea}.lvis[data-vis=particles] .vpm[data-m=cool][aria-pressed=true]{border-color:#1f5fa6;background:#e8f1fc}
+.lvis .vpt .zh,.lvis .vpt .en{display:block}.lvis .vpt .en{font-size:13px;color:var(--en)}.lvis .vpt b{font-size:inherit}
+
+.lvis[data-vis=gaps] .vgsun{display:none}.lvis[data-vis=gaps][data-w=day] .vgsun{display:inline}.lvis[data-vis=gaps][data-w=day] .vgmoon{display:none}
+.lvis[data-vis=gaps][data-w=night] .vgsky{fill:#3f4f7a}
+.lvis[data-vis=gaps][data-th=rail] .vgwire,.lvis[data-vis=gaps][data-th=wire] .vgrail{display:none}
+.lvis .vgt2 .zh,.lvis .vgt2 .en{display:block}.lvis .vgt2 .en{font-size:13px;color:var(--en)}.lvis .vgt2 b{font-size:inherit}
+
+.lvis[data-vis=culprit] .vct[aria-pressed=false]{opacity:.55;border-style:dashed}.lvis[data-vis=culprit] .vct[aria-pressed=false] .zh::before{content:"✗ "}.lvis[data-vis=culprit] .vct[aria-pressed=true] .zh::before{content:"✓ "}
+.lvis[data-vis=culprit][data-w="0"] .vcw,.lvis[data-vis=culprit][data-w="0"] .vcoil,.lvis[data-vis=culprit][data-a="1"] .vcoil,.lvis[data-vis=culprit][data-a="0"] .vcair,.lvis[data-vis=culprit][data-w="1"] .vcca,.lvis[data-vis=culprit][data-a="0"] .vcca{display:none}
+.lvis[data-vis=culprit] .vcrust{display:none}.lvis[data-vis=culprit][data-w="1"][data-a="1"] .vcrust{display:inline}
+.lvis .vct2 .zh,.lvis .vct2 .en,.lvis .vct3 .zh,.lvis .vct3 .en{display:block}.lvis .vct2 .en,.lvis .vct3 .en{font-size:13px;color:var(--en)}.lvis .vct2 b,.lvis .vct3 b{font-size:inherit}
+
+.lvis[data-vis=clips] .vclr{display:none}.lvis[data-vis=clips][data-done="1"] .vclr{display:inline}
+.lvis[data-vis=clips] .vcl[aria-pressed=true]{border-color:#1f7a4d;background:#e7f6ee}.lvis[data-vis=clips] .vclp{display:block;font-size:12px;font-weight:700}
+.lvis[data-vis=clips] .vclgo{width:100%;justify-content:center;margin:6px 0}
+.lvis .vclt .zh,.lvis .vclt .en{display:block}.lvis .vclt .en{font-size:13px;color:var(--en)}.lvis .vclt b{font-size:inherit}
 </style></head>
 <body><!--ks--><script>/*ks-core*/(function(){var S="science",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="../voice.js" data-dir="audio/unit05-electricity/" defer></script>
 <header><div class="hi">👋 Keira，你好！今天也一起加油吧！ <span class="en">Hi Keira! Let's learn something new today!</span></div><p style="margin:8px 0 0"><a href="./" style="color:#fff;text-decoration:none;font-size:15px;opacity:.95">🏠 首页 Home</a></p><h1><span class="uic">⚡</span>单元 5：电<small>Unit 5: Electricity</small></h1>
@@ -319,7 +348,7 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <div class="vread"><div class="vr1"><span class="zh">已看 <b class="vseen">0</b> / 7</span> <span class="en">explored</span></div></div>
 <div class="vcon" hidden><div class="zh"><b>电源</b>是能提供<b>电能</b>的装置。不同的电源有不同的特点和用途。</div><div class="en">A <b>source of electricity</b> is a device that supplies <b>electrical energy</b>. Different sources have different features and uses.</div></div>
 <div class="src">📗 课本 S6 p.108-109</div></figure>
-<figure class="lvis vsort" data-vis="srcquiz">
+<figure class="lvis vsort" data-vis="srcquiz" data-hz="再想一想：回到上面的展览厅，看看每种电源适合用在哪里。" data-he="Think again: look back at the exhibition hall above to see what each source is used for.">
 <figcaption class="vcap"><b>🎛️ 考考你</b> <span class="en">Try it</span></figcaption>
 <div class="vstep"><span class="vn">2</span><span class="vtx"><div class="zh">课本里的这些东西用什么电源？点一样东西，再选电源。</div><div class="en">What powers each of these things from the textbook? Tap one, then choose its source.</div></span></div>
 <div class="vroles vgo3 vhab"><button type="button" class="vobj" data-f="torch" aria-pressed="false"><span class="vri">🔦</span><span class="vrt"><b class="zh">手电筒</b><span class="en">torch</span></span></button><button type="button" class="vobj" data-f="car" aria-pressed="false"><span class="vri">🚗</span><span class="vrt"><b class="zh">汽车</b><span class="en">car</span></span></button><button type="button" class="vobj" data-f="bike" aria-pressed="false"><span class="vri">🚲</span><span class="vrt"><b class="zh">自行车车灯</b><span class="en">bicycle lamp</span></span></button><button type="button" class="vobj" data-f="sat" aria-pressed="false"><span class="vri">🛰️</span><span class="vrt"><b class="zh">人造卫星</b><span class="en">satellite</span></span></button><button type="button" class="vobj" data-f="tab" aria-pressed="false"><span class="vri">📱</span><span class="vrt"><b class="zh">插着插座充电的平板电脑</b><span class="en">tablet charging at a socket</span></span></button></div><div class="vask" data-f="torch" data-a="dry" hidden><div class="vq"><span class="zh">🔦 手电筒用什么电源？</span><span class="en">What powers the torch?</span></div><div class="vroles vgo3"><button type="button" class="vobj vopt" data-p="dry"><span class="vri">🔋</span><span class="vrt"><b class="zh">干电池</b><span class="en">dry cell</span></span></button><button type="button" class="vobj vopt" data-p="accu"><span class="vri">🔌</span><span class="vrt"><b class="zh">蓄电池</b><span class="en">accumulator</span></span></button><button type="button" class="vobj vopt" data-p="dynamo"><span class="vri">⚙️</span><span class="vrt"><b class="zh">小型发电机</b><span class="en">small dynamo</span></span></button><button type="button" class="vobj vopt" data-p="solar"><span class="vri">☀️</span><span class="vrt"><b class="zh">太阳能电池</b><span class="en">solar cell</span></span></button><button type="button" class="vobj vopt" data-p="station"><span class="vri">🏭</span><span class="vrt"><b class="zh">发电站</b><span class="en">power station</span></span></button></div><div class="vfb" hidden></div><div class="vex vtb" hidden><div class="zh">干电池体积小、方便携带，放进手电筒里。</div><div class="en">Dry cells are small and portable, so they go in a torch.</div><span class="vtag bk">📗 课本 S6 p.108</span></div></div><div class="vask" data-f="car" data-a="accu" hidden><div class="vq"><span class="zh">🚗 汽车用什么电源？</span><span class="en">What powers the car?</span></div><div class="vroles vgo3"><button type="button" class="vobj vopt" data-p="dry"><span class="vri">🔋</span><span class="vrt"><b class="zh">干电池</b><span class="en">dry cell</span></span></button><button type="button" class="vobj vopt" data-p="accu"><span class="vri">🔌</span><span class="vrt"><b class="zh">蓄电池</b><span class="en">accumulator</span></span></button><button type="button" class="vobj vopt" data-p="dynamo"><span class="vri">⚙️</span><span class="vrt"><b class="zh">小型发电机</b><span class="en">small dynamo</span></span></button><button type="button" class="vobj vopt" data-p="solar"><span class="vri">☀️</span><span class="vrt"><b class="zh">太阳能电池</b><span class="en">solar cell</span></span></button><button type="button" class="vobj vopt" data-p="station"><span class="vri">🏭</span><span class="vrt"><b class="zh">发电站</b><span class="en">power station</span></span></button></div><div class="vfb" hidden></div><div class="vex vtb" hidden><div class="zh">大部分交通工具都使用蓄电池。</div><div class="en">Most vehicles use an accumulator.</div><span class="vtag bk">📗 课本 S6 p.108</span></div></div><div class="vask" data-f="bike" data-a="dynamo" hidden><div class="vq"><span class="zh">🚲 自行车车灯用什么电源？</span><span class="en">What powers the bicycle lamp?</span></div><div class="vroles vgo3"><button type="button" class="vobj vopt" data-p="dry"><span class="vri">🔋</span><span class="vrt"><b class="zh">干电池</b><span class="en">dry cell</span></span></button><button type="button" class="vobj vopt" data-p="accu"><span class="vri">🔌</span><span class="vrt"><b class="zh">蓄电池</b><span class="en">accumulator</span></span></button><button type="button" class="vobj vopt" data-p="dynamo"><span class="vri">⚙️</span><span class="vrt"><b class="zh">小型发电机</b><span class="en">small dynamo</span></span></button><button type="button" class="vobj vopt" data-p="solar"><span class="vri">☀️</span><span class="vrt"><b class="zh">太阳能电池</b><span class="en">solar cell</span></span></button><button type="button" class="vobj vopt" data-p="station"><span class="vri">🏭</span><span class="vrt"><b class="zh">发电站</b><span class="en">power station</span></span></button></div><div class="vfb" hidden></div><div class="vex vtb" hidden><div class="zh">车轮转动带动小型发电机，产生电流使车灯发亮。</div><div class="en">The turning wheel spins a small dynamo, which lights the lamp.</div><span class="vtag bk">📗 课本 S6 p.108</span></div></div><div class="vask" data-f="sat" data-a="solar" hidden><div class="vq"><span class="zh">🛰️ 人造卫星用什么电源？</span><span class="en">What powers the satellite?</span></div><div class="vroles vgo3"><button type="button" class="vobj vopt" data-p="dry"><span class="vri">🔋</span><span class="vrt"><b class="zh">干电池</b><span class="en">dry cell</span></span></button><button type="button" class="vobj vopt" data-p="accu"><span class="vri">🔌</span><span class="vrt"><b class="zh">蓄电池</b><span class="en">accumulator</span></span></button><button type="button" class="vobj vopt" data-p="dynamo"><span class="vri">⚙️</span><span class="vrt"><b class="zh">小型发电机</b><span class="en">small dynamo</span></span></button><button type="button" class="vobj vopt" data-p="solar"><span class="vri">☀️</span><span class="vrt"><b class="zh">太阳能电池</b><span class="en">solar cell</span></span></button><button type="button" class="vobj vopt" data-p="station"><span class="vri">🏭</span><span class="vrt"><b class="zh">发电站</b><span class="en">power station</span></span></button></div><div class="vfb" hidden></div><div class="vex vtb" hidden><div class="zh">太阳能电池适合用在人造卫星。</div><div class="en">Solar cells suit satellites.</div><span class="vtag bk">📗 课本 S6 p.109</span></div></div><div class="vask" data-f="tab" data-a="station" hidden><div class="vq"><span class="zh">📱 插着插座充电的平板电脑用什么电源？</span><span class="en">What powers the tablet charging at a socket?</span></div><div class="vroles vgo3"><button type="button" class="vobj vopt" data-p="dry"><span class="vri">🔋</span><span class="vrt"><b class="zh">干电池</b><span class="en">dry cell</span></span></button><button type="button" class="vobj vopt" data-p="accu"><span class="vri">🔌</span><span class="vrt"><b class="zh">蓄电池</b><span class="en">accumulator</span></span></button><button type="button" class="vobj vopt" data-p="dynamo"><span class="vri">⚙️</span><span class="vrt"><b class="zh">小型发电机</b><span class="en">small dynamo</span></span></button><button type="button" class="vobj vopt" data-p="solar"><span class="vri">☀️</span><span class="vrt"><b class="zh">太阳能电池</b><span class="en">solar cell</span></span></button><button type="button" class="vobj vopt" data-p="station"><span class="vri">🏭</span><span class="vrt"><b class="zh">发电站</b><span class="en">power station</span></span></button></div><div class="vfb" hidden></div><div class="vex vtb" hidden><div class="zh">插座的电是发电站通过电缆输送到住家的。</div><div class="en">Socket electricity is sent to homes from a power station through cables.</div><span class="vtag bk">📗 课本 S6 p.106、109</span></div></div>
@@ -912,7 +941,7 @@ document.querySelectorAll('figure.lvis.vsort').forEach(function(f){
   a.querySelectorAll('.vopt').forEach(function(o){o.onclick=function(){a.querySelectorAll('.vopt').forEach(function(x){x.classList.remove('vok','vno')});
    if(o.dataset.p===a.dataset.a){o.classList.add('vok');fb.className='vfb y';fb.innerHTML='✅ 对了！<span class="en">Correct!</span>';a.querySelector('.vtb').hidden=false;got[a.dataset.f]=1;
     f.querySelector('.vobj[data-f='+a.dataset.f+']').classList.add('done');var c=Object.keys(got).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;}
-   else{o.classList.add('vno');fb.className='vfb n';fb.innerHTML='🤔 再想一想：这个特征对付的是<b>缺水</b>、<b>寒冷</b>还是<b>强风</b>？<span class="en">Think again: is this feature for <b>too little water</b>, <b>cold</b> or <b>strong wind</b>?</span>';}
+   else{o.classList.add('vno');fb.className='vfb n';fb.innerHTML='🤔 '+(f.dataset.hz?f.dataset.hz+'<span class="en">'+f.dataset.he+'</span>':'再想一想：这个特征对付的是<b>缺水</b>、<b>寒冷</b>还是<b>强风</b>？<span class="en">Think again: is this feature for <b>too little water</b>, <b>cold</b> or <b>strong wind</b>?</span>');}
    fb.hidden=false;};});});});
 
 (function(){
@@ -965,4 +994,95 @@ document.querySelectorAll('figure.lvis[data-vis=switch]').forEach(function(f){
   f.querySelectorAll('.vmd').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});
  f.querySelectorAll('.vsb').forEach(function(b){b.onclick=function(){var k=b.dataset.s.toLowerCase();f.dataset[k]=f.dataset[k]==='1'?'0':'1';paint();};});
  paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=thermo]').forEach(function(f){
+ var T={bulb:['<b>玻璃泡</b>：装着酒精，浸进要测量的东西里。','<b>Bulb</b>: holds the alcohol; it goes into what you measure.'],col:['<b>酒精柱</b>：会根据周围的冷热程度而上升或下降。','<b>Alcohol column</b>: rises or falls with how hot or cold it is.'],
+  scale:['<b>刻度</b>：读出温度是多少<b>摄氏度（°C）</b>。','<b>Scale</b>: shows the temperature in <b>degrees Celsius (°C)</b>.'],tube:['<b>玻璃管</b>：酒精柱在里面上升或下降。','<b>Glass tube</b>: the column moves up and down inside it.'],
+  grip:['<b>捏手处</b>：以直立的方式拿着这里。','<b>Grip</b>: hold the thermometer upright here.']},seen={},eyeok=0;
+ function done(){if(Object.keys(seen).length>=5&&eyeok)f.querySelector('.vcon').hidden=false;}
+ f.querySelectorAll('.vobj[data-t]').forEach(function(b){b.onclick=function(){var k=b.dataset.t;f.querySelectorAll('.vobj[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.dataset.t=k;var e=f.querySelector('.vtpx');e.innerHTML='<div class="zh">'+T[k][0]+'</div><div class="en">'+T[k][1]+'</div><span class="vtag bk">📗 课本 S6 p.131-132</span>';e.hidden=false;seen[k]=1;done();};});
+ f.querySelectorAll('.veye').forEach(function(b){b.onclick=function(){f.querySelectorAll('.veye').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');x.classList.remove('vok','vno')});
+  f.dataset.e=b.dataset.e;var ok=b.dataset.ok==='1';b.classList.add(ok?'vok':'vno');
+  f.querySelector('.vef').innerHTML=ok?'<span class="zh">✅ 对了！视线与<b>弯月面平行</b>，读数是 <b>70°C</b>。</span><span class="en">✅ Right! Eye <b>level with the meniscus</b>: the reading is <b>70°C</b>.</span>'
+   :'<span class="zh">❌ 课本打了 ✗：斜着看，读数会<b>不准确</b>。</span><span class="en">❌ The textbook marks this ✗: looking at an angle gives an <b>inaccurate</b> reading.</span>';
+  if(ok)eyeok=1;done();};});});
+
+document.querySelectorAll('figure.lvis[data-vis=boil]').forEach(function(f){
+ var P=JSON.parse(f.dataset.pts),r=f.querySelector('.vrange'),maxi=0;
+ function paint(){var i=+r.value,t=P[i][0],c=P[i][1];if(i>maxi)maxi=i;f.dataset.i=i;
+  f.querySelectorAll('.vbp-pt').forEach(function(p){p.classList.toggle('on',+p.dataset.i<=i)});f.querySelectorAll('.vbp-sg').forEach(function(p){p.classList.toggle('on',+p.dataset.i<=i)});
+  f.querySelector('.vbl-f').classList.toggle('on',i>=2);f.querySelector('.vbl-b').classList.toggle('on',i>=6);
+  var x=50+t*17;f.querySelector('.vbcur').setAttribute('x1',x);f.querySelector('.vbcur').setAttribute('x2',x);
+  f.querySelector('.vbt0').textContent=t;f.querySelector('.vbt1').textContent=t;f.querySelector('.vbc0').textContent=c;f.querySelector('.vbc1').textContent=c;
+  var m=i<2?['冰块受热，但温度还是 0°C。','The ice is heated but stays at 0°C.']:i===2?['<b>冰点</b>：水开始变成冰块时的温度是冰点，即 <b>0°C</b>。','<b>Freezing point</b>: the temperature at which water starts turning into ice, <b>0°C</b>.']
+   :i<6?['继续加热，温度随着时间<b>逐渐上升</b>。','With more heating, the temperature <b>rises steadily</b> with time.']:i===6?['<b>沸点</b>：水开始变成水蒸气时的温度是 <b>100°C</b>。','<b>Boiling point</b>: the temperature where water starts turning into steam is <b>100°C</b>.']
+   :['水达到 100°C 后仍持续加热，温度<b>保持不变</b>。','Heating goes on after 100°C, but the temperature <b>stays the same</b>.'];
+  f.querySelector('.vbm').innerHTML='<span class="zh">'+m[0]+'</span><span class="en">'+m[1]+'</span>';
+  f.querySelectorAll('.vstepb').forEach(function(b){var v=i+ +b.dataset.d;b.disabled=v<0||v>P.length-1;});
+  if(maxi>=P.length-1)f.querySelector('.vcon').hidden=false;}
+ r.oninput=paint;f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){var v=+r.value+ +b.dataset.d;if(v<0||v>P.length-1)return;r.value=v;paint();};});paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=particles]').forEach(function(f){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,D=f.querySelectorAll('.vpd'),box=f.querySelector('.vpbox'),seen={},raf=0,vis=true,t0=0;
+ var S={cool:{w:118,a:1.2,c:'#8fb8f2',t:['<b>散热</b>：粒子的振动幅度<b>减少</b>，靠得较近，物质<b>收缩</b>，温度下降。','<b>Loses heat</b>: the particles vibrate <b>less</b> and sit closer, so the substance <b>contracts</b> and its temperature drops.']},
+  mid:{w:140,a:2.5,c:'#5c9ded',t:['粒子一直在振动。选“受热”或“散热”看看。','The particles are always vibrating. Choose “gains heat” or “loses heat”.']},
+  hot:{w:176,a:5,c:'#e57373',t:['<b>受热</b>：粒子的振动幅度<b>加大</b>，需要更多空间，物质<b>膨胀</b>，温度上升。','<b>Gains heat</b>: the particles vibrate <b>more widely</b> and need more room, so the substance <b>expands</b> and its temperature rises.']}};
+ function base(i,w){var c=i%5,r=Math.floor(i/5),x0=180-w/2,h=100*(w/140);return [x0+w*(c+.5)/5,85-h/2+h*(r+.5)/3];}
+ function draw(now){var s=S[f.dataset.m],w=s.w,h=100*(w/140);box.setAttribute('x',180-w/2);box.setAttribute('width',w);box.setAttribute('y',85-h/2);box.setAttribute('height',h);
+  D.forEach(function(d,i){var b=base(i,w),k=RM?0:(now||0)/1000,dx=s.a*Math.sin(k*9+i*1.7),dy=s.a*Math.cos(k*8+i*2.3);d.setAttribute('cx',(b[0]+dx).toFixed(1));d.setAttribute('cy',(b[1]+dy).toFixed(1));d.setAttribute('fill',s.c);});
+  f.querySelector('.vpw').textContent=f.dataset.m==='hot'?'↔ 变大 expands':f.dataset.m==='cool'?'→← 变小 contracts':'';}
+ function loop(now){draw(now);if(!RM&&vis)raf=requestAnimationFrame(loop);else raf=0;}
+ function paint(){var t=S[f.dataset.m].t;f.querySelector('.vpt').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';draw(performance.now());if(!RM&&vis&&!raf)raf=requestAnimationFrame(loop);}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf&&!RM)raf=requestAnimationFrame(loop);}).observe(f);
+ f.querySelectorAll('.vpm').forEach(function(b){b.onclick=function(){f.dataset.m=b.dataset.m;f.querySelectorAll('.vpm').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  seen[b.dataset.m]=1;if(seen.hot&&seen.cool)f.querySelector('.vcon').hidden=false;paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=gaps]').forEach(function(f){
+ var seen={},$=function(s){return f.querySelector(s)};
+ var CE={rail:{1:'gap left',2:'no gap'},wire:{1:'hung loosely',2:'pulled tight'}},CZ={rail:{1:'有空隙',2:'没有空隙'},wire:{1:'松弛',2:'拉紧'}};
+ function paint(){var th=f.dataset.th,c=f.dataset.c,day=f.dataset.w==='day',t,x='';
+  f.querySelectorAll('.vgc').forEach(function(b){b.querySelector('.zh').textContent='情况 '+b.dataset.c+'：'+CZ[th][b.dataset.c];b.querySelector('.vgce').textContent='case '+b.dataset.c+': '+CE[th][b.dataset.c];});
+  if(th==='rail'){var g=c==='1'?(day?3:12):0,L=day?6:0,y=124;
+   if(c==='2'&&day){$('.vgr1').setAttribute('d','M0 '+y+'H120Q170 '+(y-34)+' 180 '+(y-34));$('.vgr2').setAttribute('d','M180 '+(y-34)+'Q190 '+(y-34)+' 240 '+y+'H360');x='⚠️';
+    t=['没有空隙：天气热时，铁轨<b>膨胀</b>却没有地方伸长，就会<b>弯曲变形</b>。','No gap: on a hot day the rails <b>expand</b> with nowhere to go, so they <b>bend out of shape</b>.'];}
+   else{$('.vgr1').setAttribute('d','M0 '+y+'H'+(180-g/2));$('.vgr2').setAttribute('d','M'+(180+g/2)+' '+y+'H360');
+    t=c==='1'?(day?['天气热时铁轨<b>膨胀</b>变长，空隙变小，但铁轨不会变形。','On a hot day the rails <b>expand</b> and the gap gets smaller, but the rails don\'t bend.']:['晚上天气冷，铁轨<b>收缩</b>，空隙比较大。','At night it is cool, so the rails <b>contract</b> and the gap is wider.'])
+     :['晚上天气冷，铁轨收缩，接在一起没有空隙。','At night the rails contract and meet with no gap.'];}
+   if(c==='1')t=[t[0]+' 火车铁轨间的空隙是为了<b>避免铁轨在天气热时因膨胀而变形</b>。',t[1]+' The gaps are there <b>so the rails don\'t bend when they expand on hot days</b>.'];}
+  else{var sag=c==='1'?(day?70:52):(day?30:8),sag2=sag+14;
+   if(c==='2'&&!day){$('.vgw1').setAttribute('d','M60 50Q110 58 150 66');$('.vgw2').setAttribute('d','M300 50Q250 58 210 66');x='⚡';
+    t=['拉紧的电线：天气冷时电线<b>收缩</b>，被<b>扯断</b>了！','Tight lines: in the cold the wires <b>contract</b> and <b>snap</b>!'];}
+   else{$('.vgw1').setAttribute('d','M60 50Q180 '+(50+sag*2)+' 300 50');$('.vgw2').setAttribute('d','M60 66Q180 '+(66+sag*2)+' 300 66');
+    t=day?['白天天气热，电线<b>膨胀</b>变长，垂得比较低。','In the hot day the wires <b>expand</b> and sag lower.']:['晚上天气冷，松弛的电线<b>收缩</b>变短，但还有空间，不会扯断。','At night the loose wires <b>contract</b>, but there is enough slack, so they don\'t snap.'];}
+   if(c==='1')t=[t[0]+' 松弛的电线悬挂在电杆上是为了<b>防止电线在天气冷时因收缩而扯断</b>。',t[1]+' Lines hang loosely <b>so they don\'t snap when they contract in cold weather</b>.'];}
+  $('.vgx').textContent=x;$('.vgt2').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';
+  if(x)seen[th]=1;if(seen.rail&&seen.wire)$('.vcon').hidden=false;}
+ function grp(cls,attr){f.querySelectorAll(cls).forEach(function(b){b.onclick=function(){f.dataset[attr]=b.dataset[attr];f.querySelectorAll(cls).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});}
+ grp('.vgt','th');grp('.vgc','c');grp('.vgw','w');paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=culprit]').forEach(function(f){
+ var seen={};
+ var M={'11':['试管里放<b>水</b>（水里有空气）','tube with <b>water</b> (air dissolved in it)','✅ 铁钉<b>生锈</b>了：水和空气同时具备。','✅ The nail <b>rusts</b>: water and air are both there.'],
+  '10':['<b>沸水</b>上面倒一层<b>油</b>','<b>boiled water</b> with a layer of <b>oil</b> on top','❌ 铁钉<b>不生锈</b>：沸水里的空气被赶走，油层阻止空气进入水中，只有水，没有空气。','❌ The nail <b>doesn\'t rust</b>: boiling drives the air out and the oil stops air getting in. Water, but no air.'],
+  '01':['放<b>无水氯化钙</b>（不放水）','<b>anhydrous calcium chloride</b>, no water','❌ 铁钉<b>不生锈</b>：无水氯化钙吸收水分，只有空气，没有水。','❌ The nail <b>doesn\'t rust</b>: the calcium chloride absorbs moisture. Air, but no water.'],
+  '00':['没有水，也没有空气','no water and no air','❌ 铁钉<b>不生锈</b>：两样都没有，无法产生反应。','❌ The nail <b>doesn\'t rust</b>: with neither, there is no reaction.']};
+ function paint(){var k=f.dataset.w+f.dataset.a,m=M[k];seen[k]=1;
+  f.querySelector('.vct2').innerHTML='<span class="zh">🧪 '+m[0]+'</span><span class="en">'+m[1]+'</span>';
+  f.querySelector('.vct3').innerHTML='<span class="zh">'+m[2]+'</span><span class="en">'+m[3]+'</span>';
+  f.querySelector('.vcbig').textContent=k==='11'?'🟤':'✨';
+  if(seen['11']&&seen['10']&&seen['01'])f.querySelector('.vcon').hidden=false;}
+ f.querySelectorAll('.vct').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');f.dataset[b.dataset.k]=on?'1':'0';paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=clips]').forEach(function(f){
+ var t=f.querySelector('.vclt');t.innerHTML='<span class="zh">先预测，再按“一个星期后”。</span><span class="en">Predict first, then press “one week later”.</span>';
+ f.querySelectorAll('.vcl').forEach(function(b){b.onclick=function(){if(f.dataset.done==='1')return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+  b.querySelector('.vclp').textContent=b.getAttribute('aria-pressed')==='true'?'✨ 我猜不会生锈 I predict no rust':'';};});
+ f.querySelector('.vclgo').onclick=function(){f.dataset.done='1';var right=0;
+  f.querySelectorAll('.vcl').forEach(function(b){var pr=b.getAttribute('aria-pressed')==='true',rust=b.dataset.r==='1',ok=pr!==rust;if(ok)right++;
+   b.querySelector('.vclp').textContent=(rust?'🟤 生锈了 rusted':'✨ 没有生锈 no rust')+(ok?' ✅':' ❌');b.classList.add(ok?'vok':'vno');});
+  t.innerHTML='<span class="zh">你预测对了 <b>'+right+'</b> / 3。只有<b>保持原样</b>的回形针生锈了：它直接接触水和空气。</span><span class="en">You predicted <b>'+right+'</b> / 3 correctly. Only the clip <b>left as it is</b> rusted: it touches the water and air directly.</span>';
+  f.querySelector('.vcon').hidden=false;this.disabled=true;};});
 </script></body></html>
