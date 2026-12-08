@@ -181,6 +181,197 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 .xbs{font-weight:700;margin-top:6px;color:#1d6b3c}
 .xbmic.rec{background:#d9362b;color:#fff}
 @media(max-width:640px){.dopts{grid-template-columns:1fr}}
+
+.lvis{margin:14px 0;background:#fffdf3;border:3px solid #f0c24b;border-radius:16px;padding:10px 12px}
+.lvis .vcap{font-size:17px;color:#8a6500;margin-bottom:6px}.lvis .vcap .en{font-size:13px;color:var(--en)}
+.lvis .vstep{display:flex;gap:8px;align-items:flex-start;margin:8px 0 4px;font-size:15.5px}.lvis .vstep .en{display:block;font-size:13px;color:var(--en)}.lvis .vstep .vtx{display:block}.lvis .vstep .zh,.lvis .vstep .en{display:block}
+.lvis .vn{flex:0 0 26px;height:26px;border-radius:50%;background:#f0c24b;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lvis .vroles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.lvis .vrole{display:flex;gap:6px;align-items:flex-start;text-align:left;min-height:48px;border:2px solid #cfd8e0;background:#fff;border-radius:12px;padding:6px 8px;font:inherit;cursor:pointer}
+.lvis .vrole[aria-pressed=true][data-r=man]{border-color:#d35400;background:#fff1e6}.lvis .vrole[aria-pressed=true][data-r=res]{border-color:#1f7a4d;background:#e8f7ee}.lvis .vrole[aria-pressed=true][data-r=con]{border-color:#5d4037;background:#f3ebe7}
+.lvis .vri{font-size:20px;line-height:1.2}.lvis .vrt{display:flex;flex-direction:column;min-width:0}.lvis .vrt .zh{font-size:14.5px}.lvis .vrt .en{font-size:12px;color:var(--en)}.lvis .vrt .vrs{font-size:12.5px;color:#555}.lvis .vrt .en.vrs{font-size:11.5px}
+.lvis .vex{background:#fff;border-radius:10px;padding:6px 10px;margin:4px 0;border-left:5px solid #f0c24b}.lvis .vex .zh{font-size:16px}.lvis .vex .en{font-size:13.5px;color:var(--en)}
+.lvis .vsvg{width:100%;height:auto;display:block;border:1px solid #e6e1c8;border-radius:10px;margin:6px 0}
+.lvis .g-man,.lvis .g-res,.lvis .g-con{opacity:.55}
+.lvis[data-role=man] .g-man,.lvis[data-role=res] .g-res,.lvis[data-role=con] .g-con{opacity:1}
+.lvis[data-role=man] .g-man line{stroke-width:5}.lvis[data-role=res] .g-res .vsl{stroke-width:6}.lvis[data-role=con] .g-con circle,.lvis[data-role=con] .g-con rect{stroke-width:5;stroke:#5d4037}
+.lvis:not([data-role]) .g-man,.lvis:not([data-role]) .g-res,.lvis:not([data-role]) .g-con{opacity:1}
+.lvis .vsl-row{display:flex;gap:10px;align-items:center;margin:6px 0}
+.lvis .vstepb{flex:0 0 48px;min-width:48px;height:48px;border-radius:50%;border:2px solid #f0c24b;background:#fff;font-size:26px;font-weight:800;color:#8a6500;cursor:pointer}
+.lvis .vrange{flex:1;min-height:48px;accent-color:#d35400;touch-action:pan-y}
+.lvis .vread{background:#fff;border-radius:10px;padding:8px 12px}.lvis .vr1{font-size:16.5px;margin:2px 0}.lvis .vr1 .en{font-size:13px;color:var(--en)}.lvis .vr1 b{font-size:19px}
+.lvis .vtag{display:inline-block;background:#eef1f5;border-radius:10px;padding:1px 9px;font-size:12px;color:#445}.lvis .vtag.bk{background:#e3f6ea;color:#1d6b3c}
+.lvis .vcon{margin-top:6px;font-weight:700;color:#1d5fa6}.lvis .vcon .en{display:block;font-weight:400;font-size:13.5px;color:var(--en)}
+@media (prefers-reduced-motion:no-preference){.lvis .vsh,.lvis .vsl,.lvis .vblock,.lvis .vdist,.lvis .vdt,.lvis .vblt,.lvis .vblt2{transition:all .25s ease}}
+.lvis .vobjs{grid-template-columns:repeat(4,1fr)}.lvis .vobj{display:flex;gap:6px;align-items:center;min-height:48px;border:2px solid #cfd8e0;background:#fff;border-radius:12px;padding:6px 8px;font:inherit;cursor:pointer}
+.lvis .vobj[aria-pressed=true]{border-color:#2f7fd1;background:#eaf3ff}.lvis .vobj .zh{font-size:15px}.lvis .vobj .en{font-size:12px;color:var(--en)}
+.lvis .vfair{background:#f3ebe7;border-radius:10px;padding:6px 10px;margin:6px 0}.lvis .vfair .zh{font-size:15px}.lvis .vfair .en{font-size:13px;color:var(--en)}
+.lvis .vtab{width:100%}.lvis .vtab td{font-size:15px}.lvis .vtab .vres.y{background:#fff6c9;font-weight:700}.lvis .vtab .vres.n{background:#eef1f5}.lvis .vcon .zh{display:block}
+.lvis .vglow,.lvis .vrays{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vglow,.lvis .vrays{transition:opacity .3s}}
+@media(max-width:560px){.lvis .vroles{grid-template-columns:1fr}.lvis .vobjs{grid-template-columns:1fr 1fr}}
+
+.lvis .vobj3{grid-template-columns:repeat(3,1fr)}.lvis .vlc .zh{font-size:16px}.lvis .vlc .en{font-size:13px;color:var(--en)}.lvis .vlc>b.zh{font-size:18px;color:#1d5fa6}
+.lvis .vfo{transition:none}.lvis .vlsh,.lvis .vlb{transition:none}
+@media (prefers-reduced-motion:no-preference){.lvis .vfo{transition:transform .6s ease-in}.lvis .vlsh,.lvis .vlb{transition:opacity .3s}}
+@media(max-width:560px){.lvis .vobj3{grid-template-columns:1fr 1fr}}
+
+.lvis .vlet{display:inline-flex;width:28px;height:28px;border-radius:50%;border:2px solid #2f7fd1;color:#2f7fd1;font-weight:800;align-items:center;justify-content:center;font-size:15px}
+.lvis .vmove{width:100%;margin:6px 0}.lvis .vmk.on circle{fill:#2f7fd1}.lvis .vmk.on text{fill:#fff}
+.lvis .vstone,.lvis .vmk[data-p=B],.lvis .vearr,.lvis .vetx{transition:none}
+@media (prefers-reduced-motion:no-preference){.lvis .vstone,.lvis .vmk[data-p=B],.lvis .vearr,.lvis .vetx{transition:transform .5s ease}}
+.lvis[data-moved] .vstone,.lvis[data-moved] .vmk[data-p=B]{transform:translateX(-40px)}.lvis[data-moved] .vearr{transform:translateY(-14px) scaleY(1.35);transform-origin:40px 90px}
+@media(max-width:560px){.lvis .vpts{grid-template-columns:repeat(3,1fr)}.lvis .vpts .vobj{flex-direction:column;align-items:center;text-align:center}}
+
+.lvis .vplay{width:100%;margin:6px 0}
+
+.lvis .vwrap{width:100%;margin:6px 0}.lvis .vfa{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vfa{transition:transform .25s ease}}
+.lvis .vrange:disabled{opacity:.4}
+
+.lvis .vgo4{grid-template-columns:1fr 1fr}.lvis .vgo3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.lvis .vgo4{grid-template-columns:1fr 1fr}.lvis .vgo3{grid-template-columns:repeat(3,1fr)}}
+.lvis .vgo3 .vobj{flex-direction:column;align-items:center;text-align:center;padding:6px 4px;gap:2px}.lvis .vgo3 .vrt{align-items:center}
+.lvis[data-vis=parts][data-part] .vp{opacity:.25}.lvis[data-vis=parts][data-part=heart] .vp-heart,.lvis[data-vis=parts][data-part=vessel] .vp-vessel,.lvis[data-vis=parts][data-part=blood] .vp-blood,.lvis[data-vis=parts][data-part=lung] .vp-lung{opacity:1}
+.lvis[data-vis=parts][data-part=vessel] .vp-vessel{stroke-width:6}
+.lvis .vobj.vok{border-color:#1f7a4d;background:#e8f7ee}.lvis .vobj.vno{border-color:#c0392b;background:#fdecea}
+.lvis .vhint{margin-top:4px;color:#a04000;font-size:15px}.lvis .vhint .en{display:block;font-size:13px;color:var(--en)}
+.lvis .vq{font-weight:700;color:#1d5fa6}.lvis .vcapt .en,.lvis .vq .en{display:block;font-size:13.5px;color:var(--en);font-weight:400}
+.lvis .vagain{width:100%;margin:6px 0}.lvis .vagain[hidden]{display:none}.lvis .vcapt b,.lvis .vq b{font-size:inherit}
+.lvis .vdot,.lvis .vp{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vdot{transition:transform .6s ease}.lvis .vp{transition:opacity .25s}}
+
+.lvis[data-vis=systems][data-sys] .vlink{stroke:#e3e6ea}.lvis[data-vis=systems][data-sys] .vnode{opacity:.4}
+.lvis[data-vis=systems][data-sys=resp] .vsl-resp .vlink,.lvis[data-vis=systems][data-sys=skel] .vsl-skel .vlink,.lvis[data-vis=systems][data-sys=dig] .vsl-dig .vlink,.lvis[data-vis=systems][data-sys=exc] .vsl-exc .vlink{stroke:#e08a00;stroke-width:8}
+.lvis[data-vis=systems][data-sys=resp] .vsl-resp .vflow,.lvis[data-vis=systems][data-sys=skel] .vsl-skel .vflow,.lvis[data-vis=systems][data-sys=dig] .vsl-dig .vflow,.lvis[data-vis=systems][data-sys=exc] .vsl-exc .vflow{opacity:1}
+.lvis[data-vis=systems][data-sys=resp] .vn-resp,.lvis[data-vis=systems][data-sys=skel] .vn-skel,.lvis[data-vis=systems][data-sys=dig] .vn-dig,.lvis[data-vis=systems][data-sys=exc] .vn-exc{opacity:1}
+.lvis .vnode,.lvis .vflow,.lvis .vlink{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vnode,.lvis .vflow{transition:opacity .25s}}
+
+.lvis .vtog{width:100%;margin:6px 0}.lvis .vtog[aria-pressed=true]{border-color:#c0392b;background:#fdecea}
+.lvis[data-vis=linked][data-choke] .vair{display:none}
+.lvis .vswell{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vswell{transition:all .5s ease}}
+
+.lvis .vsyss{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.lvis .vsys{display:flex;flex-direction:column;align-items:center;text-align:center;border:2px solid #e3e6ea;background:#f7f8fa;border-radius:10px;padding:4px 2px;opacity:.45}
+.lvis .vsys .zh{font-size:14px}.lvis .vsys .en{font-size:11px;color:var(--en)}
+.lvis .vsys.on{opacity:1;border-color:#1f7a4d;background:#e8f7ee}
+.lvis .vhab .vrt .zh{font-size:13.5px}.lvis .vhab .vrt .en{font-size:11px}
+.lvis .vsys{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vsys{transition:all .25s}}
+
+.lvis .vgh{margin:8px 0 2px;font-size:15px;color:#8a6500}.lvis .vgh .en{font-size:12.5px;color:var(--en)}
+.lvis .vmeth{font-size:16px;margin-bottom:2px}.lvis .vmeth .en{font-size:13px;color:var(--en)}
+.lvis .vex .vtag{margin-top:4px}
+.lvis .vtog2[hidden]{display:none}.lvis .vtog2[aria-pressed=true]{border-color:#1f7a4d;background:#e8f7ee}
+.lvis .vtb .zh{display:block;font-size:15px}.lvis .vtb .en{display:block;font-size:13px;color:var(--en)}.lvis .vtb b,.lvis .vlost b{font-size:inherit}
+.lvis .vlost{font-weight:700;color:#c0392b}.lvis .vlost .en{font-weight:400;font-size:13px;color:var(--en)}
+.lvis .vha{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vha{transition:all .3s ease}}
+
+.lvis[data-vis=model][data-f] .vmp{opacity:.3}.lvis[data-vis=model][data-f=spike] .vmp-spike,.lvis[data-vis=model][data-f=tail] .vmp-tail,.lvis[data-vis=model][data-f=scale] .vmp-scale,.lvis[data-vis=model][data-f=skin] .vmp-skin{opacity:1}
+.lvis .vask{background:#fff;border-radius:10px;padding:6px 10px;margin:6px 0;border-left:5px solid #f0c24b}.lvis .vask .vq .zh,.lvis .vask .vq .en{display:block}
+.lvis .vfb{margin-top:4px;font-weight:700}.lvis .vfb .en{display:block;font-weight:400;font-size:13px;color:var(--en)}.lvis .vfb.y{color:#1f7a4d}.lvis .vfb.n{color:#a04000}
+.lvis .vobj.done{border-color:#1f7a4d}.lvis .vobj.done .vri{background:#1f7a4d;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.lvis .vmp{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vmp{transition:opacity .25s}}
+
+.lvis .vchain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:center;background:#fff;border-radius:10px;padding:8px;margin:6px 0;min-height:48px}
+.lvis .vslot{min-width:52px;padding:4px 6px;border:2px dashed #cfd8e0;border-radius:8px;text-align:center;font-weight:700;font-size:14px;color:#999}
+.lvis .vslot.f{border-style:solid;border-color:#1f7a4d;background:#e8f7ee;color:#1d5c38}.lvis .vslot .en{display:block;font-size:10px;font-weight:400;color:var(--en)}
+.lvis .vslot .vrole2{display:block;font-size:10px;color:#8a6500}
+.lvis .varr{font-weight:800;color:#e08a00}
+.lvis .vobj:disabled{opacity:.45}
+.lvis .vwcs .vobj{justify-content:center;text-align:center}.lvis .vwcs .vrt{align-items:center}
+.lvis .vwe{transition:none}.lvis[data-vis=web][data-c] .vwe{opacity:.25}.lvis[data-vis=web] .vwe.on{opacity:1;stroke:#e08a00;stroke-width:4;marker-end:url(#vwo)}
+.lvis[data-vis=web][data-c] .vwn{opacity:.35}.lvis[data-vis=web] .vwn.on{opacity:1}.lvis[data-vis=web] .vwn.on rect{stroke:#e08a00;fill:#fff8e1}
+.lvis .vwt .zh,.lvis .vwt .en{display:block}.lvis .vwt .en{font-size:13px;color:var(--en)}.lvis .vwt b{font-size:inherit}
+
+.lvis[data-vis=cactus][data-c] .vcp{opacity:.3}.lvis[data-vis=cactus][data-c=needle] .vcp-needle,.lvis[data-vis=cactus][data-c=root] .vcp-root,.lvis[data-vis=cactus][data-c=wax] .vcp-wax,.lvis[data-vis=cactus][data-c=store] .vcp-store,.lvis[data-vis=cactus][data-c=wax] .vcp-store{opacity:1}
+.lvis[data-vis=cactus] .vdrops{opacity:0}.lvis[data-vis=cactus][data-c=store] .vdrops{opacity:1}
+.lvis[data-vis=cactus][data-c=needle] .vcp-needle{stroke:#d35400;stroke-width:3.5}.lvis[data-vis=cactus][data-c=root] .vcp-root{stroke:#d35400}.lvis[data-vis=cactus][data-c=wax] .vwax{stroke:#ffb300;stroke-width:6}
+.lvis .vmeth{font-size:15px;margin-bottom:2px}.lvis .vex .vrs{font-size:14px;color:#555}.lvis .vex .en.vrs{font-size:12.5px}
+.lvis .vcp,.lvis .vdrops{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vcp,.lvis .vdrops{transition:opacity .25s}}
+
+.lvis.vsort .vask .vopt{min-height:64px}
+
+.lvis .vctl{display:flex;align-items:center;gap:10px;margin:6px 0;background:#fff;border-radius:12px;padding:4px 8px}.lvis .vctlt{flex:1;text-align:center;display:flex;flex-direction:column}.lvis .vctlt .zh{font-size:16px}.lvis .vctlt .en{font-size:12.5px;color:var(--en)}
+.lvis .vstepb:disabled{opacity:.35;cursor:default}
+.lvis .vbp{margin-top:6px}.lvis .vbp .vsvg{margin-top:2px}
+@media (prefers-reduced-motion:no-preference){.lvis[data-vis=bright] .vglow,.lvis[data-vis=switch] .vglow{transition:opacity .3s}}
+.lvis .vbt b,.lvis .vst2 b{font-size:inherit}.lvis .vbt .zh,.lvis .vbt .en{display:block}.lvis .vbt .en{font-size:13px;color:var(--en)}
+
+.lvis[data-vis=switch] .vcirc{display:none}.lvis[data-vis=switch][data-mode=series] .vcirc[data-m=series],.lvis[data-vis=switch][data-mode=parallel] .vcirc[data-m=parallel]{display:inline}
+.lvis[data-vis=switch] .vw{stroke:#9aa3ab}.lvis[data-vis=switch] .vw.on{stroke:#e67e22;stroke-width:4}
+.lvis[data-vis=switch] .vswg .vsw-o{display:none}.lvis[data-vis=switch] .vswg.open .vsw-o{display:inline}.lvis[data-vis=switch] .vswg.open .vsw-c{display:none}
+.lvis[data-vis=switch] .vglow{opacity:0}.lvis[data-vis=switch] .vblb.lit .vglow{opacity:.9}
+.lvis[data-vis=switch] .vsb[aria-pressed=false]{border-color:#c0392b;background:#fdecea}.lvis[data-vis=switch] .vsb[aria-pressed=true]{border-color:#1f7a4d;background:#e8f7ee}
+.lvis .vst2 .zh,.lvis .vst2 .en{display:block}.lvis .vst2 .en{font-size:13px;color:var(--en)}
+
+.lvis[data-vis=thermo][data-t] .vtp,.lvis[data-vis=thermo][data-t] .vtl{opacity:.25}
+.lvis[data-vis=thermo][data-t=bulb] .vtp-bulb,.lvis[data-vis=thermo][data-t=col] .vtp-col,.lvis[data-vis=thermo][data-t=scale] .vtp-scale,.lvis[data-vis=thermo][data-t=tube] .vtp-tube,.lvis[data-vis=thermo][data-t=grip] .vtp-grip,
+.lvis[data-vis=thermo][data-t=bulb] .vtl-bulb,.lvis[data-vis=thermo][data-t=col] .vtl-col,.lvis[data-vis=thermo][data-t=scale] .vtl-scale,.lvis[data-vis=thermo][data-t=tube] .vtl-tube,.lvis[data-vis=thermo][data-t=grip] .vtl-grip{opacity:1}
+.lvis[data-vis=thermo] .vtl{fill:#d35400}.lvis[data-vis=thermo]:not([data-t]) .vtl{fill:#444}
+.lvis[data-vis=thermo] .vey{opacity:.3}.lvis[data-vis=thermo][data-e=up] .vey-up,.lvis[data-vis=thermo][data-e=lvl] .vey-lvl,.lvis[data-vis=thermo][data-e=down] .vey-down{opacity:1}
+.lvis .vef .zh,.lvis .vef .en{display:block}.lvis .vef .en{font-size:13px;color:var(--en)}.lvis .vef b{font-size:inherit}
+.lvis .vtp,.lvis .vtl,.lvis .vey{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vtp,.lvis .vtl,.lvis .vey{transition:opacity .25s}}
+
+.lvis[data-vis=boil] .vbp-pt,.lvis[data-vis=boil] .vbp-sg,.lvis[data-vis=boil] .vbl{opacity:0}.lvis[data-vis=boil] .vbp-pt.on,.lvis[data-vis=boil] .vbp-sg.on,.lvis[data-vis=boil] .vbl.on{opacity:1}
+.lvis .vbm .zh,.lvis .vbm .en{display:block}.lvis .vbm .en{font-size:13px;color:var(--en)}.lvis .vbm b{font-size:inherit}
+
+.lvis[data-vis=particles] .vpm[data-m=hot][aria-pressed=true]{border-color:#c0392b;background:#fdecea}.lvis[data-vis=particles] .vpm[data-m=cool][aria-pressed=true]{border-color:#1f5fa6;background:#e8f1fc}
+.lvis .vpt .zh,.lvis .vpt .en{display:block}.lvis .vpt .en{font-size:13px;color:var(--en)}.lvis .vpt b{font-size:inherit}
+
+.lvis[data-vis=gaps] .vgsun{display:none}.lvis[data-vis=gaps][data-w=day] .vgsun{display:inline}.lvis[data-vis=gaps][data-w=day] .vgmoon{display:none}
+.lvis[data-vis=gaps][data-w=night] .vgsky{fill:#3f4f7a}
+.lvis[data-vis=gaps][data-th=rail] .vgwire,.lvis[data-vis=gaps][data-th=wire] .vgrail{display:none}
+.lvis .vgt2 .zh,.lvis .vgt2 .en{display:block}.lvis .vgt2 .en{font-size:13px;color:var(--en)}.lvis .vgt2 b{font-size:inherit}
+
+.lvis[data-vis=culprit] .vct[aria-pressed=false]{opacity:.55;border-style:dashed}.lvis[data-vis=culprit] .vct[aria-pressed=false] .zh::before{content:"✗ "}.lvis[data-vis=culprit] .vct[aria-pressed=true] .zh::before{content:"✓ "}
+.lvis[data-vis=culprit][data-w="0"] .vcw,.lvis[data-vis=culprit][data-w="0"] .vcoil,.lvis[data-vis=culprit][data-a="1"] .vcoil,.lvis[data-vis=culprit][data-a="0"] .vcair,.lvis[data-vis=culprit][data-w="1"] .vcca,.lvis[data-vis=culprit][data-a="0"] .vcca{display:none}
+.lvis[data-vis=culprit] .vcrust{display:none}.lvis[data-vis=culprit][data-w="1"][data-a="1"] .vcrust{display:inline}
+.lvis .vct2 .zh,.lvis .vct2 .en,.lvis .vct3 .zh,.lvis .vct3 .en{display:block}.lvis .vct2 .en,.lvis .vct3 .en{font-size:13px;color:var(--en)}.lvis .vct2 b,.lvis .vct3 b{font-size:inherit}
+
+.lvis[data-vis=clips] .vclr{display:none}.lvis[data-vis=clips][data-done="1"] .vclr{display:inline}
+.lvis[data-vis=clips] .vcl[aria-pressed=true]{border-color:#1f7a4d;background:#e7f6ee}.lvis[data-vis=clips] .vclp{display:block;font-size:12px;font-weight:700}
+.lvis[data-vis=clips] .vclgo{width:100%;justify-content:center;margin:6px 0}
+.lvis .vclt .zh,.lvis .vclt .en{display:block}.lvis .vclt .en{font-size:13px;color:var(--en)}.lvis .vclt b{font-size:inherit}
+
+.lvis .vpg{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px;margin:8px 0;align-items:stretch}
+.lvis .vpgh,.lvis .vpgq{font-size:14px;line-height:1.25;padding:4px}.lvis .vpgh{text-align:center;background:#f3f6f9;border-radius:8px}
+.lvis .vpgh .zh,.lvis .vpgq .zh{display:block}.lvis .vpgh .en,.lvis .vpgq .en,.lvis .vpgx{display:block;font-size:11.5px;color:var(--en)}
+.lvis .vpgc{min-height:48px;min-width:44px;border:2px solid #cfd8dc;border-radius:10px;background:#fff;font-size:22px;font-weight:700;color:#90a4ae;cursor:pointer}
+.lvis .vpgc[data-v="1"]{color:#1f7a4d;border-color:#81c784}.lvis .vpgc[data-v="0"]{color:#c0392b;border-color:#e57373}
+.lvis .vpgc.vok{background:#e7f6ee}.lvis .vpgc.vno{background:#fdecea;box-shadow:0 0 0 2px #c0392b}
+.lvis .vpgok{width:100%;justify-content:center}
+.lvis .vpgt .zh,.lvis .vpgt .en{display:block}.lvis .vpgt .en{font-size:13px;color:var(--en)}.lvis .vpgt b{font-size:inherit}
+
+.lvis .vsdt .zh,.lvis .vsdt .en{display:block}.lvis .vsdt .en{font-size:13px;color:var(--en)}.lvis .vsdt b{font-size:inherit}
+
+.lvis[data-vis=statemap][data-k] .vsa,.lvis[data-vis=statemap][data-k] .vsl{opacity:.18}
+.lvis[data-vis=statemap][data-k=melt] .vsa-melt,.lvis[data-vis=statemap][data-k=evap] .vsa-evap,.lvis[data-vis=statemap][data-k=boil] .vsa-boil,.lvis[data-vis=statemap][data-k=cond] .vsa-cond,.lvis[data-vis=statemap][data-k=frz] .vsa-frz,
+.lvis[data-vis=statemap][data-k=melt] .vsl-melt,.lvis[data-vis=statemap][data-k=evap] .vsl-evap,.lvis[data-vis=statemap][data-k=boil] .vsl-boil,.lvis[data-vis=statemap][data-k=cond] .vsl-cond,.lvis[data-vis=statemap][data-k=frz] .vsl-frz{opacity:1}
+.lvis[data-vis=statemap] .vsn.on{fill:#fff3cd;stroke:#f0a500}
+.lvis .vsmt .zh,.lvis .vsmt .en{display:block}.lvis .vsmt .en{font-size:13px;color:var(--en)}.lvis .vsmt b{font-size:inherit}
+
+.lvis .vgo5{grid-template-columns:repeat(5,1fr)}.lvis .vgo5 .vobj{justify-content:center;padding:4px;min-width:0}
+.lvis[data-vis=cycle] .vcy1,.lvis[data-vis=cycle] .vcy2,.lvis[data-vis=cycle] .vcy3,.lvis[data-vis=cycle] .vcy4{opacity:.12}
+.lvis[data-vis=cycle][data-i="0"] .vcy0,.lvis[data-vis=cycle][data-i="1"] .vcy1,.lvis[data-vis=cycle][data-i="2"] .vcy2,.lvis[data-vis=cycle][data-i="3"] .vcy3,.lvis[data-vis=cycle][data-i="4"] .vcy4{opacity:1}
+.lvis[data-vis=cycle]:not([data-i="0"]) g.vcy0{opacity:.12}
+.lvis[data-vis=cycle] .vcyn{width:100%;justify-content:center;margin-top:6px}
+.lvis .vcyt .zh,.lvis .vcyt .en{display:block}.lvis .vcyt .en{font-size:13px;color:var(--en)}.lvis .vcyt b{font-size:inherit}.lvis .vcyc{font-weight:700;color:#d35400}
+
+.lvis[data-vis=reflect][data-sun="0"] .vrf-ray,.lvis[data-vis=reflect][data-sun="0"] .vrf-lit{display:none}
+.lvis[data-vis=reflect][data-sun="0"] .vrf-sky circle:first-child,.lvis[data-vis=reflect][data-sun="0"] .vrf-sky circle:nth-child(2){fill:#5d4b1a}
+.lvis .vrft .zh,.lvis .vrft .en{display:block}.lvis .vrft .en{font-size:13px;color:var(--en)}.lvis .vrft b{font-size:inherit}
+
+.lvis .vort .zh,.lvis .vort .en{display:block}.lvis .vort .en{font-size:13px;color:var(--en)}.lvis .vort b{font-size:inherit}
+
+.lvis[data-vis=constell] .vcg{display:none}
+.lvis[data-vis=constell][data-k=none] .vcg-none,.lvis[data-vis=constell][data-k=dip] .vcg-dip,.lvis[data-vis=constell][data-k=ori] .vcg-ori,.lvis[data-vis=constell][data-k=sco] .vcg-sco,.lvis[data-vis=constell][data-k=cru] .vcg-cru{display:inline}
+.lvis .vcl{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease}.lvis .vcls.on .vcl{stroke-dashoffset:0}
+.lvis .vcot .zh,.lvis .vcot .en{display:block}.lvis .vcot .en{font-size:13px;color:var(--en)}.lvis .vcot b{font-size:inherit}
+@media(prefers-reduced-motion:reduce){.lvis .vcl,.lvis .vsnl{transition:none}}
+
+.lvis[data-vis=starnav] .vsng{display:none}
+.lvis[data-vis=starnav][data-k=dip] .vsng-dip,.lvis[data-vis=starnav][data-k=ori] .vsng-ori,.lvis[data-vis=starnav][data-k=cru] .vsng-cru{display:inline}
+.lvis[data-vis=starnav] .vsnl{stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}.lvis[data-vis=starnav][data-on="1"] .vsnl{stroke-dashoffset:0}
+.lvis[data-vis=starnav] .vsnx{opacity:0}.lvis[data-vis=starnav][data-on="1"] .vsnx{opacity:1}
+.lvis[data-vis=starnav] .vsngo{width:100%;justify-content:center;margin-top:6px}
+.lvis .vsnt .zh,.lvis .vsnt .en{display:block}.lvis .vsnt .en{font-size:13px;color:var(--en)}.lvis .vsnt b{font-size:inherit}
 </style></head>
 <body><!--ks--><script>/*ks-core*/(function(){var S="science",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="../voice.js" data-dir="audio/unit09-moon-and-constellations/" defer></script>
 <header><div class="hi">👋 Keira，你好！今天也一起加油吧！ <span class="en">Hi Keira! Let's learn something new today!</span></div><p style="margin:8px 0 0"><a href="./" style="color:#fff;text-decoration:none;font-size:15px;opacity:.95">🏠 首页 Home</a></p><h1><span class="uic">🌙</span>单元 9：月相和星座<small>Unit 9: Phases of the Moon and Constellations</small></h1>
@@ -192,8 +383,38 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <div id="learn" class="pane on"><div class="lintro"><b>🎓 怎样学？</b> 一步一步读，每一步后回答“想一想”，学完一课就按“我学会了”。学完再到 <b>📖 笔记</b> 复习。<div class="en"><b>How to learn:</b> read one step at a time, answer each “Check” question, then tick “I've learned this”. Afterwards revise in <b>📖 Notes</b>.</div></div>
 <section class="lsec" id="l1"><h3><span class="sic">🌗</span><span class="zh">第 1 课 · 9.1 月相</span><span class="en">Lesson 1 · 9.1 Phases of the Moon</span></h3>
 <div class="hook"><div class="bt">🤔 你有没有想过…… <span class="en">Have you ever wondered…</span></div><div class="zh">为什么中秋节的月亮总是又圆又亮，有些晚上却完全看不到月亮？</div><div class="en">Why is the Moon always round and bright at Mid-Autumn Festival, yet some nights you can&#x27;t see it at all?</div><button class="btn alt lrv">💡 看看答案 Reveal</button><div class="lans" hidden><div class="zh">月球绕地球公转，我们每天看到它<mark>被太阳照亮的部分</mark>都不同。中秋节是农历十五，正是<mark>满月</mark>；农历初一是<mark>新月</mark>，看不到月亮。</div><div class="en">As the Moon orbits Earth, we see a different amount of its <mark>sunlit side</mark> each day. Mid-Autumn is on lunar day 15 – a <mark>full moon</mark>; lunar day 1 is a <mark>new moon</mark>, which we can&#x27;t see.</div></div></div>
-<div class="chunk"><div class="cnum">步骤 1 <span class="en">Step 1</span></div><h4>月亮自己不会发光 <span class="en">The Moon makes no light of its own</span></h4><div class="cbody"><div class="zh">月球<mark>不是光源</mark>。我们看到月光，是因为月球<mark>反射太阳的光</mark>。就像汽车的灯照到路边的反光板，反光板看起来很亮。</div><div class="en">The Moon is <mark>not a light source</mark>. We see moonlight because it <mark>reflects sunlight</mark> – like a road reflector glowing when car headlights shine on it.</div></div><div class="analog"><b>🔁 打个比方</b> <span class="en">Think of it like this</span><div class="zh">手电筒 = 太阳，镜子 = 月球：手电筒照到镜子，镜子把光反射到地球仪上。</div><div class="en">Torch = Sun, mirror = Moon: the torch shines on the mirror, which reflects the light onto a globe.</div></div><div class="misc"><b>🚫 别误会！</b> <span class="en">Don't be fooled!</span><div class="mw">❌ <span class="zh">月亮和太阳一样会发光。</span><span class="en">The Moon gives out light like the Sun.</span></div><div class="mr">✅ <span class="zh">月亮只是<mark>反射</mark>太阳的光；太阳才是光源。</span><span class="en">The Moon only <mark>reflects</mark> sunlight; the Sun is the light source.</span></div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">我们为什么能看到月光？</div><div class="en">Why can we see moonlight?</div></div><div class="lopts"><button class="lo" data-k="0">月球反射太阳的光<span class="en">the Moon reflects sunlight</span></button><button class="lo" data-k="1">月球自己会发光<span class="en">the Moon makes its own light</span></button><button class="lo" data-k="2">地球照亮月球<span class="en">Earth lights it up</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">月球像一面大镜子，反射太阳光。</div><div class="en">The Moon acts like a big mirror for sunlight.</div></div></div><div class="lsrc">S6 p.188-189</div></div>
-<div class="chunk"><div class="cnum">步骤 2 <span class="en">Step 2</span></div><h4>月球怎样转？ <span class="en">How does the Moon move?</span></h4><div class="cbody"><div class="zh">月球一边绕着自己的轴<mark>自转</mark>，一边沿着轨道绕地球<mark>公转</mark>，两者都是<mark>由西向东</mark>，各需 <mark>27⅓ 天</mark>。因为方向相同、时间一样，我们在地球上<mark>永远看到月球的同一面</mark>。</div><div class="en">The Moon <mark>spins (rotates)</mark> on its axis while <mark>orbiting (revolving)</mark> Earth, both <mark>west to east</mark>, each taking <mark>27⅓ days</mark>. Because direction and time match, we <mark>always see the same face</mark> of the Moon.</div></div><div class="tryit"><b>🏠 自己试试</b> <span class="en">Try it yourself</span><div class="zh">和家人玩一玩：你当月球，绕着当“地球”的家人走一圈，而且一直<mark>面向</mark>他。走完一圈，你自己是不是也转了一圈？</div><div class="en">Play it out: you are the Moon. Walk once round a family member (&quot;Earth&quot;) while always <mark>facing</mark> them. Did you also turn round once yourself?</div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么我们总是看到月球的同一面？</div><div class="en">Why do we always see the same side of the Moon?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">月球<mark>自转和公转的方向相同、所需的时间也一样</mark>（27⅓ 天），所以总是同一面朝向地球。</div><div class="en">Its <mark>rotation and revolution go the same way and take the same time</mark> (27⅓ days), so the same side always faces Earth.</div></div></div><div class="lsrc">S6 p.190-191</div></div>
+<div class="chunk"><div class="cnum">步骤 1 <span class="en">Step 1</span></div><h4>月亮自己不会发光 <span class="en">The Moon makes no light of its own</span></h4><div class="cbody"><div class="zh">月球<mark>不是光源</mark>。我们看到月光，是因为月球<mark>反射太阳的光</mark>。就像汽车的灯照到路边的反光板，反光板看起来很亮。</div><div class="en">The Moon is <mark>not a light source</mark>. We see moonlight because it <mark>reflects sunlight</mark> – like a road reflector glowing when car headlights shine on it.</div></div><div class="analog"><b>🔁 打个比方</b> <span class="en">Think of it like this</span><div class="zh">手电筒 = 太阳，镜子 = 月球：手电筒照到镜子，镜子把光反射到地球仪上。</div><div class="en">Torch = Sun, mirror = Moon: the torch shines on the mirror, which reflects the light onto a globe.</div></div><figure class="lvis" data-vis="reflect" data-sun="1" data-car="0">
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">把太阳的光关掉再打开，看看月球还亮不亮。再按“像车灯和反光板”比较一下。</div><div class="en">Switch the sunlight off and on: is the Moon still bright? Then press “like a headlight and reflector” to compare.</div></span></div>
+<div class="vroles vgo4"><button type="button" class="vobj vrfb" data-k="sun" aria-pressed="true"><span class="vri">☀️</span><span class="vrt"><b class="zh">太阳照射</b><span class="en">sunlight on</span></span></button><button type="button" class="vobj vrfb" data-k="car" aria-pressed="false"><span class="vri">🚗</span><span class="vrt"><b class="zh">像车灯和反光板</b><span class="en">like a headlight and reflector</span></span></button></div>
+<svg class="vsvg" viewBox="0 0 360 190" role="img" aria-label="太阳、月球和地球 The Sun, the Moon and the Earth"><rect width="360" height="190" fill="#141c3a"/>
+<g class="vrf-sky"><circle cx="58" cy="95" r="44" fill="#ffb300"/><circle cx="58" cy="95" r="34" fill="#ffd54a"/><text x="58" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#ffe082" class="vrf-l1">太阳 Sun</text>
+<circle cx="290" cy="44" r="18" fill="#3a3f55"/><path class="vrf-lit" d="M290 26a18 18 0 0 0 0 36z" fill="#f5e6a8"/><text x="290" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#e0e0e0" class="vrf-l2">月球 Moon</text>
+<circle cx="250" cy="150" r="24" fill="#1e88e5"/><path d="M236 140q10-6 14 4t12 2" stroke="#43a047" stroke-width="6" fill="none"/><text x="250" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#90caf9" class="vrf-l3">地球 Earth</text></g>
+<g class="vrf-ray" stroke="#ffe082" stroke-width="3"><path d="M104 70L266 44" marker-end="url(#vrfa)"/><path d="M104 112L222 145" marker-end="url(#vrfa)"/><path d="M280 62L262 124" stroke="#fff59d" marker-end="url(#vrfa)"/></g>
+<defs><marker id="vrfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe082"/></marker></defs>
+<g font-size="12" font-weight="700" fill="#ffe082" class="vrf-ray"><text x="170" y="48">直射 shines</text><text x="292" y="100">反射 reflects</text></g></svg>
+<div class="vread"><div class="vr1 vrft"></div><span class="vtag">🖼️ 示意图，大小和距离不按比例 <span class="en">illustration; sizes and distances are not to scale</span></span></div>
+<div class="vcon" hidden><div class="zh">月球本身<b>不会发光</b>。月球的表面被太阳照射后，<b>反射太阳的光</b>，成为夜空中明亮的天体。</div>
+<div class="en">The Moon <b>gives out no light</b> of its own. Its surface is lit by the Sun and <b>reflects sunlight</b>, so it shines brightly in the night sky.</div></div>
+<div class="src">📗 课本 S6 p.188-189</div></figure><div class="misc"><b>🚫 别误会！</b> <span class="en">Don't be fooled!</span><div class="mw">❌ <span class="zh">月亮和太阳一样会发光。</span><span class="en">The Moon gives out light like the Sun.</span></div><div class="mr">✅ <span class="zh">月亮只是<mark>反射</mark>太阳的光；太阳才是光源。</span><span class="en">The Moon only <mark>reflects</mark> sunlight; the Sun is the light source.</span></div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">我们为什么能看到月光？</div><div class="en">Why can we see moonlight?</div></div><div class="lopts"><button class="lo" data-k="0">月球反射太阳的光<span class="en">the Moon reflects sunlight</span></button><button class="lo" data-k="1">月球自己会发光<span class="en">the Moon makes its own light</span></button><button class="lo" data-k="2">地球照亮月球<span class="en">Earth lights it up</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">月球像一面大镜子，反射太阳光。</div><div class="en">The Moon acts like a big mirror for sunlight.</div></div></div><div class="lsrc">S6 p.188-189</div></div>
+<div class="chunk"><div class="cnum">步骤 2 <span class="en">Step 2</span></div><h4>月球怎样转？ <span class="en">How does the Moon move?</span></h4><div class="cbody"><div class="zh">月球一边绕着自己的轴<mark>自转</mark>，一边沿着轨道绕地球<mark>公转</mark>，两者都是<mark>由西向东</mark>，各需 <mark>27⅓ 天</mark>。因为方向相同、时间一样，我们在地球上<mark>永远看到月球的同一面</mark>。</div><div class="en">The Moon <mark>spins (rotates)</mark> on its axis while <mark>orbiting (revolving)</mark> Earth, both <mark>west to east</mark>, each taking <mark>27⅓ days</mark>. Because direction and time match, we <mark>always see the same face</mark> of the Moon.</div></div><figure class="lvis" data-vis="orbit" data-i="0">
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">像活动 2 一样：拉动滑杆，让月球绕地球<b>公转</b>，同时看它<b>自转</b>了多少。留意红点那一面。</div><div class="en">Like Activity 2: move the slider to make the Moon <b>revolve</b> around Earth, and see how much it <b>rotates</b> at the same time. Watch the side with the red dot.</div></span></div>
+<div class="vsl-row"><button type="button" class="vstepb" data-d="-1" aria-label="退后 back">−</button><input class="vrange" type="range" min="0" max="4" step="1" value="0" aria-label="公转 revolution"><button type="button" class="vstepb" data-d="1" aria-label="前进 forward">+</button></div>
+<svg class="vsvg" viewBox="0 0 360 230" role="img" aria-label="月球绕地球公转和自转 The Moon rotating and revolving around Earth"><rect width="360" height="230" fill="#141c3a"/>
+<circle cx="180" cy="115" r="80" fill="none" stroke="#ffb74d" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="180" cy="115" r="28" fill="#1e88e5"/><path d="M164 104q12-8 18 4t14 2" stroke="#43a047" stroke-width="7" fill="none"/><text x="180" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#90caf9">地球</text>
+<path class="vobtrail" d="" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<g class="vomoon"><circle r="16" fill="#e0d6a8" stroke="#b9a96a" stroke-width="2"/><circle cx="-6" cy="-4" r="3" fill="#c2b37a"/><circle cx="5" cy="6" r="2.5" fill="#c2b37a"/>
+<path d="M-16 0H-2" stroke="#d32f2f" stroke-width="3"/><circle cx="-16" cy="0" r="3.5" fill="#d32f2f"/></g>
+<text x="12" y="24" font-size="11" fill="#ffcc80">🔴 = 月球的同一面 the same side of the Moon</text>
+<text x="12" y="218" font-size="11" fill="#b0bec5">由西向东 west → east（俯视示意 view from above）</text></svg>
+<div class="vread"><div class="vr1"><span class="zh">公转 <b class="vor1">0</b> 周，自转 <b class="vor2">0</b> 周</span> <span class="en">revolution <span class="vor3">0</span>, rotation <span class="vor4">0</span></span></div><div class="vr1 vort"></div>
+<span class="vtag bk">📗 仿照课本 p.190 的活动图（公转 ¼，自转 ¼ …）<span class="en">follows the Activity 2 picture on p.190</span></span></div>
+<div class="vcon" hidden><div class="zh">月球绕着自己的轴由西向东<b>自转</b>，同时沿着轨道绕着地球由西向东<b>公转</b>，各需 <b>27⅓ 天</b>。月球自转和公转一周所需的时间都是一样的，所以我们在地球上看到的都是月球的<b>同一面</b>。</div>
+<div class="en">The Moon <b>rotates</b> on its axis from west to east while it <b>revolves</b> around Earth from west to east; each takes <b>27⅓ days</b>. Because both take the same time, we always see the <b>same side</b> of the Moon from Earth.</div></div>
+<div class="src">📗 课本 S6 p.190-191</div></figure><div class="tryit"><b>🏠 自己试试</b> <span class="en">Try it yourself</span><div class="zh">和家人玩一玩：你当月球，绕着当“地球”的家人走一圈，而且一直<mark>面向</mark>他。走完一圈，你自己是不是也转了一圈？</div><div class="en">Play it out: you are the Moon. Walk once round a family member (&quot;Earth&quot;) while always <mark>facing</mark> them. Did you also turn round once yourself?</div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么我们总是看到月球的同一面？</div><div class="en">Why do we always see the same side of the Moon?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">月球<mark>自转和公转的方向相同、所需的时间也一样</mark>（27⅓ 天），所以总是同一面朝向地球。</div><div class="en">Its <mark>rotation and revolution go the same way and take the same time</mark> (27⅓ days), so the same side always faces Earth.</div></div></div><div class="lsrc">S6 p.190-191</div></div>
 <div class="chunk"><div class="cnum">步骤 3 <span class="en">Step 3</span></div><h4>月相：月亮的“变身” <span class="en">Moon phases: the Moon&#x27;s changing shapes</span></h4><div class="cbody"><div class="zh">月球绕地球公转时，月、地、日的相对位置改变，我们看到被照亮的部分发生<mark>周期性</mark>变化，这就是<mark>月相</mark>。顺序：新月（初一/三十）→ 娥眉月 → 上弦月（初八至初九）→ 凸月 → 满月（十五至十六）→ 凸月 → 下弦月（二十二至二十三）→ 娥眉月 → 新月。</div><div class="en">As the Moon orbits, the positions of Moon, Earth and Sun change, so the lit part we see changes in a <mark>regular cycle</mark> – the <mark>phases</mark>. Order: new (day 1/30) → crescent → first quarter (day 8–9) → gibbous → full (day 15–16) → gibbous → last quarter (day 22–23) → crescent → new.</div></div><figure class="fig"><div class="dgrow"><div class="dgw"><svg class="dg" viewBox="0 0 900 800" role="img" aria-label="月相 moon phases" xmlns="http://www.w3.org/2000/svg" style="max-width:900px"><defs>
 <marker id="ak124" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#25303b"/></marker>
 <marker id="ar124" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9362b"/></marker>
@@ -248,7 +469,24 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <marker id="ab252" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fdb"/></marker>
 <marker id="ag252" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker>
 <marker id="ao252" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker>
-</defs><rect x="0" y="0" width="640" height="340" rx="14" fill="#11152b"/><circle cx="-20" cy="170" r="70" fill="#ffcc33"/><text x="22" y="168" text-anchor="middle" font-size="14" fill="#11152b" font-weight="700" >太阳</text><text x="22" y="185" text-anchor="middle" font-size="12" fill="#11152b" font-weight="700" >Sun</text><line x1="60" y1="90" x2="110" y2="90" stroke="#ffcc33" stroke-width="3"/><line x1="60" y1="170" x2="110" y2="170" stroke="#ffcc33" stroke-width="3"/><line x1="60" y1="250" x2="110" y2="250" stroke="#ffcc33" stroke-width="3"/><circle cx="300" cy="170" r="115" fill="none" stroke="#6a7099" stroke-width="2" stroke-dasharray="6 6"/><circle cx="300" cy="170" r="28" fill="#3b82c4"/><path d="M300,142 A28,28 0 0 0 300,198 z" fill="#6ab0ea"/><text x="300" y="175" text-anchor="middle" font-size="12" fill="#fff" font-weight="700" >地球</text><g opacity="0.25"><circle cx="185" cy="170" r="13" fill="#3a3f55" stroke="#888"/><path d="M185,157 A13,13 0 0 0 185,183 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="219" cy="251" r="13" fill="#3a3f55" stroke="#888"/><path d="M219,238 A13,13 0 0 0 219,264 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="300" cy="285" r="13" fill="#3a3f55" stroke="#888"/><path d="M300,272 A13,13 0 0 0 300,298 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="381" cy="251" r="13" fill="#3a3f55" stroke="#888"/><path d="M381,238 A13,13 0 0 0 381,264 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="415" cy="170" r="13" fill="#3a3f55" stroke="#888"/><path d="M415,157 A13,13 0 0 0 415,183 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="381" cy="89" r="13" fill="#3a3f55" stroke="#888"/><path d="M381,76 A13,13 0 0 0 381,102 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="300" cy="55" r="13" fill="#3a3f55" stroke="#888"/><path d="M300,42 A13,13 0 0 0 300,68 z" fill="#ffe873"/></g><g opacity="1"><circle cx="219" cy="89" r="13" fill="#3a3f55" stroke="#888"/><path d="M219,76 A13,13 0 0 0 219,102 z" fill="#ffe873"/></g><circle cx="219" cy="89" r="20" fill="none" stroke="#7CFC9A" stroke-width="3"/><rect x="470" y="40" width="155" height="260" rx="10" fill="#1d2244" stroke="#6a7099" stroke-width="2"/><text x="547" y="66" text-anchor="middle" font-size="11" fill="#cfd6ff" >从地球看到 Seen from Earth</text><circle cx="547" cy="150" r="52" fill="#3a3f55" stroke="#888" stroke-width="1"/><path d="M547,98 A52,52 0 0 0 547,202 A36.77,52 0 0 1 547,98 z" fill="#ffe873"/><text x="547" y="232" text-anchor="middle" font-size="20" fill="#fff" font-weight="700" >娥眉月</text><text x="547" y="252" text-anchor="middle" font-size="13" fill="#cfd6ff" >Crescent</text><text x="547" y="276" text-anchor="middle" font-size="12" fill="#ffe873" >约二十六 ~day 26</text></svg><div class="acap"><div class="zh">第 8 步：月球转到这个位置时，我们看到<b>娥眉月</b>（农历 约二十六）。</div><div class="en">Step 8: with the Moon here, we see a <b>crescent</b> (~day 26).</div></div></div><div class="actl"><button class="btn alt ap">⬅ 上一步</button><span class="apos">1 / 8</span><button class="btn alt an">下一步 ➡</button><button class="btn alt aplay">▶ 播放 Play</button></div></div><div class="misc"><b>🚫 别误会！</b> <span class="en">Don't be fooled!</span><div class="mw">❌ <span class="zh">月相是地球的影子挡住了月亮。</span><span class="en">Moon phases are Earth&#x27;s shadow covering the Moon.</span></div><div class="mr">✅ <span class="zh">月相是因为我们看到月球<mark>被太阳照亮的部分不同</mark>；地球影子挡住月亮是<mark>月食</mark>。</span><span class="en">Phases happen because we see <mark>different amounts of the sunlit half</mark>; Earth&#x27;s shadow on the Moon is a <mark>lunar eclipse</mark>.</span></div></div><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">农历十五晚上看到的是什么月相？</div><div class="en">Which phase do we see on lunar day 15?</div></div><div class="lopts"><button class="lo" data-k="0">新月<span class="en">new moon</span></button><button class="lo" data-k="1">满月<span class="en">full moon</span></button><button class="lo" data-k="2">上弦月<span class="en">first quarter</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">满月出现在农历十五至十六。</div><div class="en">Full moon is on lunar days 15–16.</div></div></div><div class="lq" data-a="2"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">上弦月出现在农历哪几天？</div><div class="en">On which lunar days is the first quarter?</div></div><div class="lopts"><button class="lo" data-k="0">二十二至二十三<span class="en">days 22–23</span></button><button class="lo" data-k="1">十五至十六<span class="en">days 15–16</span></button><button class="lo" data-k="2">初八至初九<span class="en">days 8–9</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本：上弦月初八至初九；下弦月二十二至二十三。</div><div class="en">Textbook: first quarter 8–9; last quarter 22–23.</div></div></div><div class="lsrc">S6 p.192-193</div></div>
+</defs><rect x="0" y="0" width="640" height="340" rx="14" fill="#11152b"/><circle cx="-20" cy="170" r="70" fill="#ffcc33"/><text x="22" y="168" text-anchor="middle" font-size="14" fill="#11152b" font-weight="700" >太阳</text><text x="22" y="185" text-anchor="middle" font-size="12" fill="#11152b" font-weight="700" >Sun</text><line x1="60" y1="90" x2="110" y2="90" stroke="#ffcc33" stroke-width="3"/><line x1="60" y1="170" x2="110" y2="170" stroke="#ffcc33" stroke-width="3"/><line x1="60" y1="250" x2="110" y2="250" stroke="#ffcc33" stroke-width="3"/><circle cx="300" cy="170" r="115" fill="none" stroke="#6a7099" stroke-width="2" stroke-dasharray="6 6"/><circle cx="300" cy="170" r="28" fill="#3b82c4"/><path d="M300,142 A28,28 0 0 0 300,198 z" fill="#6ab0ea"/><text x="300" y="175" text-anchor="middle" font-size="12" fill="#fff" font-weight="700" >地球</text><g opacity="0.25"><circle cx="185" cy="170" r="13" fill="#3a3f55" stroke="#888"/><path d="M185,157 A13,13 0 0 0 185,183 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="219" cy="251" r="13" fill="#3a3f55" stroke="#888"/><path d="M219,238 A13,13 0 0 0 219,264 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="300" cy="285" r="13" fill="#3a3f55" stroke="#888"/><path d="M300,272 A13,13 0 0 0 300,298 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="381" cy="251" r="13" fill="#3a3f55" stroke="#888"/><path d="M381,238 A13,13 0 0 0 381,264 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="415" cy="170" r="13" fill="#3a3f55" stroke="#888"/><path d="M415,157 A13,13 0 0 0 415,183 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="381" cy="89" r="13" fill="#3a3f55" stroke="#888"/><path d="M381,76 A13,13 0 0 0 381,102 z" fill="#ffe873"/></g><g opacity="0.25"><circle cx="300" cy="55" r="13" fill="#3a3f55" stroke="#888"/><path d="M300,42 A13,13 0 0 0 300,68 z" fill="#ffe873"/></g><g opacity="1"><circle cx="219" cy="89" r="13" fill="#3a3f55" stroke="#888"/><path d="M219,76 A13,13 0 0 0 219,102 z" fill="#ffe873"/></g><circle cx="219" cy="89" r="20" fill="none" stroke="#7CFC9A" stroke-width="3"/><rect x="470" y="40" width="155" height="260" rx="10" fill="#1d2244" stroke="#6a7099" stroke-width="2"/><text x="547" y="66" text-anchor="middle" font-size="11" fill="#cfd6ff" >从地球看到 Seen from Earth</text><circle cx="547" cy="150" r="52" fill="#3a3f55" stroke="#888" stroke-width="1"/><path d="M547,98 A52,52 0 0 0 547,202 A36.77,52 0 0 1 547,98 z" fill="#ffe873"/><text x="547" y="232" text-anchor="middle" font-size="20" fill="#fff" font-weight="700" >娥眉月</text><text x="547" y="252" text-anchor="middle" font-size="13" fill="#cfd6ff" >Crescent</text><text x="547" y="276" text-anchor="middle" font-size="12" fill="#ffe873" >约二十六 ~day 26</text></svg><div class="acap"><div class="zh">第 8 步：月球转到这个位置时，我们看到<b>娥眉月</b>（农历 约二十六）。</div><div class="en">Step 8: with the Moon here, we see a <b>crescent</b> (~day 26).</div></div></div><div class="actl"><button class="btn alt ap">⬅ 上一步</button><span class="apos">1 / 8</span><button class="btn alt an">下一步 ➡</button><button class="btn alt aplay">▶ 播放 Play</button></div></div><figure class="lvis" data-vis="phases" data-i="0" data-p='[[&quot;新月&quot;, &quot;new moon&quot;, &quot;农历初一或三十&quot;, &quot;lunar day 1 or 30&quot;], [&quot;娥眉月&quot;, &quot;crescent&quot;, &quot;&quot;, &quot;&quot;], [&quot;上弦月&quot;, &quot;first quarter&quot;, &quot;农历初八至初九&quot;, &quot;lunar days 8–9&quot;], [&quot;凸月&quot;, &quot;gibbous&quot;, &quot;&quot;, &quot;&quot;], [&quot;满月&quot;, &quot;full moon&quot;, &quot;农历十五至十六&quot;, &quot;lunar days 15–16&quot;], [&quot;凸月&quot;, &quot;gibbous&quot;, &quot;&quot;, &quot;&quot;], [&quot;下弦月&quot;, &quot;last quarter&quot;, &quot;农历二十二至二十三&quot;, &quot;lunar days 22–23&quot;], [&quot;娥眉月&quot;, &quot;crescent&quot;, &quot;&quot;, &quot;&quot;]]'>
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">拉动滑杆，让月球绕地球公转。月球总是一半被太阳照亮；看看右上角，在地球上看到的月相怎样改变。</div><div class="en">Move the slider to send the Moon round Earth. Half of the Moon is always lit by the Sun; watch the top-right corner to see how the phase seen from Earth changes.</div></span></div>
+<div class="vsl-row"><button type="button" class="vstepb" data-d="-1" aria-label="前一个 previous">−</button><input class="vrange" type="range" min="0" max="7" step="1" value="0" aria-label="月球的位置 Moon position"><button type="button" class="vstepb" data-d="1" aria-label="下一个 next">+</button></div>
+<svg class="vsvg" viewBox="0 0 360 220" role="img" aria-label="月相：月球、地球和太阳的位置 Moon phases: positions of the Moon, Earth and Sun"><rect width="360" height="220" fill="#141c3a"/>
+<circle cx="372" cy="110" r="40" fill="#ffd54a"/><text x="344" y="170" font-size="11" fill="#ffe082" text-anchor="middle">太阳 →</text>
+<g stroke="#ffe08255" stroke-width="2"><path d="M330 40H20"/><path d="M330 110H20"/><path d="M330 180H20"/></g>
+<circle cx="140" cy="110" r="78" fill="none" stroke="#9fa8da" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="140" cy="110" r="22" fill="#1e88e5"/><path d="M140 88a22 22 0 0 0 0 44z" fill="#0d3c75"/><text x="140" y="146" text-anchor="middle" font-size="11" fill="#90caf9">地球</text>
+<g class="vphm"><circle r="13" fill="#2b2f45"/><path d="M0 -13a13 13 0 0 1 0 26z" fill="#f5e6a8"/></g>
+<g transform="translate(300 40)"><circle r="26" fill="#2b2f45" stroke="#555" stroke-width="1"/><path class="vphv" d="" fill="#f5e6a8"/></g>
+<text x="300" y="84" text-anchor="middle" font-size="11" fill="#cfd8dc">在地球上看到</text><text x="300" y="97" text-anchor="middle" font-size="10" fill="#90caf9">seen from Earth</text></svg>
+<div class="vread"><div class="vr1"><span class="zh"><b class="vphn">新月</b> <span class="vphd"></span></span> <span class="en"><span class="vphe">new moon</span> <span class="vphde"></span></span></div>
+<div class="vr1"><span class="zh">看过 <b class="vseen">1</b> / 8 个位置</span> <span class="en">positions seen</span></div>
+<span class="vtag">🖼️ 示意图，仿照课本 p.192-193；农历日期来自课本 <span class="en">illustration based on pp.192-193; lunar dates from the textbook</span></span></div>
+<div class="vcon" hidden><div class="zh">月球绕地球公转时，月球、地球和太阳的<b>相对位置改变</b>，月球被太阳照亮的部分会发生<b>周期性</b>的变化。在地球上的我们只能看到月球被太阳照到的那一部分。月亮在圆缺变化过程中呈现的各种形状就是<b>月相</b>。</div>
+<div class="en">As the Moon revolves around Earth, the <b>positions</b> of the Moon, Earth and Sun change, so the sunlit part we see changes in a <b>regular cycle</b>. From Earth we can only see the part of the Moon lit by the Sun. These changing shapes are the <b>phases of the Moon</b>.</div></div>
+<div class="src">📗 课本 S6 p.192-193</div></figure><div class="misc"><b>🚫 别误会！</b> <span class="en">Don't be fooled!</span><div class="mw">❌ <span class="zh">月相是地球的影子挡住了月亮。</span><span class="en">Moon phases are Earth&#x27;s shadow covering the Moon.</span></div><div class="mr">✅ <span class="zh">月相是因为我们看到月球<mark>被太阳照亮的部分不同</mark>；地球影子挡住月亮是<mark>月食</mark>。</span><span class="en">Phases happen because we see <mark>different amounts of the sunlit half</mark>; Earth&#x27;s shadow on the Moon is a <mark>lunar eclipse</mark>.</span></div></div><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">农历十五晚上看到的是什么月相？</div><div class="en">Which phase do we see on lunar day 15?</div></div><div class="lopts"><button class="lo" data-k="0">新月<span class="en">new moon</span></button><button class="lo" data-k="1">满月<span class="en">full moon</span></button><button class="lo" data-k="2">上弦月<span class="en">first quarter</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">满月出现在农历十五至十六。</div><div class="en">Full moon is on lunar days 15–16.</div></div></div><div class="lq" data-a="2"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">上弦月出现在农历哪几天？</div><div class="en">On which lunar days is the first quarter?</div></div><div class="lopts"><button class="lo" data-k="0">二十二至二十三<span class="en">days 22–23</span></button><button class="lo" data-k="1">十五至十六<span class="en">days 15–16</span></button><button class="lo" data-k="2">初八至初九<span class="en">days 8–9</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本：上弦月初八至初九；下弦月二十二至二十三。</div><div class="en">Textbook: first quarter 8–9; last quarter 22–23.</div></div></div><div class="lsrc">S6 p.192-193</div></div>
 <div class="chunk"><div class="cnum">步骤 4 <span class="en">Step 4</span></div><h4>月相和我们的生活 <span class="en">Moon phases and our lives</span></h4><div class="cbody"><div class="zh">古人根据月相制定历法。华人的<mark>农历</mark>同时考虑太阳和月球，要用<mark>闰月</mark>调节；<mark>回历</mark>完全依据月相，1 号一定是新月，一年只有 354 天。元宵节、中秋节在满月；开斋节在看到新月的次日。月球的引力还影响<mark>潮汐</mark>，例如满月时涨潮。</div><div class="en">People made calendars from the phases. The Chinese <mark>lunar calendar</mark> follows Sun and Moon and needs <mark>leap months</mark>; the <mark>Hijri calendar</mark> follows the Moon only – the 1st is always a new moon and a year has 354 days. Chap Goh Mei and Mid-Autumn fall at full moon; Hari Raya comes the day after the new moon is sighted. The Moon&#x27;s pull also causes <mark>tides</mark>, e.g. high tide at full moon.</div></div><div class="tryit"><b>🏠 自己试试</b> <span class="en">Try it yourself</span><div class="zh">用一个月的时间，每晚在同一个地方看月亮，把形状画在月历上，写下农历日期。</div><div class="en">For one month, look at the Moon from the same spot each night, draw it on a calendar and note the lunar date.</div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么中秋节每年都是满月？</div><div class="en">Why is Mid-Autumn always at full moon?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">中秋节在<mark>农历八月十五</mark>；农历是根据月相定的，<mark>十五</mark>月亮正好是满月。</div><div class="en">Mid-Autumn is on the <mark>15th of the 8th lunar month</mark>; the lunar calendar follows the Moon, and the <mark>15th</mark> is full moon.</div></div></div><div class="lsrc">S6 p.194-195</div></div>
 <div class="big"><b>⭐ 大道理</b> <span class="en">Big idea</span><div class="zh">月亮不发光，只反射阳光；它绕地球转，我们看到的亮面每天不同，形成有规律的月相。</div><div class="en">The Moon only reflects sunlight; as it orbits, the lit part we see changes daily in a regular cycle of phases.</div></div>
 <div class="xb" data-i="0" data-kw="[[&quot;反射&quot;, &quot;reflect&quot;], [&quot;阳光&quot;, &quot;sunlight&quot;], [&quot;绕地球&quot;, &quot;orbit&quot;], [&quot;新月&quot;, &quot;new moon&quot;], [&quot;满月&quot;, &quot;full moon&quot;], [&quot;弦月&quot;, &quot;quarter&quot;]]"><div class="bt">🗣️ 用自己的话说一说 <span class="en">Explain it back</span></div><div class="zh">为什么月亮会发亮，又会改变形状？</div><div class="en">Why does the Moon shine, and why does its shape change?</div><div class="xbw"><textarea class="xbt" placeholder="用你自己的话写（或按 🎤 说出来）。 Write it in your own words (or tap 🎤 and say it)."></textarea><div class="xbb"><button class="btn alt xbmic" hidden>🎤 说出来 Say it</button><button class="btn xbgo">✅ 对照参考答案 Compare</button></div><div class="xbr" hidden><div class="xbm"><b class="kwl">⭐ 参考答案 Model answer</b><div class="zh">月球<mark>不会发光</mark>，它<mark>反射阳光</mark>。月球<mark>绕地球转</mark>，我们看到的亮面每天不同：<mark>新月</mark>（初一）→ <mark>上弦月</mark> → <mark>满月</mark>（十五）→ <mark>下弦月</mark>，大约 <mark>29½ 天</mark>一次。</div><div class="en">The Moon <mark>makes no light</mark>; it <mark>reflects sunlight</mark>. As it <mark>orbits the Earth</mark>, the lit part we see changes daily: <mark>new moon</mark> (day 1) → <mark>first quarter</mark> → <mark>full moon</mark> (day 15) → <mark>last quarter</mark>, about every <mark>29½ days</mark>.</div></div><div class="xbk"><div class="xbkh">🔑 你用到了哪些关键词？（自动打勾，你也可以自己改） <span class="en">Which keywords did you use? (ticked automatically – you can change them)</span></div><label class="xbkw"><input type="checkbox" data-k="0"> <b>反射</b> <span class="en">reflect</span></label><label class="xbkw"><input type="checkbox" data-k="1"> <b>阳光</b> <span class="en">sunlight</span></label><label class="xbkw"><input type="checkbox" data-k="2"> <b>绕地球</b> <span class="en">orbit</span></label><label class="xbkw"><input type="checkbox" data-k="3"> <b>新月</b> <span class="en">new moon</span></label><label class="xbkw"><input type="checkbox" data-k="4"> <b>满月</b> <span class="en">full moon</span></label><label class="xbkw"><input type="checkbox" data-k="5"> <b>弦月</b> <span class="en">quarter</span></label><div class="xbs"></div></div></div></div></div>
@@ -262,8 +500,37 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <marker id="ab125" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fdb"/></marker>
 <marker id="ag125" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker>
 <marker id="ao125" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker>
-</defs><rect x="0" y="0" width="900" height="360" rx="14" fill="#11152b"/><polyline points="40,120 85,105 125,115 165,135 180,190 245,190 250,135 165,135" fill="none" stroke="#7f8ccf" stroke-width="2"/><circle cx="40" cy="120" r="5" fill="#fff8d0"/><circle cx="85" cy="105" r="5" fill="#fff8d0"/><circle cx="125" cy="115" r="5" fill="#fff8d0"/><circle cx="165" cy="135" r="5" fill="#fff8d0"/><circle cx="180" cy="190" r="5" fill="#fff8d0"/><circle cx="245" cy="190" r="5" fill="#fff8d0"/><circle cx="250" cy="135" r="5" fill="#fff8d0"/><line x1="250" y1="135" x2="262" y2="60" stroke="#ffcc66" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ao125)"/><circle cx="265" cy="48" r="7" fill="#fff8d0"/><polyline points="448,62 400,95" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="448,62 495,108" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="400,95 430,182" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="495,108 470,168" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="430,182 450,175 470,168" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="430,182 410,268" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="470,168 505,258" fill="none" stroke="#7f8ccf" stroke-width="2"/><circle cx="400" cy="95" r="7" fill="#ffb27a"/><circle cx="505" cy="258" r="7" fill="#cfe3ff"/><circle cx="495" cy="108" r="5" fill="#fff8d0"/><circle cx="430" cy="182" r="5" fill="#fff8d0"/><circle cx="450" cy="175" r="5" fill="#fff8d0"/><circle cx="470" cy="168" r="5" fill="#fff8d0"/><circle cx="410" cy="268" r="5" fill="#fff8d0"/><circle cx="448" cy="62" r="3.5" fill="#fff8d0"/><polyline points="740,60 748,215" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="685,135 792,125" fill="none" stroke="#7f8ccf" stroke-width="2"/><circle cx="740" cy="60" r="6" fill="#fff8d0"/><circle cx="748" cy="215" r="6" fill="#fff8d0"/><circle cx="685" cy="135" r="6" fill="#fff8d0"/><circle cx="792" cy="125" r="6" fill="#fff8d0"/><circle cx="768" cy="165" r="3.5" fill="#fff8d0"/><line x1="748" y1="225" x2="754" y2="275" stroke="#ffcc66" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ao125)"/><text x="268" y="38" text-anchor="start" font-size="12" fill="#ffd77a" font-weight="700" >北极星 Pole Star</text><text x="150" y="250" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">北斗七星</text><text x="150" y="264" text-anchor="middle" font-size="11" fill="#cfe3ff">Big Dipper (Plough) – 北半球 northern sky</text><text x="150" y="300" text-anchor="middle" font-size="12" fill="#ffd77a" >斗口延长约5倍 → 北极星 → 北方 North</text><text x="450" y="305" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">猎户座</text><text x="450" y="319" text-anchor="middle" font-size="11" fill="#cfe3ff">Orion – 赤道上空 over the equator</text><text x="482" y="180" text-anchor="start" font-size="11" fill="#cfe3ff" >← 腰带三星 belt</text><text x="740" y="305" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">南十字座</text><text x="740" y="319" text-anchor="middle" font-size="11" fill="#cfe3ff">Southern Cross – 最小的星座 smallest</text><text x="762" y="272" text-anchor="start" font-size="12" fill="#ffd77a" >→ 南方 South</text></svg></div></div><figcaption>🖼️ 三个重要的星座 <span class="en">Three important constellations</span></figcaption></figure><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">哪一个是最小的星座？</div><div class="en">Which is the smallest constellation?</div></div><div class="lopts"><button class="lo" data-k="0">猎户座<span class="en">Orion</span></button><button class="lo" data-k="1">南十字座<span class="en">Southern Cross</span></button><button class="lo" data-k="2">北斗七星<span class="en">Big Dipper</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">南十字座像一个小小的十字架。</div><div class="en">The Southern Cross looks like a tiny cross.</div></div></div><div class="lsrc">S6 p.197</div></div>
-<div class="chunk"><div class="cnum">步骤 3 <span class="en">Step 3</span></div><h4>用星座辨别方向 <span class="en">Finding directions with stars</span></h4><div class="cbody"><div class="zh">沿着<mark>北斗七星</mark>斗口的方向延长约五倍，就是<mark>北极星</mark>，它几乎在正北方。从<mark>猎户座</mark>腰带中间的星连到头顶再延伸上去，也能找到北极星。<mark>南十字座</mark>较长的一竖向下划，就是<mark>南方</mark>。</div><div class="en">Extend the <mark>Big Dipper</mark>&#x27;s pointer stars about five times and you reach the <mark>Pole Star</mark>, almost due north. A line from the middle of <mark>Orion</mark>&#x27;s belt up through his head also leads to it. The <mark>Southern Cross</mark>&#x27;s long bar extended downwards points <mark>south</mark>.</div></div><div class="tryit"><b>🏠 自己试试</b> <span class="en">Try it yourself</span><div class="zh">（请大人陪同）晴朗的晚上用星空应用程序（如 Star Walk）找找猎户座的三颗“腰带”星。</div><div class="en">(With an adult) On a clear night, use a star app such as Star Walk to find Orion&#x27;s three belt stars.</div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么北极星能帮助人们辨别方向？</div><div class="en">Why does the Pole Star help people find their way?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">北极星<mark>几乎在正北方</mark>，找到它就知道哪里是北，其他方向也就知道了。</div><div class="en">It is <mark>almost due north</mark>, so once you find it you know north – and therefore the other directions.</div></div></div><div class="lsrc">S6 p.198-199</div></div>
+</defs><rect x="0" y="0" width="900" height="360" rx="14" fill="#11152b"/><polyline points="40,120 85,105 125,115 165,135 180,190 245,190 250,135 165,135" fill="none" stroke="#7f8ccf" stroke-width="2"/><circle cx="40" cy="120" r="5" fill="#fff8d0"/><circle cx="85" cy="105" r="5" fill="#fff8d0"/><circle cx="125" cy="115" r="5" fill="#fff8d0"/><circle cx="165" cy="135" r="5" fill="#fff8d0"/><circle cx="180" cy="190" r="5" fill="#fff8d0"/><circle cx="245" cy="190" r="5" fill="#fff8d0"/><circle cx="250" cy="135" r="5" fill="#fff8d0"/><line x1="250" y1="135" x2="262" y2="60" stroke="#ffcc66" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ao125)"/><circle cx="265" cy="48" r="7" fill="#fff8d0"/><polyline points="448,62 400,95" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="448,62 495,108" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="400,95 430,182" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="495,108 470,168" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="430,182 450,175 470,168" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="430,182 410,268" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="470,168 505,258" fill="none" stroke="#7f8ccf" stroke-width="2"/><circle cx="400" cy="95" r="7" fill="#ffb27a"/><circle cx="505" cy="258" r="7" fill="#cfe3ff"/><circle cx="495" cy="108" r="5" fill="#fff8d0"/><circle cx="430" cy="182" r="5" fill="#fff8d0"/><circle cx="450" cy="175" r="5" fill="#fff8d0"/><circle cx="470" cy="168" r="5" fill="#fff8d0"/><circle cx="410" cy="268" r="5" fill="#fff8d0"/><circle cx="448" cy="62" r="3.5" fill="#fff8d0"/><polyline points="740,60 748,215" fill="none" stroke="#7f8ccf" stroke-width="2"/><polyline points="685,135 792,125" fill="none" stroke="#7f8ccf" stroke-width="2"/><circle cx="740" cy="60" r="6" fill="#fff8d0"/><circle cx="748" cy="215" r="6" fill="#fff8d0"/><circle cx="685" cy="135" r="6" fill="#fff8d0"/><circle cx="792" cy="125" r="6" fill="#fff8d0"/><circle cx="768" cy="165" r="3.5" fill="#fff8d0"/><line x1="748" y1="225" x2="754" y2="275" stroke="#ffcc66" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ao125)"/><text x="268" y="38" text-anchor="start" font-size="12" fill="#ffd77a" font-weight="700" >北极星 Pole Star</text><text x="150" y="250" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">北斗七星</text><text x="150" y="264" text-anchor="middle" font-size="11" fill="#cfe3ff">Big Dipper (Plough) – 北半球 northern sky</text><text x="150" y="300" text-anchor="middle" font-size="12" fill="#ffd77a" >斗口延长约5倍 → 北极星 → 北方 North</text><text x="450" y="305" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">猎户座</text><text x="450" y="319" text-anchor="middle" font-size="11" fill="#cfe3ff">Orion – 赤道上空 over the equator</text><text x="482" y="180" text-anchor="start" font-size="11" fill="#cfe3ff" >← 腰带三星 belt</text><text x="740" y="305" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">南十字座</text><text x="740" y="319" text-anchor="middle" font-size="11" fill="#cfe3ff">Southern Cross – 最小的星座 smallest</text><text x="762" y="272" text-anchor="start" font-size="12" fill="#ffd77a" >→ 南方 South</text></svg></div></div><figcaption>🖼️ 三个重要的星座 <span class="en">Three important constellations</span></figcaption></figure><figure class="lvis" data-vis="constell" data-k="none" data-c='{&quot;dip&quot;: [&quot;北斗七星&quot;, &quot;Big Dipper&quot;, &quot;形如&lt;b&gt;大勺子&lt;/b&gt;，是&lt;b&gt;大熊座&lt;/b&gt;的一部分。出现在&lt;b&gt;北半球&lt;/b&gt;上空。&quot;, &quot;Shaped like a &lt;b&gt;big spoon&lt;/b&gt;; part of the &lt;b&gt;Great Bear&lt;/b&gt;. Seen in the &lt;b&gt;northern&lt;/b&gt; sky.&quot;], &quot;ori&quot;: [&quot;猎户座&quot;, &quot;Orion&quot;, &quot;形如&lt;b&gt;抓着猎物的猎人&lt;/b&gt;，是拥有&lt;b&gt;最多明亮恒星&lt;/b&gt;的星座。出现在&lt;b&gt;赤道带&lt;/b&gt;上空。&quot;, &quot;Shaped like a &lt;b&gt;hunter holding his prey&lt;/b&gt;; it has the &lt;b&gt;most bright stars&lt;/b&gt;. Seen above the &lt;b&gt;equator&lt;/b&gt;.&quot;], &quot;sco&quot;: [&quot;天蝎座&quot;, &quot;Scorpius&quot;, &quot;形似&lt;b&gt;蝎子&lt;/b&gt;，是&lt;b&gt;黄道 12 星座&lt;/b&gt;之一。出现在&lt;b&gt;南半球&lt;/b&gt;天空。&quot;, &quot;Shaped like a &lt;b&gt;scorpion&lt;/b&gt;; one of the &lt;b&gt;12 zodiac&lt;/b&gt; constellations. Seen in the &lt;b&gt;southern&lt;/b&gt; sky.&quot;], &quot;cru&quot;: [&quot;南十字座&quot;, &quot;Southern Cross&quot;, &quot;像&lt;b&gt;小十字架&lt;/b&gt;，是&lt;b&gt;最小&lt;/b&gt;的星座。出现在&lt;b&gt;南方低空&lt;/b&gt;。&quot;, &quot;Like a &lt;b&gt;small cross&lt;/b&gt;; the &lt;b&gt;smallest&lt;/b&gt; constellation. Seen &lt;b&gt;low in the southern&lt;/b&gt; sky.&quot;]}'>
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">像连连看：点一个星座，看恒星怎样连成图案，再读一读它出现在哪里。</div><div class="en">Like dot-to-dot: tap a constellation to see its stars join into a pattern, then read where it is seen.</div></span></div>
+<div class="vroles vgo4"><button type="button" class="vobj vcob" data-k="dip" aria-pressed="false"><span class="vri">🥄</span><span class="vrt"><b class="zh">北斗七星</b><span class="en">Big Dipper</span></span></button><button type="button" class="vobj vcob" data-k="ori" aria-pressed="false"><span class="vri">🏹</span><span class="vrt"><b class="zh">猎户座</b><span class="en">Orion</span></span></button><button type="button" class="vobj vcob" data-k="sco" aria-pressed="false"><span class="vri">🦂</span><span class="vrt"><b class="zh">天蝎座</b><span class="en">Scorpius</span></span></button><button type="button" class="vobj vcob" data-k="cru" aria-pressed="false"><span class="vri">✝️</span><span class="vrt"><b class="zh">南十字座</b><span class="en">Southern Cross</span></span></button></div>
+<svg class="vsvg" viewBox="0 0 360 210" role="img" aria-label="星座的图案 Constellation patterns"><rect width="360" height="210" fill="#141c3a"/><circle cx="20" cy="20" r="1.2" fill="#ffffff88"/><circle cx="330" cy="30" r="1.2" fill="#ffffff88"/><circle cx="300" cy="180" r="1.2" fill="#ffffff88"/><circle cx="40" cy="190" r="1.2" fill="#ffffff88"/><circle cx="320" cy="110" r="1.2" fill="#ffffff88"/><circle cx="60" cy="120" r="1.2" fill="#ffffff88"/><circle cx="280" cy="60" r="1.2" fill="#ffffff88"/><circle cx="30" cy="70" r="1.2" fill="#ffffff88"/><circle cx="340" cy="200" r="1.2" fill="#ffffff88"/><circle cx="250" cy="20" r="1.2" fill="#ffffff88"/>
+<g class="vcg vcg-none"><text x="180" y="110" text-anchor="middle" font-size="14" fill="#cfd8dc">点一个星座 tap a constellation</text></g>
+<g class="vcg vcg-dip"><g class="vcls" stroke="#9fd3ff" stroke-width="2.5" fill="none"><path class="vcl" pathLength="1" d="M70 62L112 74"/><path class="vcl" pathLength="1" d="M112 74L146 92"/><path class="vcl" pathLength="1" d="M146 92L176 116"/><path class="vcl" pathLength="1" d="M176 116L180 156"/><path class="vcl" pathLength="1" d="M180 156L246 166"/><path class="vcl" pathLength="1" d="M246 166L256 124"/><path class="vcl" pathLength="1" d="M256 124L176 116"/></g><g fill="#fffde7"><circle cx="70" cy="62" r="4.5"/><circle cx="112" cy="74" r="4.5"/><circle cx="146" cy="92" r="4.5"/><circle cx="176" cy="116" r="4.5"/><circle cx="180" cy="156" r="4.5"/><circle cx="246" cy="166" r="4.5"/><circle cx="256" cy="124" r="4.5"/></g></g><g class="vcg vcg-ori"><g class="vcls" stroke="#9fd3ff" stroke-width="2.5" fill="none"><path class="vcl" pathLength="1" d="M180 30L140 62"/><path class="vcl" pathLength="1" d="M180 30L222 58"/><path class="vcl" pathLength="1" d="M140 62L164 112"/><path class="vcl" pathLength="1" d="M222 58L196 104"/><path class="vcl" pathLength="1" d="M164 112L180 108"/><path class="vcl" pathLength="1" d="M180 108L196 104"/><path class="vcl" pathLength="1" d="M164 112L140 172"/><path class="vcl" pathLength="1" d="M196 104L228 166"/><path class="vcl" pathLength="1" d="M140 62L110 40"/><path class="vcl" pathLength="1" d="M222 58L252 90"/></g><g fill="#fffde7"><circle cx="180" cy="30" r="4.5"/><circle cx="140" cy="62" r="4.5"/><circle cx="222" cy="58" r="4.5"/><circle cx="164" cy="112" r="4.5"/><circle cx="180" cy="108" r="4.5"/><circle cx="196" cy="104" r="4.5"/><circle cx="140" cy="172" r="4.5"/><circle cx="228" cy="166" r="4.5"/><circle cx="110" cy="40" r="4.5"/><circle cx="252" cy="90" r="4.5"/></g></g><g class="vcg vcg-sco"><g class="vcls" stroke="#9fd3ff" stroke-width="2.5" fill="none"><path class="vcl" pathLength="1" d="M96 40L118 52"/><path class="vcl" pathLength="1" d="M102 72L118 52"/><path class="vcl" pathLength="1" d="M118 52L140 70"/><path class="vcl" pathLength="1" d="M140 70L160 88"/><path class="vcl" pathLength="1" d="M160 88L174 110"/><path class="vcl" pathLength="1" d="M174 110L180 136"/><path class="vcl" pathLength="1" d="M180 136L176 160"/><path class="vcl" pathLength="1" d="M176 160L160 178"/><path class="vcl" pathLength="1" d="M160 178L138 180"/><path class="vcl" pathLength="1" d="M138 180L124 166"/><path class="vcl" pathLength="1" d="M124 166L128 150"/></g><g fill="#fffde7"><circle cx="96" cy="40" r="4.5"/><circle cx="118" cy="52" r="4.5"/><circle cx="102" cy="72" r="4.5"/><circle cx="140" cy="70" r="4.5"/><circle cx="160" cy="88" r="4.5"/><circle cx="174" cy="110" r="4.5"/><circle cx="180" cy="136" r="4.5"/><circle cx="176" cy="160" r="4.5"/><circle cx="160" cy="178" r="4.5"/><circle cx="138" cy="180" r="4.5"/><circle cx="124" cy="166" r="4.5"/><circle cx="128" cy="150" r="4.5"/></g></g><g class="vcg vcg-cru"><g class="vcls" stroke="#9fd3ff" stroke-width="2.5" fill="none"><path class="vcl" pathLength="1" d="M180 36L186 176"/><path class="vcl" pathLength="1" d="M142 100L222 96"/></g><g fill="#fffde7"><circle cx="180" cy="36" r="4.5"/><circle cx="186" cy="176" r="4.5"/><circle cx="142" cy="100" r="4.5"/><circle cx="222" cy="96" r="4.5"/></g></g></svg>
+<div class="vread"><div class="vr1 vcot"></div><div class="vr1"><span class="zh">看过 <b class="vseen">0</b> / 4 个星座</span> <span class="en">constellations seen</span></div>
+<span class="vtag">🖼️ 示意图，星的位置不按比例 <span class="en">illustration; star positions not to scale</span></span></div>
+<div class="vcon" hidden><div class="zh">夜空中闪闪发亮的<b>恒星</b>聚集在一起，被人类用想象划分成特定图案。这些恒星组成的图案就是<b>星座</b>。</div>
+<div class="en">Twinkling <b>stars</b> in the night sky are grouped by people's imagination into patterns. These star patterns are <b>constellations</b>.</div></div>
+<div class="src">📗 课本 S6 p.197</div></figure><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">哪一个是最小的星座？</div><div class="en">Which is the smallest constellation?</div></div><div class="lopts"><button class="lo" data-k="0">猎户座<span class="en">Orion</span></button><button class="lo" data-k="1">南十字座<span class="en">Southern Cross</span></button><button class="lo" data-k="2">北斗七星<span class="en">Big Dipper</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">南十字座像一个小小的十字架。</div><div class="en">The Southern Cross looks like a tiny cross.</div></div></div><div class="lsrc">S6 p.197</div></div>
+<div class="chunk"><div class="cnum">步骤 3 <span class="en">Step 3</span></div><h4>用星座辨别方向 <span class="en">Finding directions with stars</span></h4><div class="cbody"><div class="zh">沿着<mark>北斗七星</mark>斗口的方向延长约五倍，就是<mark>北极星</mark>，它几乎在正北方。从<mark>猎户座</mark>腰带中间的星连到头顶再延伸上去，也能找到北极星。<mark>南十字座</mark>较长的一竖向下划，就是<mark>南方</mark>。</div><div class="en">Extend the <mark>Big Dipper</mark>&#x27;s pointer stars about five times and you reach the <mark>Pole Star</mark>, almost due north. A line from the middle of <mark>Orion</mark>&#x27;s belt up through his head also leads to it. The <mark>Southern Cross</mark>&#x27;s long bar extended downwards points <mark>south</mark>.</div></div><figure class="lvis" data-vis="starnav" data-k="dip" data-on="0" data-c='{&quot;dip&quot;: [&quot;北斗七星&quot;, &quot;Big Dipper&quot;, &quot;北斗七星斗口的方向&lt;b&gt;延长约五倍&lt;/b&gt;就是&lt;b&gt;北极星&lt;/b&gt;。北极星是北方天空最亮的一颗星，处于地球&lt;b&gt;正北方&lt;/b&gt;，是人们辨别方向的可靠标志。&quot;, &quot;Extend the line of the Big Dipper&#x27;s bowl mouth &lt;b&gt;about five times&lt;/b&gt; to reach the &lt;b&gt;Pole Star&lt;/b&gt;, the brightest star in the northern sky. It is &lt;b&gt;due north&lt;/b&gt; of Earth, a reliable sign for finding direction.&quot;], &quot;ori&quot;: [&quot;猎户座&quot;, &quot;Orion&quot;, &quot;猎户座处于&lt;b&gt;赤道&lt;/b&gt;上空，南北半球都可见到。从&lt;b&gt;腰带中间的星&lt;/b&gt;连到&lt;b&gt;头顶&lt;/b&gt;，再一直延伸上去，就可以找到&lt;b&gt;北极星&lt;/b&gt;。&quot;, &quot;Orion is above the &lt;b&gt;equator&lt;/b&gt;, seen from both hemispheres. Join the &lt;b&gt;middle belt star&lt;/b&gt; to the &lt;b&gt;head&lt;/b&gt; and keep going up to find the &lt;b&gt;Pole Star&lt;/b&gt;.&quot;], &quot;cru&quot;: [&quot;南十字座&quot;, &quot;Southern Cross&quot;, &quot;南十字座&lt;b&gt;较长的一竖&lt;/b&gt;直往下划，就是&lt;b&gt;南方&lt;/b&gt;。它经常出现在南半球天空，为人们指引方向。&quot;, &quot;Follow the &lt;b&gt;longer bar&lt;/b&gt; of the Southern Cross straight down to find &lt;b&gt;south&lt;/b&gt;. It is often seen in the southern sky and guides people.&quot;]}'>
+<figcaption class="vcap"><b>🎛️ 动手玩一玩</b> <span class="en">Play with it</span></figcaption>
+<div class="vstep"><span class="vn">1</span><span class="vtx"><div class="zh">选一个星座，先想一想它指向哪个方向，再按“画出指引线”。</div><div class="en">Choose a constellation, think which way it points, then press “draw the guide line”.</div></span></div>
+<div class="vroles vgo3"><button type="button" class="vobj vsnb" data-k="dip" aria-pressed="true"><span class="vri">🥄</span><span class="vrt"><b class="zh">北斗七星</b><span class="en">Big Dipper</span></span></button><button type="button" class="vobj vsnb" data-k="ori" aria-pressed="false"><span class="vri">🏹</span><span class="vrt"><b class="zh">猎户座</b><span class="en">Orion</span></span></button><button type="button" class="vobj vsnb" data-k="cru" aria-pressed="false"><span class="vri">✝️</span><span class="vrt"><b class="zh">南十字座</b><span class="en">Southern Cross</span></span></button></div>
+<svg class="vsvg" viewBox="0 0 360 260" role="img" aria-label="用星座辨别方向 Finding directions with constellations"><rect width="360" height="260" fill="#141c3a"/>
+<path d="M0 236Q90 228 180 234T360 232V260H0Z" fill="#26314f"/>
+<g class="vsng vsng-dip"><path class="vsnl" pathLength="1" d="M214 176L234 56" stroke="#ffb74d" stroke-width="3" stroke-dasharray="1" fill="none"/><g class="vsnx" fill="#ffcc80" font-size="10" font-weight="700"><circle cx="218.0" cy="152.0" r="2.5"/><text x="224.0" y="156.0">1</text><circle cx="222.0" cy="128.0" r="2.5"/><text x="228.0" y="132.0">2</text><circle cx="226.0" cy="104.0" r="2.5"/><text x="232.0" y="108.0">3</text><circle cx="230.0" cy="80.0" r="2.5"/><text x="236.0" y="84.0">4</text><circle cx="234.0" cy="56.0" r="2.5"/><text x="240.0" y="60.0">5</text></g><g class="vsnx"><circle cx="234" cy="56" r="7" fill="#fff59d"/><text x="246" y="60" font-size="12" font-weight="700" fill="#fff59d">北极星 Pole Star</text></g>
+<g stroke="#9fd3ff" stroke-width="2.5"><path d="M98 148L125 158"/><path d="M125 158L150 160"/><path d="M150 160L176 170"/><path d="M176 170L178 196"/><path d="M178 196L210 200"/><path d="M210 200L214 176"/><path d="M214 176L176 170"/></g><g fill="#fffde7"><circle cx="98" cy="148" r="4.5"/><circle cx="125" cy="158" r="4.5"/><circle cx="150" cy="160" r="4.5"/><circle cx="176" cy="170" r="4.5"/><circle cx="178" cy="196" r="4.5"/><circle cx="210" cy="200" r="4.5"/><circle cx="214" cy="176" r="4.5"/></g>
+<g class="vsnx"><path d="M234 236v-8" stroke="#ff7043" stroke-width="3"/><text x="234" y="252" text-anchor="middle" font-size="14" font-weight="800" fill="#ff7043">北 N</text></g></g><g class="vsng vsng-ori"><path class="vsnl" pathLength="1" d="M180 195L173 40" stroke="#ffb74d" stroke-width="3" stroke-dasharray="1" fill="none"/><g class="vsnx"><circle cx="173" cy="40" r="7" fill="#fff59d"/><text x="185" y="44" font-size="12" font-weight="700" fill="#fff59d">北极星 Pole Star</text></g>
+<g stroke="#9fd3ff" stroke-width="2.5"><path d="M178 145L158 165"/><path d="M178 145L204 162"/><path d="M158 165L166 198"/><path d="M204 162L194 192"/><path d="M166 198L180 195"/><path d="M180 195L194 192"/><path d="M166 198L160 224"/><path d="M194 192L200 221"/></g><g fill="#fffde7"><circle cx="178" cy="145" r="4.5"/><circle cx="158" cy="165" r="4.5"/><circle cx="204" cy="162" r="4.5"/><circle cx="166" cy="198" r="4.5"/><circle cx="180" cy="195" r="4.5"/><circle cx="194" cy="192" r="4.5"/><circle cx="160" cy="224" r="4.5"/><circle cx="200" cy="221" r="4.5"/></g>
+<g class="vsnx"><path d="M173 236v-8" stroke="#ff7043" stroke-width="3"/><text x="173" y="252" text-anchor="middle" font-size="14" font-weight="800" fill="#ff7043">北 N</text></g></g><g class="vsng vsng-cru"><path class="vsnl" pathLength="1" d="M190 60L206 226" stroke="#ffb74d" stroke-width="3" stroke-dasharray="1" fill="none"/>
+<g stroke="#9fd3ff" stroke-width="2.5"><path d="M190 60L196 150"/><path d="M165 102L222 98"/></g><g fill="#fffde7"><circle cx="190" cy="60" r="4.5"/><circle cx="196" cy="150" r="4.5"/><circle cx="165" cy="102" r="4.5"/><circle cx="222" cy="98" r="4.5"/></g>
+<g class="vsnx"><path d="M206 236v-8" stroke="#ff7043" stroke-width="3"/><text x="206" y="252" text-anchor="middle" font-size="14" font-weight="800" fill="#ff7043">南 S</text></g></g></svg>
+<button type="button" class="vobj vsngo"><span class="vrt"><b class="zh">✏️ 画出指引线</b><span class="en">draw the guide line</span></span></button>
+<div class="vread"><div class="vr1 vsnt"></div><div class="vr1"><span class="zh">找到 <b class="vseen">0</b> / 3 个方向</span> <span class="en">directions found</span></div>
+<span class="vtag">🖼️ 示意图，仿照课本 p.199 <span class="en">illustration based on p.199</span></span></div>
+<div class="vcon" hidden><div class="zh">在全球定位系统（GPS）和指南针还未被发明的时代，人们通过观察星座来<b>辨别方向</b>：北斗七星和猎户座帮我们找到<b>北极星（北方）</b>，南十字座帮我们找到<b>南方</b>。</div>
+<div class="en">Before GPS and the compass were invented, people <b>found directions</b> by watching constellations: the Big Dipper and Orion lead to the <b>Pole Star (north)</b>, and the Southern Cross points <b>south</b>.</div></div>
+<div class="src">📗 课本 S6 p.199</div></figure><div class="tryit"><b>🏠 自己试试</b> <span class="en">Try it yourself</span><div class="zh">（请大人陪同）晴朗的晚上用星空应用程序（如 Star Walk）找找猎户座的三颗“腰带”星。</div><div class="en">(With an adult) On a clear night, use a star app such as Star Walk to find Orion&#x27;s three belt stars.</div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么北极星能帮助人们辨别方向？</div><div class="en">Why does the Pole Star help people find their way?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">北极星<mark>几乎在正北方</mark>，找到它就知道哪里是北，其他方向也就知道了。</div><div class="en">It is <mark>almost due north</mark>, so once you find it you know north – and therefore the other directions.</div></div></div><div class="lsrc">S6 p.198-199</div></div>
 <div class="chunk"><div class="cnum">步骤 4 <span class="en">Step 4</span></div><h4>用星座确认季节 <span class="en">Knowing the seasons from the stars</span></h4><div class="cbody"><div class="zh">有些星座在某个季节特别明亮。古时候的人根据特定星座在天空出现的时间，计划<mark>春耕、秋收</mark>，或准备过冬。马来西亚位于<mark>赤道</mark>附近，是能看见最多星座的地区之一。</div><div class="en">Some constellations are brightest in certain seasons. People planned <mark>planting and harvest</mark>, or prepared for winter, by when particular constellations appeared. Malaysia, near the <mark>equator</mark>, can see more constellations than most places.</div></div><div class="lq" data-a="2"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">古时候的农夫观察星座，主要是为了？</div><div class="en">Ancient farmers watched constellations mainly to…</div></div><div class="lopts"><button class="lo" data-k="0">找到水源<span class="en">find water</span></button><button class="lo" data-k="1">预测明天会不会下雨<span class="en">forecast tomorrow&#x27;s rain</span></button><button class="lo" data-k="2">决定耕种和收割的时间<span class="en">decide when to plant and harvest</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">星座的第二个用途是确认季节。</div><div class="en">The second use of constellations is telling the season.</div></div></div><div class="lsrc">S6 p.200-201</div></div>
 <div class="big"><b>⭐ 大道理</b> <span class="en">Big idea</span><div class="zh">星座是恒星组成的图案，有两个用途：辨别方向和确认季节。</div><div class="en">Constellations are star patterns with two uses: finding direction and telling the season.</div></div>
 <div class="xb" data-i="1" data-kw="[[&quot;恒星&quot;, &quot;star&quot;], [&quot;图案&quot;, &quot;pattern&quot;], [&quot;北斗七星&quot;, &quot;Big Dipper&quot;], [&quot;南十字座&quot;, &quot;Southern Cross&quot;], [&quot;方向&quot;, &quot;direction&quot;], [&quot;季节&quot;, &quot;season&quot;]]"><div class="bt">🗣️ 用自己的话说一说 <span class="en">Explain it back</span></div><div class="zh">什么是星座？有什么用途？</div><div class="en">What are constellations, and what are they used for?</div><div class="xbw"><textarea class="xbt" placeholder="用你自己的话写（或按 🎤 说出来）。 Write it in your own words (or tap 🎤 and say it)."></textarea><div class="xbb"><button class="btn alt xbmic" hidden>🎤 说出来 Say it</button><button class="btn xbgo">✅ 对照参考答案 Compare</button></div><div class="xbr" hidden><div class="xbm"><b class="kwl">⭐ 参考答案 Model answer</b><div class="zh"><mark>星座</mark>是一群<mark>恒星</mark>组成的<mark>图案</mark>，例如<mark>北斗七星</mark>、<mark>猎户座</mark>、<mark>南十字座</mark>。它们可以<mark>辨别方向</mark>（北斗七星→北极星→北方，南十字座→南方）和<mark>确认季节</mark>。</div><div class="en"><mark>Constellations</mark> are <mark>patterns</mark> of <mark>stars</mark>, e.g. the <mark>Big Dipper</mark>, <mark>Orion</mark>, the <mark>Southern Cross</mark>. They help <mark>find direction</mark> (Big Dipper → Pole Star → north; Southern Cross → south) and <mark>tell the season</mark>.</div></div><div class="xbk"><div class="xbkh">🔑 你用到了哪些关键词？（自动打勾，你也可以自己改） <span class="en">Which keywords did you use? (ticked automatically – you can change them)</span></div><label class="xbkw"><input type="checkbox" data-k="0"> <b>恒星</b> <span class="en">star</span></label><label class="xbkw"><input type="checkbox" data-k="1"> <b>图案</b> <span class="en">pattern</span></label><label class="xbkw"><input type="checkbox" data-k="2"> <b>北斗七星</b> <span class="en">Big Dipper</span></label><label class="xbkw"><input type="checkbox" data-k="3"> <b>南十字座</b> <span class="en">Southern Cross</span></label><label class="xbkw"><input type="checkbox" data-k="4"> <b>方向</b> <span class="en">direction</span></label><label class="xbkw"><input type="checkbox" data-k="5"> <b>季节</b> <span class="en">season</span></label><div class="xbs"></div></div></div></div></div>
@@ -538,4 +805,463 @@ document.querySelectorAll('.dq[data-a]').forEach(function(q){var a=+q.dataset.a,
    rec.onend=function(){rec=null;mic.classList.remove('rec');mic.textContent='🎤 说出来 Say it';};
    try{rec.start();mic.classList.add('rec');mic.textContent='⏹ 停止 Stop';}catch(e){rec=null;}};}
  });})();
+
+// ---------- SB-7 interactive visuals ----------
+document.querySelectorAll('figure.lvis[data-vis=shadow]').forEach(function(f){
+ var d0=+f.dataset.d0,d1=+f.dataset.d1,l0=+f.dataset.l0,l1=+f.dataset.l1,r=f.querySelector('.vrange'),$=function(s){return f.querySelector(s)};
+ function L(d){return l0+(l1-l0)*(d-d0)/(d1-d0);}
+ function paint(){var d=+r.value,l=L(d),bx=40+d*10,hpx=l*13,top=95-hpx/2;
+  $('.vblock').setAttribute('x',bx);$('.vdist').setAttribute('x2',bx);$('.vdt').setAttribute('x',(55+bx)/2);
+  $('.vblt').setAttribute('x',bx+7);$('.vblt2').setAttribute('x',bx+7);
+  $('.vsh').setAttribute('y',top);$('.vsh').setAttribute('height',hpx);$('.vsl').setAttribute('y1',top);$('.vsl').setAttribute('y2',top+hpx);
+  $('.vbeam').setAttribute('points','40,95 330,'+top+' 330,'+(top+hpx));
+  $('.vd').textContent=d;var ls=(Math.round(l*10)/10);$('.vl').textContent=(Number.isInteger(ls)?ls:ls.toFixed(1));
+  var tg=$('.vtag'),bk=(d===d0||d===d1);tg.className='vtag'+(bk?' bk':'');
+  tg.innerHTML=bk?'📗 课本数据 <span class="en">textbook reading · S1 p.4</span>':'≈ 估计值 <span class="en">estimate between the two textbook readings</span>';
+  $('.vcon').innerHTML='<span class="zh">'+(d<=d0+2?'木块靠近光源 → 影子大。':d>=d1-2?'木块远离光源 → 影子小。':'距离越远，影子越小。')+'</span><span class="en">'+(d<=d0+2?'Block close to the lamp → big shadow.':d>=d1-2?'Block far from the lamp → small shadow.':'The further away, the smaller the shadow.')+'</span>';}
+ r.addEventListener('input',paint);
+ f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){r.value=Math.min(d1,Math.max(d0,+r.value+ +b.dataset.s));paint();};});
+ f.querySelectorAll('.vrole').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true',k=b.dataset.r;
+  f.querySelectorAll('.vrole').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-role');}else{b.setAttribute('aria-pressed','true');f.dataset.role=k;f.querySelector('.vex[data-r='+k+']').hidden=false;}};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=circuit]').forEach(function(f){var tried={};
+ f.querySelectorAll('.vobj').forEach(function(b){b.onclick=function(){var k=b.dataset.o,on=b.dataset.c==='1';
+  f.querySelectorAll('.vobj').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.querySelectorAll('.vo').forEach(function(g){g.style.display=g.classList.contains('vo-'+k)?'':'none'});f.querySelector('.vgap').style.display='none';
+  f.querySelector('.vglow').setAttribute('opacity',on?'1':'0');f.querySelector('.vrays').setAttribute('opacity',on?'1':'0');
+  var td=f.querySelector('tr[data-o='+k+'] .vres');td.className='vres '+(on?'y':'n');td.innerHTML=on?'💡 亮 <span class="en">lights up</span>':'⚫ 不亮 <span class="en">does not light</span>';
+  tried[k]=1;if(Object.keys(tried).length===4)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=float]').forEach(function(f){var tried={};
+ f.querySelectorAll('.vobj').forEach(function(b){b.onclick=function(){var k=b.dataset.o,fl=b.dataset.f==='1',g=f.querySelector('.vfo[data-o='+k+']'),x=g.dataset.x;
+  f.querySelectorAll('.vobj').forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});
+  g.style.display='';g.style.transform='translate('+x+'px,34px)';g.dataset.at='';g.getBoundingClientRect();
+  requestAnimationFrame(function(){g.style.transform='translate('+x+'px,'+(fl?70:164)+'px)';g.dataset.at=fl?'top':'bottom';});
+  var td=f.querySelector('tr[data-o='+k+'] .vres');td.className='vres '+(fl?'y':'n');td.innerHTML=fl?'⬆️ 浮 <span class="en">floats</span>':'⬇️ 沉 <span class="en">sinks</span>';
+  tried[k]=1;if(Object.keys(tried).length===6)f.querySelector('.vcon').hidden=false;};});});
+document.querySelectorAll('figure.lvis[data-vis=light]').forEach(function(f){
+ var SH=['0.12','0.5','1'],LB=['1','0.45','0'];
+ f.querySelectorAll('.vobj').forEach(function(b){b.onclick=function(){var c=+b.dataset.c,m=f.querySelector('.vmat');
+  f.querySelectorAll('.vobj').forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});
+  m.style.display='';m.setAttribute('fill',b.dataset.fill);f.querySelector('.vlsh').setAttribute('opacity',SH[c]);f.querySelector('.vlb').setAttribute('opacity',LB[c]);
+  f.querySelector('.vlc0').hidden=true;f.querySelectorAll('.vlc').forEach(function(d){d.hidden=+d.dataset.c!==c});f.dataset.cat=c;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=lever]').forEach(function(f){
+ f.querySelectorAll('.vpt').forEach(function(b){b.onclick=function(){var k=b.dataset.p;
+  f.querySelectorAll('.vpt').forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});
+  f.querySelectorAll('.vmk').forEach(function(m){m.classList.toggle('on',m.dataset.p===k)});
+  f.querySelectorAll('.vex').forEach(function(x){x.hidden=x.dataset.p!==k});};});
+ var mv=f.querySelector('.vmove');mv.onclick=function(){var on=mv.getAttribute('aria-pressed')!=='true';mv.setAttribute('aria-pressed',on?'true':'false');
+  if(on){f.dataset.moved='1';}else{f.removeAttribute('data-moved');}f.querySelector('.vcon').hidden=!on;};});
+
+document.querySelectorAll('figure.lvis[data-vis=pendulum]').forEach(function(f){
+ var btn=f.querySelector('.vplay'),P=[].slice.call(f.querySelectorAll('.vpd')),RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0,t0=0,DUR=20,A=26;
+ function per(g){return 0.8*Math.sqrt(+g.dataset.l/60);}
+ function cnt(g,t){return Math.floor(t/per(g));}
+ function show(t){f.querySelector('.vt').textContent=Math.floor(t);f.querySelector('.vcs').textContent=cnt(P[0],t);f.querySelector('.vcl').textContent=cnt(P[1],t);}
+ function pose(t){P.forEach(function(g){var x=g.querySelector('line').getAttribute('x1');g.setAttribute('transform','rotate('+(A*Math.cos(2*Math.PI*t/per(g))).toFixed(2)+' '+x+' 22)');});}
+ function label(run){btn.setAttribute('aria-pressed',run?'true':'false');btn.querySelector('.vri').textContent=run?'⏸️':'▶️';
+  btn.querySelector('b').textContent=run?'停止':'开始摆动（20 秒）';btn.querySelector('.en').textContent=run?'stop':'start swinging (20 s)';}
+ function stop(){cancelAnimationFrame(raf);raf=0;label(false);pose(0);}
+ function tick(now){if(!t0)t0=now;var t=Math.min(DUR,(now-t0)/1000);pose(t);show(t);if(t>=2)f.querySelector('.vcon').hidden=false;if(t>=DUR){stop();show(DUR);return;}raf=requestAnimationFrame(tick);}
+ btn.onclick=function(){if(raf){stop();return;}
+  if(RM){show(DUR);f.querySelector('.vcon').hidden=false;return;}
+  t0=0;label(true);raf=requestAnimationFrame(tick);};
+ f.dataset.ready='1';});
+
+document.querySelectorAll('figure.lvis[data-vis=elbow]').forEach(function(f){
+ var r=f.querySelector('.vrange'),w=f.querySelector('.vwrap'),fa=f.querySelector('.vfa');
+ function paint(){var a=+r.value;fa.setAttribute('transform','rotate('+(-a)+' 175 140)');f.dataset.angle=a;
+  f.querySelector('.vst').innerHTML=a===0?'手臂<b>伸直</b> <span class="en">arm <b>straight</b></span>':'手臂在肘关节<b>弯曲</b> <span class="en">arm <b>bent</b> at the elbow</span>';}
+ r.addEventListener('input',paint);
+ f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){if(r.disabled)return;r.value=Math.min(135,Math.max(0,+r.value+ +b.dataset.s));paint();};});
+ w.onclick=function(){var on=w.getAttribute('aria-pressed')!=='true';w.setAttribute('aria-pressed',on?'true':'false');
+  f.querySelector('.vcard').style.display=on?'':'none';r.disabled=on;if(on){r.value=0;paint();}f.querySelector('.vcon').hidden=!on;
+  f.querySelectorAll('.vstepb').forEach(function(b){b.disabled=on});};
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=parts]').forEach(function(f){
+ var seen={};
+ f.querySelectorAll('.vobj[data-p]').forEach(function(b){b.onclick=function(){var k=b.dataset.p,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-p]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-part');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.part=k;f.querySelector('.vex[data-p='+k+']').hidden=false;seen[k]=1;
+  if(Object.keys(seen).length>=4)f.querySelector('.vcon').hidden=false;};});});
+document.querySelectorAll('figure.lvis[data-vis=route]').forEach(function(f){
+ var R=JSON.parse(f.dataset.route),P=JSON.parse(f.dataset.pos),i=0,dot=f.querySelector('.vdot'),C={b:'#2a6fdb',r:'#d9362b'},$=function(s){return f.querySelector(s)};
+ function bi(a){return '<span class="zh">'+a[0]+'</span><span class="en">'+a[1]+'</span>';}
+ function paint(){var s=R[i],p=P[s.at];dot.setAttribute('transform','translate('+p[0]+' '+p[1]+')');dot.querySelector('circle').setAttribute('fill',C[s.c]);
+  f.dataset.at=s.at;f.dataset.step=i;$('.vcapt').innerHTML=bi(s.cap);$('.vhint').hidden=true;
+  f.querySelectorAll('.vobj[data-go]').forEach(function(b){b.classList.remove('vok','vno');b.disabled=!s.nx;});
+  if(s.nx){$('.vq').innerHTML=bi(['下一站去哪里？','Where next?']);$('.vcon').hidden=true;$('.vagain').hidden=true;}
+  else{$('.vq').innerHTML='';$('.vcon').hidden=false;$('.vagain').hidden=false;}}
+ f.querySelectorAll('.vobj[data-go]').forEach(function(b){b.onclick=function(){var s=R[i];if(!s.nx)return;
+  if(b.dataset.go===s.nx){i++;paint();}
+  else{b.classList.add('vno');var h=$('.vhint');h.innerHTML='🤔 还不是这里哦。'+bi(s.hint).replace('<span class="en">','<span class="en">Not yet. ');h.hidden=false;}};});
+ $('.vagain').onclick=function(){i=0;paint();};
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=systems]').forEach(function(f){
+ var seen={};
+ f.querySelectorAll('.vobj[data-s]').forEach(function(b){b.onclick=function(){var k=b.dataset.s,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-s]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-sys');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.sys=k;f.querySelector('.vex[data-s='+k+']').hidden=false;seen[k]=1;
+  if(Object.keys(seen).length>=4)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=linked]').forEach(function(f){
+ function sh(sel,on){f.querySelectorAll(sel).forEach(function(e){e.style.display=on?'':'none'});}
+ f.querySelectorAll('.vtog').forEach(function(b){b.onclick=function(){var t=b.dataset.t,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');
+  f.querySelector('.vcon[data-t='+t+']').hidden=!on;
+  if(t==='choke'){sh('.vfood',on);if(on)f.dataset.choke='1';else f.removeAttribute('data-choke');}
+  else{sh('.vbone',!on);sh('.vbroke',on);sh('.vves',!on);sh('.vvesb',on);sh('.vdrops',on);sh('.vswt',on);
+   var w=f.querySelector('.vswell');w.setAttribute('rx',on?70:10);w.setAttribute('ry',on?48:8);w.setAttribute('opacity',on?'.85':'0');}
+  var c=b.querySelector('b'),e=b.querySelector('.en');
+  if(t==='choke'){c.textContent=on?'把食物移走':'让食物卡在食道入口';e.textContent=on?'clear the food':'food gets stuck at the top of the food pipe';}
+  else{c.textContent=on?'重新开始':'让手部骨头折断';e.textContent=on?'start again':'the arm bone breaks';}};});});
+
+document.querySelectorAll('figure.lvis[data-vis=habits]').forEach(function(f){
+ var seen={},n=f.querySelectorAll('.vobj[data-h]').length;
+ f.querySelectorAll('.vobj[data-h]').forEach(function(b){b.onclick=function(){var k=b.dataset.h,on=b.getAttribute('aria-pressed')==='true',S=on?[]:b.dataset.sys.split(' ');
+  f.querySelectorAll('.vobj[data-h]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  f.querySelectorAll('.vsys').forEach(function(t){t.classList.toggle('on',S.indexOf(t.dataset.k)>=0)});
+  if(on){f.removeAttribute('data-h');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.h=k;f.querySelector('.vex[data-h='+k+']').hidden=false;seen[k]=1;
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis.vexpl').forEach(function(f){
+ var seen={},n=f.querySelectorAll('.vobj[data-x]').length;
+ f.querySelectorAll('.vobj[data-x]').forEach(function(b){b.onclick=function(){var k=b.dataset.x,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-x]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-x');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.x=k;var e=f.querySelector('.vex[data-x='+k+']');e.hidden=false;seen[k]=1;
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;
+  var r=e.getBoundingClientRect();if(r.bottom>innerHeight-60||r.top<0)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};});});
+document.querySelectorAll('figure.lvis[data-vis=climate]').forEach(function(f){
+ var $=function(s){return f.querySelector(s)},T={
+  fur:['住在北极的麝牛、驯鹿、北极狐和北极熊身上覆盖着<b>厚毛</b>，能锁住热气，减少身体的热量向外散失。','Musk oxen, reindeer, Arctic foxes and polar bears are covered in <b>thick fur</b> that traps heat and reduces heat loss.','S6 p.50'],
+  fat:['北极海豹和海象的<b>小耳朵、短尾巴和皮下的厚脂肪</b>能帮助它们减少热量散失。','The <b>small ears, short tails and thick fat under the skin</b> of Arctic seals and walruses help them lose less heat.','S6 p.51'],
+  ears:['野兔和耳廓狐利用它们的<b>大耳朵散热</b>。','Hares and fennec foxes use their <b>big ears to lose heat</b>.','S6 p.53'],
+  cold:['生活在寒冷地区的动物以自身的外形特征和特殊本能来<b>保暖</b>。','Animals in cold places use their body features and instincts to <b>keep warm</b>.','S6 p.50'],
+  hot:['沙漠的气候<b>炎热干燥</b>，动物要想办法<b>散热</b>、保持凉爽。','The desert is <b>hot and dry</b>; animals need ways to <b>lose heat</b> and stay cool.','S6 p.52']};
+ function on(k){return $('.vtog2[data-t='+k+']').getAttribute('aria-pressed')==='true';}
+ function paint(){var m=f.dataset.mode,cold=m==='cold',fur=cold&&on('fur'),fat=cold&&on('fat'),ears=!cold&&on('ears');
+  $('.vbg').setAttribute('fill',cold?'#e3f2fd':'#fff4e0');$('.vcold').style.display=cold?'':'none';$('.vhot').style.display=cold?'none':'';
+  f.querySelectorAll('.vtog2').forEach(function(b){b.hidden=b.dataset.m!==m;});
+  $('.vfur').style.display=fur?'':'none';$('.vfat').style.display=fat?'':'none';
+  var big=ears;$('.vearl').setAttribute('d',big?'M150 92L118 30L172 82z':(fat?'M156 90L152 76L166 86z':'M150 92L140 60L168 84z'));
+  $('.vearr').setAttribute('d',big?'M210 92L242 30L188 82z':(fat?'M204 90L208 76L194 86z':'M210 92L220 60L192 84z'));
+  $('.vearh').style.display=ears?'':'none';
+  var L=cold?(34-(fur?13:0)-(fat?11:0)):14,lvl=cold?(fur&&fat?2:(fur||fat?1:0)):(ears?3:4);
+  f.querySelectorAll('.vha').forEach(function(a){var t=+a.dataset.a*Math.PI/180,r=62;a.setAttribute('x1',(Math.cos(t)*r*1.0).toFixed(1));a.setAttribute('y1',(Math.sin(t)*r*0.68).toFixed(1));
+   a.setAttribute('x2',(Math.cos(t)*(r+L)).toFixed(1));a.setAttribute('y2',(Math.sin(t)*(r+L)*0.68).toFixed(1));});
+  f.dataset.lvl=lvl;
+  var W=[['身体散失<b>很多</b>热量 → 很冷！','The body loses <b>a lot</b> of heat → very cold!'],['散失的热量<b>减少了</b>','Heat loss is <b>reduced</b>'],['散失的热量<b>很少</b> → 能保暖','Very <b>little</b> heat is lost → stays warm'],['大耳朵帮助<b>散热</b> → 保持凉爽','Big ears help <b>lose heat</b> → stays cool'],['天气炎热，身体要想办法<b>散热</b>','It is hot; the body needs a way to <b>lose heat</b>']][lvl];
+  $('.vlost').innerHTML='<span class="zh">'+W[0]+'</span> <span class="en">'+W[1]+'</span>';
+  var k=ears?'ears':(cold&&fat?'fat':(cold&&fur?'fur':m)),t=T[k];
+  $('.vtb').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span><span class="vtag bk">📗 课本 '+t[2]+'</span>';}
+ f.querySelectorAll('.vmode').forEach(function(b){b.onclick=function(){f.dataset.mode=b.dataset.mode;f.querySelectorAll('.vmode').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});
+ f.querySelectorAll('.vtog2').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=model]').forEach(function(f){
+ var got={};
+ f.querySelectorAll('.vobj[data-f]').forEach(function(b){b.onclick=function(){var k=b.dataset.f;
+  f.querySelectorAll('.vobj[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.querySelectorAll('.vask').forEach(function(a){a.hidden=a.dataset.f!==k});f.dataset.f=k;};});
+ f.querySelectorAll('.vask').forEach(function(a){var fb=a.querySelector('.vfb');
+  a.querySelectorAll('.vopt').forEach(function(o){o.onclick=function(){a.querySelectorAll('.vopt').forEach(function(x){x.classList.remove('vok','vno')});
+   if(o.dataset.ok==='1'){o.classList.add('vok');fb.className='vfb y';fb.innerHTML='✅ 对了！<span class="en">Correct!</span>';got[a.dataset.f]=1;
+    f.querySelector('.vobj[data-f='+a.dataset.f+']').classList.add('done');var c=Object.keys(got).length;f.querySelector('.vseen').textContent=c;if(c>=4)f.querySelector('.vcon').hidden=false;}
+   else{o.classList.add('vno');fb.className='vfb n';fb.innerHTML='🤔 再想一想：这个特征怎样帮助动物生存？<span class="en">Think again: how does this feature help the animal survive?</span>';}
+   fb.hidden=false;};});});});
+
+document.querySelectorAll('figure.lvis[data-vis=chain]').forEach(function(f){
+ var O=f.dataset.order.split(' '),i=0,S=f.querySelectorAll('.vslot'),h=f.querySelector('.vhint');
+ function reset(){i=0;S.forEach(function(s){s.className='vslot';s.textContent='?'});f.querySelectorAll('.vobj[data-c]').forEach(function(b){b.disabled=false;b.classList.remove('vno')});
+  h.hidden=true;f.querySelector('.vcon').hidden=true;f.querySelector('.vagain').hidden=true;f.dataset.i=0;}
+ f.querySelectorAll('.vobj[data-c]').forEach(function(b){b.onclick=function(){if(b.disabled)return;f.querySelectorAll('.vobj[data-c]').forEach(function(x){x.classList.remove('vno')});
+  if(b.dataset.c===O[i]){var s=S[i];s.className='vslot f';s.innerHTML=b.querySelector('.zh').textContent+'<span class="en">'+b.querySelector('.en').textContent+'</span><span class="vrole2">'+(i===0?'生产者 producer':'消费者 consumer')+'</span>';
+   b.disabled=true;h.hidden=true;i++;f.dataset.i=i;if(i===O.length){f.querySelector('.vcon').hidden=false;f.querySelector('.vagain').hidden=false;}}
+  else{b.classList.add('vno');h.hidden=false;h.innerHTML=i===0?'🤔 食物链从<b>自己制造食物</b>的生物开始。<span class="en">A food chain starts with the living thing that <b>makes its own food</b>.</span>':'🤔 想一想：谁<b>吃</b>'+S[i-1].firstChild.textContent+'？<span class="en">Think: who <b>eats</b> the one before?</span>';}};});
+ f.querySelector('.vagain').onclick=reset;reset();});
+document.querySelectorAll('figure.lvis[data-vis=web]').forEach(function(f){
+ var C=f.dataset.chains.split('|').map(function(c){return c.split(' ')}),N=JSON.parse(f.dataset.names),seen={};
+ f.querySelectorAll('.vwc').forEach(function(b){b.onclick=function(){var k=b.dataset.c,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vwc').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vwe,.vwn').forEach(function(e){e.classList.remove('on')});
+  if(on){f.removeAttribute('data-c');f.querySelector('.vwt').innerHTML='';return;}
+  b.setAttribute('aria-pressed','true');f.dataset.c=k;var L=k==='all'?C:[C[+k]];
+  L.forEach(function(c){c.forEach(function(n,j){f.querySelector('.vwn[data-n='+n+']').classList.add('on');if(j)f.querySelector('.vwe[data-e="'+c[j-1]+'-'+n+'"]').classList.add('on');});});
+  if(k==='all'){f.querySelector('.vwt').innerHTML='<span class="zh">5 条食物链连在一起 = <b>食物网</b></span><span class="en">5 food chains joined together = a <b>food web</b></span>';f.querySelector('.vcon').hidden=false;}
+  else{var c=C[+k];f.querySelector('.vwt').innerHTML='<span class="zh">'+c.map(function(n){return N[n][0]}).join(' → ')+'</span><span class="en">'+c.map(function(n){return N[n][1]}).join(' → ')+'</span>';}
+  seen[k]=1;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=cactus]').forEach(function(f){
+ var seen={};
+ f.querySelectorAll('.vobj[data-c]').forEach(function(b){b.onclick=function(){var k=b.dataset.c,on=b.getAttribute('aria-pressed')==='true';
+  f.querySelectorAll('.vobj[data-c]').forEach(function(x){x.setAttribute('aria-pressed','false')});f.querySelectorAll('.vex').forEach(function(x){x.hidden=true});
+  if(on){f.removeAttribute('data-c');return;}
+  b.setAttribute('aria-pressed','true');f.dataset.c=k;f.querySelector('.vex[data-c='+k+']').hidden=false;seen[k]=1;
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=4)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis.vsort').forEach(function(f){
+ var got={},n=f.querySelectorAll('.vobj[data-f]').length;
+ f.querySelectorAll('.vobj[data-f]').forEach(function(b){b.onclick=function(){var k=b.dataset.f;
+  f.querySelectorAll('.vobj[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.querySelectorAll('.vask').forEach(function(a){a.hidden=a.dataset.f!==k});f.dataset.f=k;
+  var a=f.querySelector('.vask[data-f='+k+']'),r=a.getBoundingClientRect();if(r.bottom>innerHeight-40||r.top<0)a.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};});
+ f.querySelectorAll('.vask').forEach(function(a){var fb=a.querySelector('.vfb');
+  a.querySelectorAll('.vopt').forEach(function(o){o.onclick=function(){a.querySelectorAll('.vopt').forEach(function(x){x.classList.remove('vok','vno')});
+   if(o.dataset.p===a.dataset.a){o.classList.add('vok');fb.className='vfb y';fb.innerHTML='✅ 对了！<span class="en">Correct!</span>';a.querySelector('.vtb').hidden=false;got[a.dataset.f]=1;
+    f.querySelector('.vobj[data-f='+a.dataset.f+']').classList.add('done');var c=Object.keys(got).length;f.querySelector('.vseen').textContent=c;if(c>=n)f.querySelector('.vcon').hidden=false;}
+   else{o.classList.add('vno');fb.className='vfb n';fb.innerHTML='🤔 '+(f.dataset.hz?f.dataset.hz+'<span class="en">'+f.dataset.he+'</span>':'再想一想：这个特征对付的是<b>缺水</b>、<b>寒冷</b>还是<b>强风</b>？<span class="en">Think again: is this feature for <b>too little water</b>, <b>cold</b> or <b>strong wind</b>?</span>');}
+   fb.hidden=false;};});});});
+
+(function(){
+ function cell(x,y){return '<line x1="'+(x-4)+'" y1="'+(y-13)+'" x2="'+(x-4)+'" y2="'+(y+13)+'" stroke="#333" stroke-width="2.5"/><line x1="'+(x+4)+'" y1="'+(y-7)+'" x2="'+(x+4)+'" y2="'+(y+7)+'" stroke="#333" stroke-width="5"/>';}
+ function bulb(x,y,g){return '<circle class="vglow" cx="'+x+'" cy="'+y+'" r="19" fill="#ffd54a" style="opacity:'+g+'"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#333" stroke-width="2.2"/><path d="M'+(x-7)+' '+(y-7)+'l14 14M'+(x+7)+' '+(y-7)+'l-14 14" stroke="#333" stroke-width="2"/>';}
+ function cells(m,y){var w=18*m,x0=180-w/2,s='<line x1="30" y1="'+y+'" x2="'+(x0)+'" y2="'+y+'" stroke="#555" stroke-width="2.5"/><line x1="'+(x0+w)+'" y1="'+y+'" x2="330" y2="'+y+'" stroke="#555" stroke-width="2.5"/>';
+  for(var i=0;i<m;i++){s+=cell(x0+9+18*i,y);if(i)s+='<line x1="'+(x0+18*i-1)+'" y1="'+y+'" x2="'+(x0+18*i+5)+'" y2="'+y+'" stroke="#555" stroke-width="2.5"/>';}return s;}
+ function glow(e){return Math.min(1,.12+.28*e);}
+ function series(b,m){var s='<rect width="360" height="180" fill="#fff"/>'+cells(m,30)+'<path d="M30 30V135H330V30" fill="none" stroke="#555" stroke-width="2.5"/>',g=glow(m/b);
+  for(var i=0;i<b;i++){var x=30+300*(i+1)/(b+1);s+='<rect x="'+(x-12)+'" y="130" width="24" height="10" fill="#fff"/>'+bulb(x,135,g);}return s;}
+ function parallel(b,m){var s='<rect width="360" height="180" fill="#fff"/>'+cells(m,22),y0=66,st=b>1?(152-y0)/(b-1):0,g=glow(m);
+  s+='<path d="M30 22V'+(y0+st*(b-1))+'M330 22V'+(y0+st*(b-1))+'" fill="none" stroke="#555" stroke-width="2.5"/>';
+  for(var i=0;i<b;i++){var y=y0+st*i;s+='<line x1="30" y1="'+y+'" x2="330" y2="'+y+'" stroke="#555" stroke-width="2.5"/><rect x="'+(88+60*i)+'" y="'+(y-5)+'" width="24" height="10" fill="#fff"/>'+bulb(100+60*i,y,g);}return s;}
+ var MSG={b1:['增加灯泡：<b>串联</b>电路的灯泡<b>变暗</b>，<b>并联</b>电路的灯泡亮度<b>保持不变</b>。','More bulbs: bulbs in <b>series</b> get <b>dimmer</b>; bulbs in <b>parallel</b> <b>stay the same</b>.'],
+  b0:['减少灯泡：串联电路的灯泡变亮一些，并联电路的灯泡亮度不变。','Fewer bulbs: series bulbs get a little brighter; parallel bulbs stay the same.'],
+  m1:['增加干电池：<b>两种电路</b>的灯泡都<b>更亮</b>，因为电流加强了。','More dry cells: bulbs in <b>both circuits</b> get <b>brighter</b>, because the current is stronger.'],
+  m0:['减少干电池：两种电路的灯泡都变暗。','Fewer dry cells: bulbs in both circuits get dimmer.'],
+  st:['比一比：<b>并联电路的灯泡比串联电路的亮</b>。','Compare: <b>the parallel bulbs are brighter than the series bulbs</b>.']};
+ document.querySelectorAll('figure.lvis[data-vis=bright]').forEach(function(f){
+  var L={b:[2,4],m:[1,3]},tried={};
+  function paint(msg){var b=+f.dataset.b,m=+f.dataset.m;
+   f.querySelector('.vbc[data-c=s]').innerHTML=series(b,m);f.querySelector('.vbc[data-c=p]').innerHTML=parallel(b,m);
+   f.querySelectorAll('.vnum').forEach(function(n){n.textContent=f.dataset[n.dataset.k];});
+   f.querySelectorAll('.vstepb').forEach(function(x){var k=x.dataset.k,v=+f.dataset[k]+ +x.dataset.d;x.disabled=v<L[k][0]||v>L[k][1];});
+   var t=MSG[msg||'st'];f.querySelector('.vbt').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';}
+  f.querySelectorAll('.vstepb').forEach(function(x){x.onclick=function(){var k=x.dataset.k,d=+x.dataset.d,v=+f.dataset[k]+d;if(v<L[k][0]||v>L[k][1])return;
+   f.dataset[k]=v;tried[k]=1;paint(k+(d>0?'1':'0'));if(tried.b&&tried.m)f.querySelector('.vcon').hidden=false;};});
+  paint();});
+})();
+
+document.querySelectorAll('figure.lvis[data-vis=switch]').forEach(function(f){
+ var seen={};
+ function paint(){var ser=f.dataset.mode==='series',s1=f.dataset.s1==='1',s2=f.dataset.s2==='1',A,B;
+  if(ser){A=B=s1&&s2;}else{A=s1;B=s2;}
+  f.querySelectorAll('.vcirc[data-m='+f.dataset.mode+'] .vswg').forEach(function(g){g.classList.toggle('open',f.dataset[g.dataset.s.toLowerCase()]!=='1');});
+  f.querySelectorAll('.vcirc[data-m='+f.dataset.mode+'] .vblb').forEach(function(g){g.classList.toggle('lit',g.dataset.b==='A'?A:B);});
+  f.querySelectorAll('.vcirc[data-m=series] .vw-all').forEach(function(w){w.classList.toggle('on',s1&&s2);});
+  f.querySelectorAll('.vcirc[data-m=parallel] .vw-main').forEach(function(w){w.classList.toggle('on',s1||s2);});
+  f.querySelectorAll('.vcirc[data-m=parallel] .vw-1').forEach(function(w){w.classList.toggle('on',s1);});
+  f.querySelectorAll('.vcirc[data-m=parallel] .vw-2').forEach(function(w){w.classList.toggle('on',s2);});
+  f.querySelectorAll('.vsb').forEach(function(b){var on=f.dataset[b.dataset.s.toLowerCase()]==='1';b.setAttribute('aria-pressed',on?'true':'false');
+   b.querySelector('.vst').textContent=on?'按下（接通）':'拉上（断开）';b.querySelector('.vste').textContent=on?'closed':'open';});
+  var t;if(s1&&s2)t=['两个开关都按下：电路完整，<b>灯泡 A 和 B 都发亮</b>。','Both switches closed: the circuit is complete, so <b>bulbs A and B both light</b>.'];
+  else if(ser)t=['在串联电路中，当其中一个开关被拉上时，电流的通路会中断，因此<b>灯泡全熄灭</b>。','In a series circuit, opening one switch breaks the only path for the current, so <b>all the bulbs go out</b>.'];
+  else t=['在并联电路中，电流有几条通路，每条通路的开关只是控制<b>各别的灯泡</b>。当其中一个开关被拉上时，<b>只有该开关所控制的灯泡会熄灭</b>，其他的灯泡依然会发亮。','In a parallel circuit the current has several paths, and each switch controls <b>its own bulb</b>. Opening one switch puts out <b>only the bulb it controls</b>; the others stay lit.'];
+  if(!(s1&&s2))seen[f.dataset.mode]=1;
+  f.querySelector('.vst2').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';
+  if(seen.series&&seen.parallel)f.querySelector('.vcon').hidden=false;}
+ f.querySelectorAll('.vmd').forEach(function(b){b.onclick=function(){f.dataset.mode=b.dataset.m;f.dataset.s1='1';f.dataset.s2='1';
+  f.querySelectorAll('.vmd').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});
+ f.querySelectorAll('.vsb').forEach(function(b){b.onclick=function(){var k=b.dataset.s.toLowerCase();f.dataset[k]=f.dataset[k]==='1'?'0':'1';paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=thermo]').forEach(function(f){
+ var T={bulb:['<b>玻璃泡</b>：装着酒精，浸进要测量的东西里。','<b>Bulb</b>: holds the alcohol; it goes into what you measure.'],col:['<b>酒精柱</b>：会根据周围的冷热程度而上升或下降。','<b>Alcohol column</b>: rises or falls with how hot or cold it is.'],
+  scale:['<b>刻度</b>：读出温度是多少<b>摄氏度（°C）</b>。','<b>Scale</b>: shows the temperature in <b>degrees Celsius (°C)</b>.'],tube:['<b>玻璃管</b>：酒精柱在里面上升或下降。','<b>Glass tube</b>: the column moves up and down inside it.'],
+  grip:['<b>捏手处</b>：以直立的方式拿着这里。','<b>Grip</b>: hold the thermometer upright here.']},seen={},eyeok=0;
+ function done(){if(Object.keys(seen).length>=5&&eyeok)f.querySelector('.vcon').hidden=false;}
+ f.querySelectorAll('.vobj[data-t]').forEach(function(b){b.onclick=function(){var k=b.dataset.t;f.querySelectorAll('.vobj[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.dataset.t=k;var e=f.querySelector('.vtpx');e.innerHTML='<div class="zh">'+T[k][0]+'</div><div class="en">'+T[k][1]+'</div><span class="vtag bk">📗 课本 S6 p.131-132</span>';e.hidden=false;seen[k]=1;done();};});
+ f.querySelectorAll('.veye').forEach(function(b){b.onclick=function(){f.querySelectorAll('.veye').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');x.classList.remove('vok','vno')});
+  f.dataset.e=b.dataset.e;var ok=b.dataset.ok==='1';b.classList.add(ok?'vok':'vno');
+  f.querySelector('.vef').innerHTML=ok?'<span class="zh">✅ 对了！视线与<b>弯月面平行</b>，读数是 <b>70°C</b>。</span><span class="en">✅ Right! Eye <b>level with the meniscus</b>: the reading is <b>70°C</b>.</span>'
+   :'<span class="zh">❌ 课本打了 ✗：斜着看，读数会<b>不准确</b>。</span><span class="en">❌ The textbook marks this ✗: looking at an angle gives an <b>inaccurate</b> reading.</span>';
+  if(ok)eyeok=1;done();};});});
+
+document.querySelectorAll('figure.lvis[data-vis=boil]').forEach(function(f){
+ var P=JSON.parse(f.dataset.pts),r=f.querySelector('.vrange'),maxi=0;
+ function paint(){var i=+r.value,t=P[i][0],c=P[i][1];if(i>maxi)maxi=i;f.dataset.i=i;
+  f.querySelectorAll('.vbp-pt').forEach(function(p){p.classList.toggle('on',+p.dataset.i<=i)});f.querySelectorAll('.vbp-sg').forEach(function(p){p.classList.toggle('on',+p.dataset.i<=i)});
+  f.querySelector('.vbl-f').classList.toggle('on',i>=2);f.querySelector('.vbl-b').classList.toggle('on',i>=6);
+  var x=50+t*17;f.querySelector('.vbcur').setAttribute('x1',x);f.querySelector('.vbcur').setAttribute('x2',x);
+  f.querySelector('.vbt0').textContent=t;f.querySelector('.vbt1').textContent=t;f.querySelector('.vbc0').textContent=c;f.querySelector('.vbc1').textContent=c;
+  var m=i<2?['冰块受热，但温度还是 0°C。','The ice is heated but stays at 0°C.']:i===2?['<b>冰点</b>：水开始变成冰块时的温度是冰点，即 <b>0°C</b>。','<b>Freezing point</b>: the temperature at which water starts turning into ice, <b>0°C</b>.']
+   :i<6?['继续加热，温度随着时间<b>逐渐上升</b>。','With more heating, the temperature <b>rises steadily</b> with time.']:i===6?['<b>沸点</b>：水开始变成水蒸气时的温度是 <b>100°C</b>。','<b>Boiling point</b>: the temperature where water starts turning into steam is <b>100°C</b>.']
+   :['水达到 100°C 后仍持续加热，温度<b>保持不变</b>。','Heating goes on after 100°C, but the temperature <b>stays the same</b>.'];
+  f.querySelector('.vbm').innerHTML='<span class="zh">'+m[0]+'</span><span class="en">'+m[1]+'</span>';
+  f.querySelectorAll('.vstepb').forEach(function(b){var v=i+ +b.dataset.d;b.disabled=v<0||v>P.length-1;});
+  if(maxi>=P.length-1)f.querySelector('.vcon').hidden=false;}
+ r.oninput=paint;f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){var v=+r.value+ +b.dataset.d;if(v<0||v>P.length-1)return;r.value=v;paint();};});paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=particles]').forEach(function(f){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,D=f.querySelectorAll('.vpd'),box=f.querySelector('.vpbox'),seen={},raf=0,vis=true,t0=0;
+ var S={cool:{w:118,a:1.2,c:'#8fb8f2',t:['<b>散热</b>：粒子的振动幅度<b>减少</b>，靠得较近，物质<b>收缩</b>，温度下降。','<b>Loses heat</b>: the particles vibrate <b>less</b> and sit closer, so the substance <b>contracts</b> and its temperature drops.']},
+  mid:{w:140,a:2.5,c:'#5c9ded',t:['粒子一直在振动。选“受热”或“散热”看看。','The particles are always vibrating. Choose “gains heat” or “loses heat”.']},
+  hot:{w:176,a:5,c:'#e57373',t:['<b>受热</b>：粒子的振动幅度<b>加大</b>，需要更多空间，物质<b>膨胀</b>，温度上升。','<b>Gains heat</b>: the particles vibrate <b>more widely</b> and need more room, so the substance <b>expands</b> and its temperature rises.']}};
+ function base(i,w){var c=i%5,r=Math.floor(i/5),x0=180-w/2,h=100*(w/140);return [x0+w*(c+.5)/5,85-h/2+h*(r+.5)/3];}
+ function draw(now){var s=S[f.dataset.m],w=s.w,h=100*(w/140);box.setAttribute('x',180-w/2);box.setAttribute('width',w);box.setAttribute('y',85-h/2);box.setAttribute('height',h);
+  D.forEach(function(d,i){var b=base(i,w),k=RM?0:(now||0)/1000,dx=s.a*Math.sin(k*9+i*1.7),dy=s.a*Math.cos(k*8+i*2.3);d.setAttribute('cx',(b[0]+dx).toFixed(1));d.setAttribute('cy',(b[1]+dy).toFixed(1));d.setAttribute('fill',s.c);});
+  f.querySelector('.vpw').textContent=f.dataset.m==='hot'?'↔ 变大 expands':f.dataset.m==='cool'?'→← 变小 contracts':'';}
+ function loop(now){draw(now);if(!RM&&vis)raf=requestAnimationFrame(loop);else raf=0;}
+ function paint(){var t=S[f.dataset.m].t;f.querySelector('.vpt').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';draw(performance.now());if(!RM&&vis&&!raf)raf=requestAnimationFrame(loop);}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf&&!RM)raf=requestAnimationFrame(loop);}).observe(f);
+ f.querySelectorAll('.vpm').forEach(function(b){b.onclick=function(){f.dataset.m=b.dataset.m;f.querySelectorAll('.vpm').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  seen[b.dataset.m]=1;if(seen.hot&&seen.cool)f.querySelector('.vcon').hidden=false;paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=gaps]').forEach(function(f){
+ var seen={},$=function(s){return f.querySelector(s)};
+ var CE={rail:{1:'gap left',2:'no gap'},wire:{1:'hung loosely',2:'pulled tight'}},CZ={rail:{1:'有空隙',2:'没有空隙'},wire:{1:'松弛',2:'拉紧'}};
+ function paint(){var th=f.dataset.th,c=f.dataset.c,day=f.dataset.w==='day',t,x='';
+  f.querySelectorAll('.vgc').forEach(function(b){b.querySelector('.zh').textContent='情况 '+b.dataset.c+'：'+CZ[th][b.dataset.c];b.querySelector('.vgce').textContent='case '+b.dataset.c+': '+CE[th][b.dataset.c];});
+  if(th==='rail'){var g=c==='1'?(day?3:12):0,L=day?6:0,y=124;
+   if(c==='2'&&day){$('.vgr1').setAttribute('d','M0 '+y+'H120Q170 '+(y-34)+' 180 '+(y-34));$('.vgr2').setAttribute('d','M180 '+(y-34)+'Q190 '+(y-34)+' 240 '+y+'H360');x='⚠️';
+    t=['没有空隙：天气热时，铁轨<b>膨胀</b>却没有地方伸长，就会<b>弯曲变形</b>。','No gap: on a hot day the rails <b>expand</b> with nowhere to go, so they <b>bend out of shape</b>.'];}
+   else{$('.vgr1').setAttribute('d','M0 '+y+'H'+(180-g/2));$('.vgr2').setAttribute('d','M'+(180+g/2)+' '+y+'H360');
+    t=c==='1'?(day?['天气热时铁轨<b>膨胀</b>变长，空隙变小，但铁轨不会变形。','On a hot day the rails <b>expand</b> and the gap gets smaller, but the rails don\'t bend.']:['晚上天气冷，铁轨<b>收缩</b>，空隙比较大。','At night it is cool, so the rails <b>contract</b> and the gap is wider.'])
+     :['晚上天气冷，铁轨收缩，接在一起没有空隙。','At night the rails contract and meet with no gap.'];}
+   if(c==='1')t=[t[0]+' 火车铁轨间的空隙是为了<b>避免铁轨在天气热时因膨胀而变形</b>。',t[1]+' The gaps are there <b>so the rails don\'t bend when they expand on hot days</b>.'];}
+  else{var sag=c==='1'?(day?70:52):(day?30:8),sag2=sag+14;
+   if(c==='2'&&!day){$('.vgw1').setAttribute('d','M60 50Q110 58 150 66');$('.vgw2').setAttribute('d','M300 50Q250 58 210 66');x='⚡';
+    t=['拉紧的电线：天气冷时电线<b>收缩</b>，被<b>扯断</b>了！','Tight lines: in the cold the wires <b>contract</b> and <b>snap</b>!'];}
+   else{$('.vgw1').setAttribute('d','M60 50Q180 '+(50+sag*2)+' 300 50');$('.vgw2').setAttribute('d','M60 66Q180 '+(66+sag*2)+' 300 66');
+    t=day?['白天天气热，电线<b>膨胀</b>变长，垂得比较低。','In the hot day the wires <b>expand</b> and sag lower.']:['晚上天气冷，松弛的电线<b>收缩</b>变短，但还有空间，不会扯断。','At night the loose wires <b>contract</b>, but there is enough slack, so they don\'t snap.'];}
+   if(c==='1')t=[t[0]+' 松弛的电线悬挂在电杆上是为了<b>防止电线在天气冷时因收缩而扯断</b>。',t[1]+' Lines hang loosely <b>so they don\'t snap when they contract in cold weather</b>.'];}
+  $('.vgx').textContent=x;$('.vgt2').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';
+  if(x)seen[th]=1;if(seen.rail&&seen.wire)$('.vcon').hidden=false;}
+ function grp(cls,attr){f.querySelectorAll(cls).forEach(function(b){b.onclick=function(){f.dataset[attr]=b.dataset[attr];f.querySelectorAll(cls).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});paint();};});}
+ grp('.vgt','th');grp('.vgc','c');grp('.vgw','w');paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=culprit]').forEach(function(f){
+ var seen={};
+ var M={'11':['试管里放<b>水</b>（水里有空气）','tube with <b>water</b> (air dissolved in it)','✅ 铁钉<b>生锈</b>了：水和空气同时具备。','✅ The nail <b>rusts</b>: water and air are both there.'],
+  '10':['<b>沸水</b>上面倒一层<b>油</b>','<b>boiled water</b> with a layer of <b>oil</b> on top','❌ 铁钉<b>不生锈</b>：沸水里的空气被赶走，油层阻止空气进入水中，只有水，没有空气。','❌ The nail <b>doesn\'t rust</b>: boiling drives the air out and the oil stops air getting in. Water, but no air.'],
+  '01':['放<b>无水氯化钙</b>（不放水）','<b>anhydrous calcium chloride</b>, no water','❌ 铁钉<b>不生锈</b>：无水氯化钙吸收水分，只有空气，没有水。','❌ The nail <b>doesn\'t rust</b>: the calcium chloride absorbs moisture. Air, but no water.'],
+  '00':['没有水，也没有空气','no water and no air','❌ 铁钉<b>不生锈</b>：两样都没有，无法产生反应。','❌ The nail <b>doesn\'t rust</b>: with neither, there is no reaction.']};
+ function paint(){var k=f.dataset.w+f.dataset.a,m=M[k];seen[k]=1;
+  f.querySelector('.vct2').innerHTML='<span class="zh">🧪 '+m[0]+'</span><span class="en">'+m[1]+'</span>';
+  f.querySelector('.vct3').innerHTML='<span class="zh">'+m[2]+'</span><span class="en">'+m[3]+'</span>';
+  f.querySelector('.vcbig').textContent=k==='11'?'🟤':'✨';
+  if(seen['11']&&seen['10']&&seen['01'])f.querySelector('.vcon').hidden=false;}
+ f.querySelectorAll('.vct').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');f.dataset[b.dataset.k]=on?'1':'0';paint();};});
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=clips]').forEach(function(f){
+ var t=f.querySelector('.vclt');t.innerHTML='<span class="zh">先预测，再按“一个星期后”。</span><span class="en">Predict first, then press “one week later”.</span>';
+ f.querySelectorAll('.vcl').forEach(function(b){b.onclick=function(){if(f.dataset.done==='1')return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+  b.querySelector('.vclp').textContent=b.getAttribute('aria-pressed')==='true'?'✨ 我猜不会生锈 I predict no rust':'';};});
+ f.querySelector('.vclgo').onclick=function(){f.dataset.done='1';var right=0;
+  f.querySelectorAll('.vcl').forEach(function(b){var pr=b.getAttribute('aria-pressed')==='true',rust=b.dataset.r==='1',ok=pr!==rust;if(ok)right++;
+   b.querySelector('.vclp').textContent=(rust?'🟤 生锈了 rusted':'✨ 没有生锈 no rust')+(ok?' ✅':' ❌');b.classList.add(ok?'vok':'vno');});
+  t.innerHTML='<span class="zh">你预测对了 <b>'+right+'</b> / 3。只有<b>保持原样</b>的回形针生锈了：它直接接触水和空气。</span><span class="en">You predicted <b>'+right+'</b> / 3 correctly. Only the clip <b>left as it is</b> rusted: it touches the water and air directly.</span>';
+  f.querySelector('.vcon').hidden=false;this.disabled=true;};});
+
+document.querySelectorAll('figure.lvis[data-vis=propgrid]').forEach(function(f){
+ var C=f.querySelectorAll('.vpgc'),t=f.querySelector('.vpgt');
+ C.forEach(function(c){c.onclick=function(){c.dataset.v=c.dataset.v==='1'?'0':'1';c.textContent=c.dataset.v==='1'?'✓':'✗';c.classList.remove('vok','vno');};});
+ f.querySelector('.vpgok').onclick=function(){var right=0,blank=0;C.forEach(function(c){c.classList.remove('vok','vno');if(c.dataset.v===''){blank++;return;}
+   var ok=c.dataset.v===c.dataset.a;c.classList.add(ok?'vok':'vno');if(ok)right++;});
+  t.innerHTML=blank?'<span class="zh">还有 <b>'+blank+'</b> 格没填。</span><span class="en"><b>'+blank+'</b> boxes are still empty.</span>'
+   :right===C.length?'<span class="zh">✅ 全对！12 / 12</span><span class="en">✅ All correct! 12 / 12</span>'
+   :'<span class="zh">答对 <b>'+right+'</b> / 12。红框的格子再想一想：回想活动 2 的 A 至 D 项。</span><span class="en"><b>'+right+'</b> / 12 correct. Rethink the red boxes: remember parts A to D of Activity 2.</span>';
+  if(!blank&&right===C.length)f.querySelector('.vcon').hidden=false;};});
+
+document.querySelectorAll('figure.lvis[data-vis=states]').forEach(function(f){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,D=f.querySelectorAll('.vsd'),seen={},raf=0,vis=true,P=[],last=0;
+ var T={solid:['<b>固体</b>中的粒子<b>紧密地排列</b>在一起，只会在<b>固定的位置上振动</b>。它们就像是周会时在列队的学生。','In a <b>solid</b> the particles are <b>packed closely</b> together and only <b>vibrate in fixed positions</b>, like pupils lined up at assembly.'],
+  liquid:['<b>液体</b>中的粒子之间是<b>有距离</b>的，因此它们可以<b>振动和短距离移动</b>。它们就像是四处走动的学生。','In a <b>liquid</b> there are <b>gaps</b> between the particles, so they can <b>vibrate and move short distances</b>, like pupils walking around.'],
+  gas:['<b>气体</b>中的粒子之间有着<b>很大的距离</b>，它们可以<b>振动和移动得很快</b>。它们就像是正在踢球的学生。','In a <b>gas</b> the particles are <b>far apart</b> and can <b>vibrate and move very fast</b>, like pupils playing football.']};
+ function setup(){var s=f.dataset.s;P=[];for(var i=0;i<12;i++){var x,y;
+   if(s==='solid'){x=150+(i%4)*20;y=60+Math.floor(i/4)*20;}else if(s==='liquid'){x=95+(i%6)*30+(Math.floor(i/6)?15:0);y=128+Math.floor(i/6)*24;}else{x=40+((i*67)%280);y=28+((i*41)%130);}
+   var sp=s==='gas'?90:s==='liquid'?18:0,an=i*2.4;P.push({x:x,y:y,x0:x,y0:y,vx:sp*Math.cos(an),vy:sp*Math.sin(an)});}}
+ function step(now){var s=f.dataset.s,dt=Math.min(.05,(now-last)/1000||0);last=now;
+  P.forEach(function(p,i){var jx=0,jy=0,k=now/1000;
+   if(s==='solid'){jx=1.6*Math.sin(k*14+i);jy=1.6*Math.cos(k*13+i*2);}
+   else if(s==='liquid'){p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.abs(p.x-p.x0)>14)p.vx*=-1;if(Math.abs(p.y-p.y0)>8)p.vy*=-1;jx=1.2*Math.sin(k*12+i);}
+   else{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<30||p.x>330)p.vx*=-1;if(p.y<20||p.y>160)p.vy*=-1;}
+   if(RM){jx=0;jy=0;}D[i].setAttribute('cx',(p.x+jx).toFixed(1));D[i].setAttribute('cy',(p.y+jy).toFixed(1));});}
+ function loop(now){step(now);if(!RM&&vis)raf=requestAnimationFrame(loop);else raf=0;}
+ function paint(){setup();var t=T[f.dataset.s];f.querySelector('.vsdt').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';last=performance.now();step(last);if(!RM&&vis&&!raf)raf=requestAnimationFrame(loop);}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf&&!RM){last=performance.now();raf=requestAnimationFrame(loop);}}).observe(f);
+ f.querySelectorAll('.vsm').forEach(function(b){b.onclick=function(){f.dataset.s=b.dataset.s;f.querySelectorAll('.vsm').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  seen[b.dataset.s]=1;if(seen.solid&&seen.liquid&&seen.gas)f.querySelector('.vcon').hidden=false;paint();};});
+ seen.solid=1;paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=statemap]').forEach(function(f){
+ var M=JSON.parse(f.dataset.m),seen={},N={s:['固体','solid'],l:['液体','liquid'],g:['气体','gas']};
+ f.querySelector('.vsmt').innerHTML='<span class="zh">点上面的一个过程。</span><span class="en">Tap a process above.</span>';
+ f.querySelectorAll('.vsmb').forEach(function(b){b.onclick=function(){var k=b.dataset.k,m=M[k];f.dataset.k=k;
+  f.querySelectorAll('.vsmb').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  f.querySelectorAll('.vsn').forEach(function(n){n.classList.toggle('on',n.classList.contains('vsn-'+m[0])||n.classList.contains('vsn-'+m[1]))});
+  f.querySelector('.vsmt').innerHTML='<span class="zh">'+N[m[0]][0]+' → '+N[m[1]][0]+'（'+(m[2]?'🔥 受热':'❄️ 散热')+'）：'+m[3]+'</span><span class="en">'+N[m[0]][1]+' → '+N[m[1]][1]+' ('+(m[2]?'gains heat':'loses heat')+'): '+m[4]+'</span>';
+  seen[k]=1;var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=5)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=cycle]').forEach(function(f){
+ var C=JSON.parse(f.dataset.c),seen={};
+ function go(i){f.dataset.i=i;seen[i]=1;f.querySelectorAll('.vcyb').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false')});
+  f.querySelector('.vcyt').innerHTML='<span class="zh">'+C[i][0]+'</span><span class="en">'+C[i][1]+'</span>';
+  f.querySelector('.vcyc').innerHTML=C[i][2]?C[i][2]+' <span class="en">'+C[i][3]+'</span>':'';
+  if(Object.keys(seen).length>=C.length)f.querySelector('.vcon').hidden=false;}
+ f.querySelectorAll('.vcyb').forEach(function(b){b.onclick=function(){go(+b.dataset.i)};});
+ f.querySelector('.vcyn').onclick=function(){go((+f.dataset.i+1)%C.length)};go(0);});
+
+document.querySelectorAll('figure.lvis[data-vis=reflect]').forEach(function(f){
+ var off=0,car=0;
+ function paint(){var s=f.dataset.sun==='1',c=f.dataset.car==='1';
+  f.querySelector('.vrf-l1').textContent=c?'车灯 headlight':'太阳 Sun';f.querySelector('.vrf-l2').textContent=c?'反光板 reflector':'月球 Moon';f.querySelector('.vrf-l3').textContent=c?'司机 driver':'地球 Earth';
+  var t=!s?['太阳的光关掉了，月球就<b>暗了</b>，因为月球<b>不是光源</b>，自己不会发光。','With the sunlight off, the Moon goes <b>dark</b>: it is <b>not a light source</b> and makes no light itself.']
+   :c?['当车灯照射到反光板，反光板反射车灯的光，让司机看清路线。<b>太阳就像车灯，而月球则是反光板。</b>','A headlight shines on a road reflector, which reflects the light so the driver can see the way. <b>The Sun is like the headlight and the Moon is the reflector.</b>']
+   :['太阳的光<b>直射</b>到月球，月球把光<b>反射</b>到地球，所以我们看到明亮的月亮。','Sunlight <b>shines</b> on the Moon, and the Moon <b>reflects</b> it to Earth, so we see a bright Moon.'];
+  f.querySelector('.vrft').innerHTML='<span class="zh">'+t[0]+'</span><span class="en">'+t[1]+'</span>';
+  if(off&&car)f.querySelector('.vcon').hidden=false;}
+ f.querySelector('.vrfb[data-k=sun]').onclick=function(){var on=f.dataset.sun!=='1';f.dataset.sun=on?'1':'0';this.setAttribute('aria-pressed',on?'true':'false');if(!on)off=1;paint();};
+ f.querySelector('.vrfb[data-k=car]').onclick=function(){var on=f.dataset.car!=='1';f.dataset.car=on?'1':'0';this.setAttribute('aria-pressed',on?'true':'false');if(on)car=1;paint();};
+ paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=orbit]').forEach(function(f){
+ var r=f.querySelector('.vrange'),F=['0','¼','½','¾','1'],m=f.querySelector('.vomoon'),mx=0;
+ function paint(){var i=+r.value;if(i>mx)mx=i;f.dataset.i=i;var a=i*Math.PI/2,x=180+80*Math.cos(a),y=115-80*Math.sin(a),deg=-i*90;
+  m.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+deg+')');
+  var d='M260 115';for(var k=1;k<=i*12;k++){var b=k*Math.PI/24;d+='L'+(180+80*Math.cos(b)).toFixed(1)+' '+(115-80*Math.sin(b)).toFixed(1);}f.querySelector('.vobtrail').setAttribute('d',i?d:'');
+  ['.vor1','.vor2','.vor3','.vor4'].forEach(function(s){f.querySelector(s).textContent=F[i]});
+  f.querySelector('.vort').innerHTML=i===4?'<span class="zh">完成一周公转与自转（各需 27⅓ 天）。红点那一面<b>一直面对地球</b>。</span><span class="en">One full revolution and rotation (27⅓ days each). The red-dot side <b>always faces Earth</b>.</span>'
+   :'<span class="zh">红点那一面'+(i?'仍然':'')+'<b>面对地球</b>。</span><span class="en">The red-dot side '+(i?'still ':'')+'<b>faces Earth</b>.</span>';
+  f.querySelectorAll('.vstepb').forEach(function(b){var v=i+ +b.dataset.d;b.disabled=v<0||v>4;});
+  if(mx>=4)f.querySelector('.vcon').hidden=false;}
+ r.oninput=paint;f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){var v=+r.value+ +b.dataset.d;if(v<0||v>4)return;r.value=v;paint();};});paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=phases]').forEach(function(f){
+ var P=JSON.parse(f.dataset.p),r=f.querySelector('.vrange'),seen={};
+ function view(i){var th=i*Math.PI/4,R=26,k=Math.cos(th),rx=Math.abs(R*k).toFixed(2);if(i===0)return '';if(i===4)return 'M0 -26a26 26 0 1 0 0 52a26 26 0 1 0 0-52z';
+  var right=i<4,s1=right?1:0,s2=right?(k>0?0:1):(k>0?1:0);
+  return 'M0 -26A26 26 0 0 '+s1+' 0 26A'+rx+' 26 0 0 '+s2+' 0 -26z';}
+ function paint(){var i=+r.value,a=i*Math.PI/4,x=140+78*Math.cos(a),y=110-78*Math.sin(a);seen[i]=1;f.dataset.i=i;
+  f.querySelector('.vphm').setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');f.querySelector('.vphv').setAttribute('d',view(i));
+  f.querySelector('.vphn').textContent=P[i][0];f.querySelector('.vphe').textContent=P[i][1];f.querySelector('.vphd').textContent=P[i][2]?'（'+P[i][2]+'）':'';f.querySelector('.vphde').textContent=P[i][3]?'('+P[i][3]+')':'';
+  var c=Object.keys(seen).length;f.querySelector('.vseen').textContent=c;if(c>=8)f.querySelector('.vcon').hidden=false;
+  f.querySelectorAll('.vstepb').forEach(function(b){var v=i+ +b.dataset.d;b.disabled=v<0||v>7;});}
+ r.oninput=paint;f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){var v=+r.value+ +b.dataset.d;if(v<0||v>7)return;r.value=v;paint();};});paint();});
+
+document.querySelectorAll('figure.lvis[data-vis=constell]').forEach(function(f){
+ var C=JSON.parse(f.dataset.c),seen={};
+ f.querySelectorAll('.vcob').forEach(function(b){b.onclick=function(){var k=b.dataset.k;f.dataset.k=k;seen[k]=1;
+  f.querySelectorAll('.vcob').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
+  f.querySelectorAll('.vcls').forEach(function(g){g.classList.remove('on')});var g=f.querySelector('.vcg-'+k+' .vcls');void g.getBoundingClientRect();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){g.classList.add('on')})});
+  f.querySelector('.vcot').innerHTML='<span class="zh"><b>'+C[k][0]+'</b>：'+C[k][2]+'</span><span class="en"><b>'+C[k][1]+'</b>: '+C[k][3]+'</span>';
+  var n=Object.keys(seen).length;f.querySelector('.vseen').textContent=n;if(n>=4)f.querySelector('.vcon').hidden=false;};});});
+
+document.querySelectorAll('figure.lvis[data-vis=starnav]').forEach(function(f){
+ var C=JSON.parse(f.dataset.c),seen={};
+ function txt(){var k=f.dataset.k;f.querySelector('.vsnt').innerHTML=f.dataset.on==='1'?'<span class="zh"><b>'+C[k][0]+'</b>：'+C[k][2]+'</span><span class="en"><b>'+C[k][1]+'</b>: '+C[k][3]+'</span>'
+  :'<span class="zh"><b>'+C[k][0]+'</b>指向哪个方向？想一想，再画线。</span><span class="en">Which way does the <b>'+C[k][1]+'</b> point? Think, then draw the line.</span>';}
+ f.querySelectorAll('.vsnb').forEach(function(b){b.onclick=function(){f.dataset.k=b.dataset.k;f.dataset.on='0';
+  f.querySelectorAll('.vsnb').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});txt();};});
+ f.querySelector('.vsngo').onclick=function(){f.dataset.on='1';seen[f.dataset.k]=1;txt();var n=Object.keys(seen).length;f.querySelector('.vseen').textContent=n;if(n>=3)f.querySelector('.vcon').hidden=false;};
+ txt();});
 </script></body></html>
