@@ -223,6 +223,9 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 @media(max-width:560px){.lvis .vpts{grid-template-columns:repeat(3,1fr)}.lvis .vpts .vobj{flex-direction:column;align-items:center;text-align:center}}
 
 .lvis .vplay{width:100%;margin:6px 0}
+
+.lvis .vwrap{width:100%;margin:6px 0}.lvis .vfa{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vfa{transition:transform .25s ease}}
+.lvis .vrange:disabled{opacity:.4}
 </style></head>
 <body><!--ks--><script>/*ks-core*/(function(){var S="science",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="../voice.js" data-dir="audio/unit01-science-skills/" defer></script>
 <header><div class="hi">👋 Keira，你好！今天也一起加油吧！ <span class="en">Hi Keira! Let's learn something new today!</span></div><p style="margin:8px 0 0"><a href="./" style="color:#fff;text-decoration:none;font-size:15px;opacity:.95">🏠 首页 Home</a></p><h1><span class="uic">🔬</span>单元 1：科学技能<small>Unit 1: Scientific Skills</small></h1>
@@ -781,4 +784,15 @@ document.querySelectorAll('figure.lvis[data-vis=pendulum]').forEach(function(f){
   if(RM){show(DUR);f.querySelector('.vcon').hidden=false;return;}
   t0=0;label(true);raf=requestAnimationFrame(tick);};
  f.dataset.ready='1';});
+
+document.querySelectorAll('figure.lvis[data-vis=elbow]').forEach(function(f){
+ var r=f.querySelector('.vrange'),w=f.querySelector('.vwrap'),fa=f.querySelector('.vfa');
+ function paint(){var a=+r.value;fa.setAttribute('transform','rotate('+(-a)+' 175 140)');f.dataset.angle=a;
+  f.querySelector('.vst').innerHTML=a===0?'手臂<b>伸直</b> <span class="en">arm <b>straight</b></span>':'手臂在肘关节<b>弯曲</b> <span class="en">arm <b>bent</b> at the elbow</span>';}
+ r.addEventListener('input',paint);
+ f.querySelectorAll('.vstepb').forEach(function(b){b.onclick=function(){if(r.disabled)return;r.value=Math.min(135,Math.max(0,+r.value+ +b.dataset.s));paint();};});
+ w.onclick=function(){var on=w.getAttribute('aria-pressed')!=='true';w.setAttribute('aria-pressed',on?'true':'false');
+  f.querySelector('.vcard').style.display=on?'':'none';r.disabled=on;if(on){r.value=0;paint();}f.querySelector('.vcon').hidden=!on;
+  f.querySelectorAll('.vstepb').forEach(function(b){b.disabled=on});};
+ paint();});
 </script></body></html>
