@@ -1,10 +1,13 @@
 /* Keira Speaking Corner — "Send to Coach".
-   Signed in with Google: loads the coach webhook {url, secret} from users/{uid}/private/coach (Firebase rules: only her
-   own account can read it; it is never stored in localStorage or in this public code) and POSTs the report.
-   Signed out, not set up, offline, over the daily limit, or if the send fails: falls back to copy-and-paste. */
+   Signed in with Google: loads the coach RELAY address {relay} from users/{uid}/private/coach (Firebase rules: only her own
+   account can read it; never stored in localStorage or in this public code), gets a fresh Firebase ID token and POSTs the
+   report to the relay (a Google Apps Script web app that verifies the token + her uid, then forwards to the coach with a secret
+   key that lives only in that script). No webhook secret is ever handled in the browser.
+   Signed out, not set up, over the daily limit, or if the send fails: falls back to copy-and-paste. */
 (function () {
   'use strict';
   var MAX = 5000, PER_DAY = 20, CAPK = 'ks:_coach-sends';   // ks:_ keys are device-only (never synced)
+  var RELAY_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+\/|macros\/)s\/[A-Za-z0-9_-]+\/exec$/;
   var cfg = null, loadingCfg = null;
   function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function sentToday() { try { var o = JSON.parse(localStorage.getItem(CAPK) || '{}'); return o.d === today() ? (+o.n || 0) : 0; } catch (e) { return 0; } }
@@ -14,7 +17,7 @@
     if (!KS || !KS.user || !KS.readPrivate) { cfg = null; return Promise.resolve(null); }
     if (loadingCfg) return loadingCfg;
     loadingCfg = KS.readPrivate('coach').then(function (v) {
-      cfg = (v && typeof v.url === 'string' && /^https:\/\//.test(v.url) && typeof v.secret === 'string' && v.secret.length >= 8) ? { url: v.url, secret: v.secret } : null;
+      cfg = (v && typeof v.relay === 'string' && RELAY_RE.test(v.relay)) ? { relay: v.relay } : null;
       return cfg;
     }).catch(function () { cfg = null; return null; }).then(function (c) { loadingCfg = null; return c; });
     return loadingCfg;
@@ -61,9 +64,12 @@
         o.send.disabled = true; say('Sending…');
         loadCfg().then(function (c) {
           if (!c) { o.send.disabled = false; paint(); return doCopy('Sending is not set up on this account. '); }
-          var body = fit(o.getPayload());
-          return fetch(c.url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + c.secret }, body: body })
-            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); countSend(); o.send.textContent = 'Sent ✓'; say('Sent ✓ Your coach will reply in your chat soon!'); setTimeout(function () { o.send.disabled = false; o.send.textContent = '📨 Send to Coach'; }, 4000); })
+          var u = window.KS && KS.user;
+          return Promise.resolve().then(function () { if (!u || typeof u.getIdToken !== 'function') throw new Error('no-user'); return u.getIdToken(); }).then(function (tok) {
+            var msg = JSON.parse(fit(o.getPayload())); msg.idToken = tok;      // the relay strips idToken before forwarding (<=5000 chars forwarded)
+            return fetch(c.relay, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(msg) });
+          })
+            .then(function () { countSend(); o.send.textContent = 'Sent ✓'; say('Sent ✓ Your coach will reply in your chat soon!'); setTimeout(function () { o.send.disabled = false; o.send.textContent = '📨 Send to Coach'; }, 4000); })
             .catch(function () { o.send.disabled = false; return doCopy('Could not send right now, so I copied it instead. '); });
         });
       };

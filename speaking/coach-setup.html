@@ -11,10 +11,11 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 16p
  <div class="card">
   <p>1. Sign in with Google at the top <b>as Keira's account</b> (the same account she uses for progress sync).</p>
   <p id="who">Not signed in yet.</p>
-  <p>2. Paste the coach webhook address and secret, then press Save. They are stored only in this account's private area in the study site's database. Only this account can read them. They are never shown again on this page and are not saved on this device.</p>
+  <p>2. Copy Keira's user ID (shown below) into the relay's <code>ALLOWED_UID</code> script property.</p>
+  <p><b>User ID:</b> <code id="uid" style="user-select:all;word-break:break-all">(sign in first)</code> <button type="button" class="gray" id="cpuid" disabled>Copy ID</button></p>
+  <p>3. After the relay is deployed, paste its web app address (ends in <code>/exec</code>) and press Save. It is stored only in this account's private area in the study site's database. No secret key is ever entered or stored here.</p>
   <form id="f" autocomplete="off">
-   <label for="u">Webhook address</label><input id="u" type="url" placeholder="https://…" required autocomplete="off" spellcheck="false">
-   <label for="s">Secret</label><input id="s" type="password" required autocomplete="new-password" spellcheck="false">
+   <label for="u">Relay web app address</label><input id="u" type="url" placeholder="https://script.google.com/macros/s/…/exec" required autocomplete="off" spellcheck="false">
    <button type="submit" id="save" disabled>Save</button><button type="button" class="gray" id="check" disabled>Check if saved</button><button type="button" class="gray" id="del" disabled>Remove</button>
   </form>
   <div id="st" aria-live="polite">Waiting for sign-in…</div>
@@ -22,17 +23,22 @@ button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 16p
 </main>
 <script>
 (function(){
+var RELAY_RE=/^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+\/|macros\/)s\/[A-Za-z0-9_-]+\/exec$/;
 function $(i){return document.getElementById(i)}
 function st(t){$('st').textContent=t}
 function ready(){var KS=window.KS;return KS&&KS.user&&KS.writePrivate}
-function paint(){var on=!!ready();['save','check','del'].forEach(function(i){$(i).disabled=!on});
+function paint(){var on=!!ready();['save','check','del','cpuid'].forEach(function(i){$(i).disabled=!on});
   $('who').textContent=on?('Signed in as: '+(KS.user.email||KS.user.displayName||'this account')+'. Make sure this is Keira\u2019s account.'):'Not signed in yet.';
+  $('uid').textContent=on?KS.user.uid:'(sign in first)';
   if(on&&/Waiting/.test($('st').textContent))st('Ready.');}
 setInterval(paint,700);addEventListener('ks-synced',paint);
-$('f').onsubmit=function(e){e.preventDefault();if(!ready())return;var u=$('u').value.trim(),s=$('s').value.trim();
-  if(!/^https:\/\//.test(u)||s.length<8){st('Please paste a full https:// address and the secret.');return}
-  st('Saving…');KS.writePrivate('coach',{url:u,secret:s,setAt:Date.now()}).then(function(){$('s').value='';$('u').value='';st('✅ Saved. The Send to Coach button now appears on her session pages when she is signed in.')},function(err){st('Could not save: '+(err&&err.message||err))})};
-$('check').onclick=function(){if(!ready())return;KS.readPrivate('coach').then(function(v){st(v&&v.url&&v.secret?('✅ Saved (address ends …'+String(v.url).slice(-6)+', secret hidden, set '+new Date(v.setAt||0).toLocaleString()+').'):'Nothing saved yet.')},function(err){st('Could not read: '+(err&&err.message||err))})};
+$('cpuid').onclick=function(){if(!ready())return;var t=KS.user.uid,r=document.createRange();r.selectNodeContents($('uid'));var s=getSelection();s.removeAllRanges();s.addRange(r);
+  var d=function(){try{st(document.execCommand('copy')?'\u2705 User ID copied.':'Selected \u2014 press Ctrl+C / Copy.')}catch(e){st('Selected \u2014 press Ctrl+C / Copy.')}};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){st('\u2705 User ID copied.')},d);else d()};
+$('f').onsubmit=function(e){e.preventDefault();if(!ready())return;var u=$('u').value.trim();
+  if(!RELAY_RE.test(u)){st('Please paste the full web app address from Apps Script (https://script.google.com/macros/s/\u2026/exec).');return}
+  st('Saving\u2026');KS.writePrivate('coach',{relay:u,setAt:Date.now()}).then(function(){$('u').value='';st('\u2705 Saved. The Send to Coach button now appears on her session pages when she is signed in.')},function(err){st('Could not save: '+(err&&err.message||err))})};
+$('check').onclick=function(){if(!ready())return;KS.readPrivate('coach').then(function(v){st(v&&v.relay?('\u2705 Saved (relay address ends \u2026'+String(v.relay).slice(-12)+', set '+new Date(v.setAt||0).toLocaleString()+').'):'Nothing saved yet.')},function(err){st('Could not read: '+(err&&err.message||err))})};
 $('del').onclick=function(){if(!ready())return;KS.writePrivate('coach',null).then(function(){st('Removed. Send to Coach falls back to copy-and-paste.')},function(err){st('Could not remove: '+(err&&err.message||err))})};
 })();
 </script></body></html>
