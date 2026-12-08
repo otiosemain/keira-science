@@ -8,11 +8,13 @@
  * Script Properties (Project Settings > Script properties). NEVER put these values in this file:
  *   WEBHOOK_URL  the coach webhook address
  *   WEBHOOK_KEY  the coach webhook secret key (used only as "Authorization: Bearer <key>")
- *   ALLOWED_UID  Keira's Firebase user id (shown on coach-setup.html after signing in as Keira)
+ *   ALLOWED_EMAIL  the Google email address Keira signs in to the study site with
+ * Optional: ALLOWED_UID (her Firebase user id) instead of or as well as ALLOWED_EMAIL; either match is accepted.
  * Optional: FIREBASE_API_KEY (defaults to the public web key of the study site's Firebase project).
  *
- * Checks, in order: body size, JSON, Firebase ID token is valid (Firebase Auth accounts:lookup), token's uid equals
- * ALLOWED_UID, forwarded message <= 5000 characters, <= 20 sends per day (Malaysia date). Then it forwards.
+ * Checks, in order: body size, JSON, Firebase ID token is valid (Firebase Auth accounts:lookup), the verified user's
+ * email equals ALLOWED_EMAIL (case-insensitive) AND the email is verified, or the uid equals ALLOWED_UID,
+ * forwarded message <= 5000 characters, <= 20 sends per day (Malaysia date). Then it forwards.
  * Nothing secret or personal is logged (no key, no token, no answers).
  */
 var MAX_CHARS = 5000;          // forwarded message (without idToken)
@@ -27,13 +29,18 @@ function reply_(obj) {
 
 function doGet() { return reply_({ ok: true, service: 'keira-coach-relay' }); }
 
-function verifiedUid_(idToken, apiKey) {
+function normEmail_(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
+
+function verifiedUser_(idToken, apiKey) {          // {uid, email, emailVerified} or null if the token is not valid
+
   var res = UrlFetchApp.fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + encodeURIComponent(apiKey), {
     method: 'post', contentType: 'application/json', payload: JSON.stringify({ idToken: idToken }), muteHttpExceptions: true
   });
   if (res.getResponseCode() !== 200) return null;
   var j; try { j = JSON.parse(res.getContentText()); } catch (e) { return null; }
-  return (j && j.users && j.users[0] && j.users[0].localId) ? String(j.users[0].localId) : null;
+  var u = j && j.users && j.users[0];
+  if (!u || !u.localId) return null;
+  return { uid: String(u.localId), email: normEmail_(u.email), emailVerified: u.emailVerified === true };
 }
 
 function takeSlot_(props) {          // returns true and counts the send if under the daily limit
@@ -52,8 +59,9 @@ function takeSlot_(props) {          // returns true and counts the send if unde
 function doPost(e) {
   try {
     var props = PropertiesService.getScriptProperties();
-    var url = props.getProperty('WEBHOOK_URL'), key = props.getProperty('WEBHOOK_KEY'), allowed = props.getProperty('ALLOWED_UID');
-    if (!url || !key || !allowed) return reply_({ ok: false, error: 'not-configured' });
+    var url = props.getProperty('WEBHOOK_URL'), key = props.getProperty('WEBHOOK_KEY');
+    var allowedEmail = normEmail_(props.getProperty('ALLOWED_EMAIL')), allowed = String(props.getProperty('ALLOWED_UID') || '').trim();
+    if (!url || !key || (!allowedEmail && !allowed)) return reply_({ ok: false, error: 'not-configured' });
 
     var raw = (e && e.postData && e.postData.contents) || '';
     if (!raw || raw.length > MAX_RAW) return reply_({ ok: false, error: 'bad-size' });
@@ -62,9 +70,11 @@ function doPost(e) {
       return reply_({ ok: false, error: 'no-token' });
     }
 
-    var uid = verifiedUid_(body.idToken, props.getProperty('FIREBASE_API_KEY') || DEFAULT_API_KEY);
-    if (!uid) return reply_({ ok: false, error: 'bad-token' });
-    if (uid !== allowed) return reply_({ ok: false, error: 'wrong-user' });
+    var u = verifiedUser_(body.idToken, props.getProperty('FIREBASE_API_KEY') || DEFAULT_API_KEY);
+    if (!u) return reply_({ ok: false, error: 'bad-token' });
+    var okEmail = !!allowedEmail && u.email === allowedEmail && u.emailVerified;
+    var okUid = !!allowed && u.uid === allowed;
+    if (!okEmail && !okUid) return reply_({ ok: false, error: 'wrong-user' });
 
     var msg = {}; for (var k in body) { if (k !== 'idToken' && Object.prototype.hasOwnProperty.call(body, k)) msg[k] = body[k]; }
     var out = JSON.stringify(msg);

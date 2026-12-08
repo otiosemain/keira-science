@@ -1,9 +1,12 @@
 /* Keira Speaking Corner — "Send to Coach".
-   Signed in with Google: loads the coach RELAY address {relay} from users/{uid}/private/coach (Firebase rules: only her own
-   account can read it; never stored in localStorage or in this public code), gets a fresh Firebase ID token and POSTs the
-   report to the relay (a Google Apps Script web app that verifies the token + her uid, then forwards to the coach with a secret
-   key that lives only in that script). No webhook secret is ever handled in the browser.
-   Signed out, not set up, over the daily limit, or if the send fails: falls back to copy-and-paste. */
+   Signed in with Google: the relay address is COACH_RELAY_URL below (public, safe: the relay only accepts Keira's verified
+   Google account); a relay saved in users/{uid}/private/coach, if present, overrides it. Then it gets a fresh Firebase ID token
+   and POSTs the report to the relay (a Google Apps Script web app that verifies the token + her email, then forwards to the coach
+   with a secret key that lives only in that script). No webhook secret is ever handled in the browser.
+   Signed out, no relay configured, over the daily limit, or if the send fails: falls back to copy-and-paste. */
+/* >>> EDIT ONLY THIS LINE: paste the Apps Script relay /exec URL between the quotes, e.g. 'https://script.google.com/macros/s/XXXX/exec' <<< */
+const COACH_RELAY_URL = '';
+/* ^^^ empty = Send to Coach uses copy-and-paste (unless a relay is saved in her private settings, which is optional) ^^^ */
 (function () {
   'use strict';
   var MAX = 5000, PER_DAY = 20, CAPK = 'ks:_coach-sends';   // ks:_ keys are device-only (never synced)
@@ -12,14 +15,16 @@
   function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function sentToday() { try { var o = JSON.parse(localStorage.getItem(CAPK) || '{}'); return o.d === today() ? (+o.n || 0) : 0; } catch (e) { return 0; } }
   function countSend() { try { localStorage.setItem(CAPK, JSON.stringify({ d: today(), n: sentToday() + 1 })); } catch (e) {} }
-  function loadCfg() {
+  function validRelay(u) { return typeof u === 'string' && RELAY_RE.test(u); }
+  function loadCfg() {                 // her private settings override; otherwise the built-in COACH_RELAY_URL; signed out -> none
     var KS = window.KS;
-    if (!KS || !KS.user || !KS.readPrivate) { cfg = null; return Promise.resolve(null); }
+    if (!KS || !KS.user) { cfg = null; return Promise.resolve(null); }
+    var fallback = validRelay(COACH_RELAY_URL) ? { relay: COACH_RELAY_URL } : null;
     if (loadingCfg) return loadingCfg;
-    loadingCfg = KS.readPrivate('coach').then(function (v) {
-      cfg = (v && typeof v.relay === 'string' && RELAY_RE.test(v.relay)) ? { relay: v.relay } : null;
+    loadingCfg = Promise.resolve().then(function () { return KS.readPrivate ? KS.readPrivate('coach') : null; }).then(function (v) {
+      cfg = (v && validRelay(v.relay)) ? { relay: v.relay } : fallback;
       return cfg;
-    }).catch(function () { cfg = null; return null; }).then(function (c) { loadingCfg = null; return c; });
+    }).catch(function () { cfg = fallback; return cfg; }).then(function (c) { loadingCfg = null; return c; });
     return loadingCfg;
   }
   function fit(payload) {           // keep the JSON body under MAX characters by trimming the longest answers
