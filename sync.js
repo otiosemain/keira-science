@@ -102,7 +102,11 @@
       var o3 = {}; Object.keys(od).forEach(function (k) { o3[k] = od[k]; }); Object.keys(nw).forEach(function (k) { o3[k] = nw[k]; });
       return JSON.stringify(o3);
     }
-    return newerLocal ? lv : cv;                   // wrong-answer lists, totals, anything else: newest wins
+    if (/-wrong$/.test(sub)) {                     // quiz questions to review: union, so a question missed on either device is never lost
+      var w1 = J(lv, []), w2 = J(cv, []);
+      if (Array.isArray(w1) && Array.isArray(w2)) { var wo = w1.slice(); w2.forEach(function (x) { if (wo.indexOf(x) < 0) wo.push(x); }); return JSON.stringify(wo); }
+    }
+    return newerLocal ? lv : cv;                   // totals (tot-*), anything else: newest wins
   }
   KS._mergeValue = mergeValue;                   // exposed for tests
 
