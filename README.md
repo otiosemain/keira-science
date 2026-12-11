@@ -1,6 +1,6 @@
 # Keira 的学习站 / Keira's Study Site
 
-Bilingual (Chinese + English) study site for Keira, Standard 5, SJKC Yuk Chai.
+Bilingual (Chinese + English) study site for Keira, Standard 5.
 
 **Site:** https://otiosemain.github.io/keira-science/
 
