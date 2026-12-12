@@ -615,7 +615,7 @@ document.querySelectorAll('.dq[data-a]').forEach(function(q){var a=+q.dataset.a,
    try{rec.start();mic.classList.add('rec');mic.textContent='⏹ 停止 Stop';}catch(e){rec=null;}};}
  });})();
 
-(function(){window.VZ=window.VZ||{};VZ.f=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')};
+(function(){window.VZ=window.VZ||{};if(window.SVGElement&&!('hidden' in SVGElement.prototype))Object.defineProperty(SVGElement.prototype,'hidden',{get:function(){return this.hasAttribute('hidden')},set:function(v){if(v)this.setAttribute('hidden','');else this.removeAttribute('hidden')},configurable:true});VZ.f=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')};
 VZ.m=function(f,sel,z,e){var x=f.querySelector(sel);if(x)x.innerHTML='<span class="zh">'+z+'</span><span class="en">'+e+'</span>'};})();
 
 document.querySelectorAll('figure.lvis[data-vis=placeval]').forEach(function(f){
