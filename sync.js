@@ -143,7 +143,7 @@
     if (!B || typeof B !== 'object') B = {};
     var dates = {};
     Object.keys(A).concat(Object.keys(B)).forEach(function (d) { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) dates[d] = 1; });
-    var sorted = Object.keys(dates).sort().slice(-90);
+    var sorted = Object.keys(dates).sort().slice(-366);
     var out = {};
     sorted.forEach(function (d) {
       var a = A[d] || {}, b = B[d] || {};
@@ -306,7 +306,7 @@
   // ---- Lightweight daily activity + radar + active-study-time logger ----
   function readDaily() { return J(LS.getItem('ks:log:daily'), {}); }
   function writeDaily(log) {
-    var keys = Object.keys(log).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort().slice(-90);
+    var keys = Object.keys(log).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort().slice(-366);
     var trimmed = {}; keys.forEach(function (d) { trimmed[d] = log[d]; });
     LS.setItem('ks:log:daily', JSON.stringify(trimmed));
   }

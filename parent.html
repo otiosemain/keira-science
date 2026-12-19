@@ -42,8 +42,8 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 48px}
 .kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{background:#f1f5f9;border:1px solid #dce4ef;border-radius:999px;padding:4px 10px;font-size:12.5px;color:#2c3a4b}
-.seg{display:inline-flex;background:#eef2f7;border-radius:12px;padding:3px;gap:4px}
-.seg button{min-height:44px;padding:6px 14px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg{display:inline-flex;flex-wrap:wrap;background:#eef2f7;border-radius:12px;padding:3px;gap:4px;max-width:100%}
+.seg button{min-height:44px;min-width:44px;padding:6px 11px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
 .seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .chart-wrap{width:100%;overflow-x:auto;margin:10px 0}
 .tbl-wrap{width:100%;overflow-x:auto}
@@ -160,13 +160,19 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     <section class="card" id="sec-history">
       <h2>
         <span>📈 Daily Study History</span>
-        <span class="seg" role="tablist" aria-label="History window">
-          <button type="button" id="btn-7d" class="on" aria-selected="true">7 Days</button>
-          <button type="button" id="btn-30d" aria-selected="false">30 Days</button>
+        <span class="seg" role="tablist" aria-label="History window" id="hist-seg">
+          <button type="button" id="btn-7d" data-days="7" class="on" aria-selected="true">7d</button>
+          <button type="button" id="btn-30d" data-days="30" aria-selected="false">30d</button>
+          <button type="button" id="btn-60d" data-days="60" aria-selected="false">60d</button>
+          <button type="button" id="btn-90d" data-days="90" aria-selected="false">90d</button>
+          <button type="button" id="btn-180d" data-days="180" aria-selected="false">180d</button>
+          <button type="button" id="btn-1y" data-days="365" aria-selected="false">1y</button>
         </span>
       </h2>
       <div class="kpis" id="hist-kpis"></div>
+      <div id="hist-chart-note" style="font-size:12px;color:var(--muted);margin:2px 0 4px"></div>
       <div class="chart-wrap" id="hist-chart"></div>
+      <div id="hist-tbl-note" style="font-size:12px;color:var(--muted);margin:6px 0"></div>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>Date (MYT)</th><th>Active Time</th><th>By Subject</th><th>Items</th><th>Stars</th></tr></thead>
@@ -530,10 +536,12 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
 
   function renderHistory(st, days) {
     histDays = days;
-    $('btn-7d').classList.toggle('on', days === 7);
-    $('btn-7d').setAttribute('aria-selected', days === 7 ? 'true' : 'false');
-    $('btn-30d').classList.toggle('on', days === 30);
-    $('btn-30d').setAttribute('aria-selected', days === 30 ? 'true' : 'false');
+    var rangeLbl = days === 365 ? '1-Year' : (days + '-Day');
+    document.querySelectorAll('#hist-seg button[data-days]').forEach(function (b) {
+      var on = (+b.dataset.days) === days;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
 
     var dates = lastNDates(days, anchorOverride);
     var rows = dates.map(function (d) {
@@ -552,39 +560,72 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     var totStars = rows.reduce(function (a, r) { return a + r.stars; }, 0);
 
     $('hist-kpis').innerHTML =
-      '<div class="kpi"><div class="lbl">' + days + '-Day Active Time</div><div class="val">' + fmtMin(totSec) + '</div></div>' +
+      '<div class="kpi"><div class="lbl">' + rangeLbl + ' Active Time</div><div class="val">' + fmtMin(totSec) + '</div></div>' +
       '<div class="kpi"><div class="lbl">Active Days</div><div class="val">' + activeDays + ' / ' + days + '</div></div>' +
       '<div class="kpi"><div class="lbl">Items Finished</div><div class="val">' + totItems + '</div></div>' +
       '<div class="kpi"><div class="lbl">Stars Earned</div><div class="val">⭐ ' + totStars + '</div></div>';
 
-    // Responsive inline SVG bar chart
-    var maxM = Math.max(10, Math.max.apply(null, rows.map(function (r) { return r.mins; })));
-    var W = Math.max(320, days === 7 ? 560 : 720), H = 150, padL = 32, padB = 26, padT = 12;
+    // Adaptive aggregation: Daily bars (7d, 30d), Weekly totals (60d, 90d, 180d), Monthly totals (1y)
+    var buckets = [], chartMode = '';
+    if (days <= 30) {
+      chartMode = 'Daily bars · active study minutes per day';
+      buckets = rows.map(function (r) {
+        return { lbl: r.date.slice(5), tip: r.date, sec: r.sec, mins: r.mins, items: r.items, stars: r.stars };
+      });
+    } else if (days <= 180) {
+      chartMode = 'Weekly totals · active study minutes per 7-day week';
+      for (var i = 0; i < rows.length; i += 7) {
+        var chunk = rows.slice(i, i + 7);
+        var wSec = 0, wItems = 0, wStars = 0;
+        chunk.forEach(function (c) { wSec += c.sec; wItems += c.items; wStars += c.stars; });
+        var first = chunk[0].date.slice(5), last = chunk[chunk.length - 1].date.slice(5);
+        buckets.push({ lbl: first, tip: chunk[0].date + ' to ' + chunk[chunk.length - 1].date, sec: wSec, mins: Math.round(wSec / 60), items: wItems, stars: wStars });
+      }
+    } else {
+      chartMode = 'Monthly totals · active study minutes per month';
+      var mMap = {}, mOrder = [];
+      rows.forEach(function (r) {
+        var ym = r.date.slice(0, 7);
+        if (!mMap[ym]) { mMap[ym] = { lbl: ym.slice(2), tip: ym, sec: 0, mins: 0, items: 0, stars: 0 }; mOrder.push(ym); }
+        mMap[ym].sec += r.sec; mMap[ym].items += r.items; mMap[ym].stars += r.stars;
+      });
+      buckets = mOrder.map(function (ym) { mMap[ym].mins = Math.round(mMap[ym].sec / 60); return mMap[ym]; });
+    }
+    $('hist-chart-note').textContent = chartMode;
+
+    var maxM = Math.max(10, Math.max.apply(null, buckets.map(function (b) { return b.mins; })));
+    var W = Math.max(320, buckets.length <= 14 ? 600 : 740), H = 155, padL = 36, padB = 28, padT = 12;
     var plotW = W - padL - 10, plotH = H - padT - padB;
-    var step = plotW / rows.length, bw = Math.max(6, Math.min(34, step * 0.65));
-    var bars = rows.map(function (r, idx) {
-      var bh = Math.round((r.mins / maxM) * plotH);
+    var step = plotW / Math.max(1, buckets.length), bw = Math.max(6, Math.min(36, step * 0.65));
+    var lblEvery = buckets.length <= 13 ? 1 : Math.ceil(buckets.length / 8);
+    var bars = buckets.map(function (b, idx) {
+      var bh = Math.round((b.mins / maxM) * plotH);
       var x = padL + idx * step + (step - bw) / 2;
       var y = padT + (plotH - bh);
-      var showLbl = days === 7 || idx % 5 === 0 || idx === rows.length - 1;
-      var lbl = r.date.slice(5);
-      return '<g><title>' + r.date + ': ' + fmtMin(r.sec) + ', ' + r.items + ' items, +' + r.stars + ' stars</title>' +
-        '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, bh) + '" rx="4" fill="' + (r.mins > 0 ? '#2f6fd1' : '#e2e8f0') + '"/>' +
-        (showLbl ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#5a6878">' + lbl + '</text>' : '') +
+      var showLbl = idx % lblEvery === 0 || idx === buckets.length - 1;
+      return '<g><title>' + b.tip + ': ' + fmtMin(b.sec) + ', ' + b.items + ' items, +' + b.stars + ' stars</title>' +
+        '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, bh) + '" rx="4" fill="' + (b.mins > 0 ? '#2f6fd1' : '#e2e8f0') + '"/>' +
+        (showLbl ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#5a6878">' + b.lbl + '</text>' : '') +
       '</g>';
     }).join('');
     $('hist-chart').innerHTML =
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:' + W + 'px;height:auto;display:block" role="img" aria-label="Daily active study minutes">' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:' + W + 'px;height:auto;display:block" role="img" aria-label="Study minutes history chart">' +
       '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - 10) + '" y2="' + (padT + plotH) + '" stroke="#cbd5e1"/>' +
       '<text x="' + (padL - 4) + '" y="' + (padT + 8) + '" text-anchor="end" font-size="10" fill="#5a6878">' + maxM + 'm</text>' +
       '<text x="' + (padL - 4) + '" y="' + (padT + plotH) + '" text-anchor="end" font-size="10" fill="#5a6878">0</text>' +
       bars + '</svg>';
 
-    // Reverse chronological table (most recent first), showing active days or last 7 days
-    var displayRows = rows.slice().reverse().filter(function (r, idx) { return days === 7 || r.sec > 0 || r.items > 0 || r.stars > 0 || idx < 7; });
-    $('hist-tbody').innerHTML = displayRows.map(function (r) {
-      return '<tr><td><b>' + r.date + '</b></td><td>' + fmtMin(r.sec) + '</td><td>' + (r.bySubj.length ? esc(r.bySubj.join(' · ')) : '—') + '</td><td>' + r.items + '</td><td>⭐ ' + r.stars + '</td></tr>';
-    }).join('');
+    // Reverse chronological table: all 7 days on 7d; active days only on 30d..1y so long ranges stay compact
+    var rev = rows.slice().reverse();
+    var displayRows = days === 7 ? rev : rev.filter(function (r) { return r.sec > 0 || r.items > 0 || r.stars > 0; });
+    $('hist-tbl-note').textContent = days === 7
+      ? 'Showing all 7 days.'
+      : (displayRows.length ? ('Showing ' + displayRows.length + ' active day' + (displayRows.length === 1 ? '' : 's') + ' in the last ' + days + ' days (inactive days omitted).') : ('No active days recorded in the last ' + days + ' days.'));
+    $('hist-tbody').innerHTML = displayRows.length
+      ? displayRows.map(function (r) {
+          return '<tr><td><b>' + r.date + '</b></td><td>' + fmtMin(r.sec) + '</td><td>' + (r.bySubj.length ? esc(r.bySubj.join(' · ')) : '—') + '</td><td>' + r.items + '</td><td>⭐ ' + r.stars + '</td></tr>';
+        }).join('')
+      : '<tr><td colspan="5" class="empty">No study activity recorded in this window.</td></tr>';
   }
 
   function renderOverall(st) {
@@ -763,8 +804,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     $('auth-status').textContent = '📱 Showing local device progress (read-only preview)';
     renderDashboard(map);
   };
-  $('btn-7d').onclick = function () { if (currentState) renderHistory(currentState, 7); };
-  $('btn-30d').onclick = function () { if (currentState) renderHistory(currentState, 30); };
+  document.querySelectorAll('#hist-seg button[data-days]').forEach(function (b) { b.onclick = function () { if (currentState) renderHistory(currentState, +b.dataset.days); }; });
 
   if (/^https?:$/.test(location.protocol)) {
     // Only auto-load Firebase if previously signed in on this origin
