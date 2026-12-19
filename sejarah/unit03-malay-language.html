@@ -192,7 +192,68 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 .anim{border:3px solid #c0392b;border-radius:16px;padding:12px;margin:14px 0;background:#fff}
 .anim .afr{display:none}.anim .afr.on{display:block}.anim svg{width:100%;max-width:720px;display:block;margin:6px auto}
 .acap{background:#f6f8fb;border-radius:10px;padding:8px 12px;margin-top:6px;min-height:58px}.acap .zh{font-size:17px}.acap b{background:#fff1a8}
-.actl{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap}.apos{font-weight:700;min-width:60px;text-align:center}</style></head>
+.actl{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap}.apos{font-weight:700;min-width:60px;text-align:center}
+figure.lvis{margin:14px 0;padding:14px;background:linear-gradient(180deg,#fffdf8 0%,#fff 100%);border:2px solid #e6d7f2;border-left:6px solid #c0392b;border-radius:16px;box-sizing:border-box;max-width:100%;overflow:hidden}
+figure.lvis *{box-sizing:border-box}
+.lvis .vcap{font-size:16px;font-weight:800;color:#c0392b;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.lvis .vcap .en{font-size:13px;font-weight:600;color:#666}
+.lvis .vstep{display:flex;gap:8px;align-items:flex-start;margin:6px 0 10px}
+.lvis .vn{flex:0 0 24px;height:24px;border-radius:50%;background:#c0392b;color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.lvis .vtx .zh{font-size:15px;font-weight:700;color:#222}.lvis .vtx .en{font-size:13px;color:#555}
+.lvis .vsvgw{background:#fff;border:1.5px solid #ece3f4;border-radius:12px;padding:8px;margin:8px 0;text-align:center}
+.lvis svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.lvis .vhspot{cursor:pointer;transition:transform .15s,opacity .15s,filter .15s}
+.lvis .vhspot:hover{filter:brightness(1.06)}
+.lvis .vhspot.on{filter:drop-shadow(0 0 5px rgba(107,45,139,.65));stroke-width:3}
+.lvis .vbtns,.lvis .vchips,.lvis .vtbtns{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.lvis .vbtn,.lvis .vchip,.lvis .vtbtn,.lvis .vstepb,.lvis .vmitem,.lvis .vebtn,.lvis .vrst{
+  font-family:inherit;cursor:pointer;border:2px solid #d7c7e6;background:#fff;color:#222;border-radius:11px;padding:7px 11px;min-height:42px;text-align:left;transition:all .15s;max-width:100%
+}
+.lvis .vbtn{display:inline-flex;gap:7px;align-items:center;flex:1 1 135px}
+.lvis .vbtn .vic{font-size:20px;line-height:1}.lvis .vbt .zh{display:block;font-size:14px}.lvis .vbt .en{display:block;font-size:11.5px;color:#555}
+.lvis .vchip{padding:6px 10px;min-height:38px;font-size:13.5px}.lvis .vchip .en{font-size:11.5px;color:#555}
+.lvis .vtbtn{padding:6px 11px;min-height:38px;font-weight:800;font-size:13.5px;text-align:center}
+.lvis .vbtn.on,.lvis .vchip.on,.lvis .vtbtn.on{background:#c0392b;color:#fff;border-color:#c0392b}
+.lvis .vbtn.on .en,.lvis .vchip.on .en{color:#f2e8fa}
+.lvis .vpanel{background:#faf6fd;border:1.5px solid #e3d4f0;border-radius:12px;padding:11px 13px;margin:8px 0}
+.lvis .vbadge{display:inline-block;background:#c0392b;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:5px}
+.lvis .vptitle .zh{font-size:16px;font-weight:800;color:#222}.lvis .vptitle .en{font-size:13px;color:#555;margin-bottom:5px}
+.lvis .vpbody .zh{font-size:15px;line-height:1.5;color:#222}.lvis .vpbody .en{font-size:13.5px;line-height:1.45;color:#4a4a4a;margin-top:3px}
+.lvis .vsub{margin-top:7px;padding-top:7px;border-top:1px dashed #d7c7e6;font-size:13.5px}
+.lvis .vkw{margin-top:8px;padding:6px 9px;background:#fff4d6;border-radius:8px;font-size:13px;color:#6c4600}
+.lvis .vtnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.lvis .vstepb{text-align:center;font-size:13.5px;font-weight:700;padding:7px 12px}
+.lvis .vtpos{font-size:13px;font-weight:700;color:#555}
+.lvis .vtbar{height:7px;background:#ece3f4;border-radius:99px;overflow:hidden;margin:6px 0}
+.lvis .vtbar i{display:block;height:100%;background:#c0392b;border-radius:99px;transition:width .2s}
+.lvis .vprog{margin-top:8px;font-size:13px;color:#555;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start}.lvis .vrst{margin-left:auto}
+.lvis .vprog.vdone{color:#1b6e3f;font-weight:700}
+.lvis .vrst{min-height:32px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.lvis .vmgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.lvis .vmcol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lvis .vmh{font-size:12.5px;font-weight:800;color:#c0392b;margin-bottom:2px}
+.lvis .vmitem{width:100%;padding:8px 9px}.lvis .vmitem .zh{display:block;font-size:13.5px}.lvis .vmitem .en{display:block;font-size:11.5px;color:#555}
+.lvis .vmitem.sel{border-color:#c0392b;background:#f2e7fb;box-shadow:0 0 0 2px rgba(107,45,139,.2)}
+.lvis .vmitem.ok{background:#e7f6ee;border-color:#2e8b57;color:#145230;cursor:default}
+.lvis .vmitem.ok .en{color:#1f6e43}
+.lvis .vmitem.try{background:#fff4d6;border-color:#e0a100}
+.lvis .vmfb{padding:9px 11px;border-radius:10px;background:#f5f0fa;font-size:13.5px;margin-top:6px}
+.lvis .vmfb.ok{background:#e7f6ee;color:#145230}.lvis .vmfb.hint{background:#fff4d6;color:#6c4600}
+.lvis .velist{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.lvis .verow{background:#fff;border:1.5px solid #e3d4f0;border-radius:11px;padding:9px 11px}
+.lvis .vesc .zh{font-size:14.5px;font-weight:700}.lvis .vesc .en{font-size:13px;color:#555;margin-top:2px}
+.lvis .veacts{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.lvis .vebtn{flex:1 1 120px;text-align:center;font-size:13.5px;font-weight:700;min-height:38px;padding:6px 10px}
+.lvis .vebtn.ok{background:#e7f6ee;border-color:#2e8b57;color:#145230}
+.lvis .vebtn.try{background:#fff4d6;border-color:#e0a100;color:#6c4600}
+.lvis .vefb{margin-top:7px;padding:7px 9px;border-radius:8px;background:#e7f6ee;font-size:13px;color:#145230}
+.lvis .vsrc{margin-top:8px;font-size:11.5px;color:#777}
+@media(max-width:440px){
+  figure.lvis{padding:11px}
+  .lvis .vmgrid{grid-template-columns:1fr}
+  .lvis .vbtn{flex:1 1 100%}
+}
+</style></head>
 <body><!--ks--><script>/*ks-core*/(function(){var S="sejarah",G={};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="../voice.js" data-dir="audio/unit03-malay-language/" defer></script>
 <header><div class="hi">👋 Keira，你好！今天也一起加油吧！ <span class="en">Hi Keira! Let's learn something new today!</span></div><p style="margin:8px 0 0"><a href="./" style="color:#fff;text-decoration:none;font-size:15px;opacity:.95">🏠 历史首页 History home</a> · <a href="../" style="color:#fff;text-decoration:none;font-size:15px;opacity:.95">🏡 学习中心 Hub</a></p><h1><span class="uic">🗣️</span>单元 3：马来语：国家遗产<small>Unit 3: The Malay language, our heritage <i>(Bahasa Melayu)</i></small></h1>
 <p>马来语从<mark>马六甲王朝</mark>传下来，曾是各地的<mark>通用语</mark>，今天是我国的<mark>国语和官方语言</mark>，也是<mark>团结</mark>各族的语言。<br><span class="en">Malay has come down from the <mark>Melaka sultanate</mark>, was once a <mark>lingua franca</mark> across the region, and today is our <mark>national and official language</mark> and a language that <mark>unites</mark> us.</span></p>
@@ -239,7 +300,35 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <marker id="ab33" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fdb"/></marker>
 <marker id="ag33" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/></marker>
 <marker id="ao33" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker>
-</defs><rect x="0" y="0" width="720" height="300" rx="14" fill="#ffffff"/><rect x="24.0" y="16" width="128.0" height="58" rx="14" fill="#d7c4e6"/><text x="88.0" y="40" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700" >1. 南方语门</text><text x="88.0" y="60" text-anchor="middle" font-size="10.5" fill="#1a6f8f" >Austric phylum</text><line x1="150.0" y1="45" x2="162.0" y2="45" stroke="#25303b" stroke-width="2" marker-end="url(#ak33)"/><rect x="160.0" y="16" width="128.0" height="58" rx="14" fill="#d7c4e6"/><text x="224.0" y="40" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700" >2. 南岛语系</text><text x="224.0" y="60" text-anchor="middle" font-size="10.5" fill="#1a6f8f" >Austronesian fam</text><line x1="286.0" y1="45" x2="298.0" y2="45" stroke="#25303b" stroke-width="2" marker-end="url(#ak33)"/><rect x="296.0" y="16" width="128.0" height="58" rx="14" fill="#d7c4e6"/><text x="360.0" y="40" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700" >3. 马六甲通用语</text><text x="360.0" y="60" text-anchor="middle" font-size="10.5" fill="#1a6f8f" >Melaka lingua fr</text><line x1="422.0" y1="45" x2="434.0" y2="45" stroke="#25303b" stroke-width="2" marker-end="url(#ak33)"/><rect x="432.0" y="16" width="128.0" height="58" rx="14" fill="#d7c4e6"/><text x="496.0" y="40" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700" >4. 吸收外来词</text><text x="496.0" y="60" text-anchor="middle" font-size="10.5" fill="#1a6f8f" >Borrowing words</text><line x1="558.0" y1="45" x2="570.0" y2="45" stroke="#25303b" stroke-width="2" marker-end="url(#ak33)"/><rect x="568.0" y="16" width="128.0" height="58" rx="14" fill="#8e44ad"/><text x="632.0" y="40" text-anchor="middle" font-size="14" fill="#fff" font-weight="700" >5. 国语与官方语言</text><text x="632.0" y="60" text-anchor="middle" font-size="10.5" fill="#fff" >National &amp; offic</text><text x="360.0" y="170" text-anchor="middle" font-size="70">🏛️</text><text x="360.0" y="228" text-anchor="middle" font-size="24" fill="#25303b" font-weight="700" >国语与官方语言</text><text x="360.0" y="254" text-anchor="middle" font-size="15" fill="#1a6f8f" >National &amp; official language</text></svg><div class="acap"><div class="zh">《1963/67 年国语法令》定马来语为<mark>官方语言</mark>。</div><div class="en">The National Language Act 1963/67 made Malay the <mark>official language</mark>.</div></div></div><div class="actl"><button class="btn alt ap">⬅ 上一步</button><span class="apos">1 / 5</span><button class="btn alt an">下一步 ➡</button><button class="btn alt aplay">▶ 播放 Play</button></div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">马来语属于哪一个语系？</div><div class="en">Which language family does Malay belong to?</div></div><div class="lopts"><button class="lo" data-k="0">南岛语系<span class="en">Austronesian</span></button><button class="lo" data-k="1">南方语门<span class="en">Austric phylum</span></button><button class="lo" data-k="2">印欧语系<span class="en">Indo-European</span></button><button class="lo" data-k="3">汉藏语系<span class="en">Sino-Tibetan</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.32：语系是南岛语系；南方语门是更大的“语门”。</div><div class="en">Textbook p.32: the family is Austronesian; Austric is the larger phylum.</div></div></div><div class="lsrc">S7 p.32</div></div>
+</defs><rect x="0" y="0" width="720" height="300" rx="14" fill="#ffffff"/><rect x="24.0" y="16" width="128.0" height="58" rx="14" fill="#d7c4e6"/><text x="88.0" y="40" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700" >1. 南方语门</text><text x="88.0" y="60" text-anchor="middle" font-size="10.5" fill="#1a6f8f" >Austric phylum</text><line x1="150.0" y1="45" x2="162.0" y2="45" stroke="#25303b" stroke-width="2" marker-end="url(#ak33)"/><rect x="160.0" y="16" width="128.0" height="58" rx="14" fill="#d7c4e6"/><text x="224.0" y="40" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700" >2. 南岛语系</text><text x="224.0" y="60" text-anchor="middle" font-size="10.5" fill="#1a6f8f" >Austronesian fam</text><line x1="286.0" y1="45" x2="298.0" y2="45" stroke="#25303b" stroke-width="2" marker-end="url(#ak33)"/><rect x="296.0" y="16" width="128.0" height="58" rx="14" fill="#d7c4e6"/><text x="360.0" y="40" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700" >3. 马六甲通用语</text><text x="360.0" y="60" text-anchor="middle" font-size="10.5" fill="#1a6f8f" >Melaka lingua fr</text><line x1="422.0" y1="45" x2="434.0" y2="45" stroke="#25303b" stroke-width="2" marker-end="url(#ak33)"/><rect x="432.0" y="16" width="128.0" height="58" rx="14" fill="#d7c4e6"/><text x="496.0" y="40" text-anchor="middle" font-size="14" fill="#25303b" font-weight="700" >4. 吸收外来词</text><text x="496.0" y="60" text-anchor="middle" font-size="10.5" fill="#1a6f8f" >Borrowing words</text><line x1="558.0" y1="45" x2="570.0" y2="45" stroke="#25303b" stroke-width="2" marker-end="url(#ak33)"/><rect x="568.0" y="16" width="128.0" height="58" rx="14" fill="#8e44ad"/><text x="632.0" y="40" text-anchor="middle" font-size="14" fill="#fff" font-weight="700" >5. 国语与官方语言</text><text x="632.0" y="60" text-anchor="middle" font-size="10.5" fill="#fff" >National &amp; offic</text><text x="360.0" y="170" text-anchor="middle" font-size="70">🏛️</text><text x="360.0" y="228" text-anchor="middle" font-size="24" fill="#25303b" font-weight="700" >国语与官方语言</text><text x="360.0" y="254" text-anchor="middle" font-size="15" fill="#1a6f8f" >National &amp; official language</text></svg><div class="acap"><div class="zh">《1963/67 年国语法令》定马来语为<mark>官方语言</mark>。</div><div class="en">The National Language Act 1963/67 made Malay the <mark>official language</mark>.</div></div></div><div class="actl"><button class="btn alt ap">⬅ 上一步</button><span class="apos">1 / 5</span><button class="btn alt an">下一步 ➡</button><button class="btn alt aplay">▶ 播放 Play</button></div></div><figure class="lvis" data-vis="u3_tree" data-kind="hotspot"><figcaption class="vcap"><b>🎛️ 动手玩一玩 · 马来语家谱与通用语传播</b><span class="en">Interactive · Malay Family Tree &amp; Lingua Franca</span></figcaption><div class="vstep"><span class="vn">1</span><div class="vtx"><div class="zh">点选图中的模块，看看马来语的起源和它传到了多远的地方。</div><div class="en">Tap each block to explore Malay&#x27;s family tree and how far it spread.</div></div></div><div class="vsvgw"><svg viewBox="0 0 380 175" role="img" aria-label="南岛语系与马来语通用语传播范围 Austronesian tree and Lingua Franca spread">
+<rect x="0" y="0" width="380" height="175" rx="10" fill="#f5fbff"/>
+<!-- Family tree left -->
+<g class="vhspot on" data-id="austro">
+  <rect x="14" y="16" width="150" height="36" rx="9" fill="#6b2d8b" stroke="#fff" stroke-width="2"/>
+  <text x="89" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">南岛语系</text>
+  <text x="89" y="45" text-anchor="middle" font-size="9" fill="#f2e4ff">Austronesian Family</text>
+</g>
+<line x1="89" y1="52" x2="89" y2="74" stroke="#6b2d8b" stroke-width="2"/>
+<g class="vhspot" data-id="malay">
+  <rect x="14" y="74" width="150" height="36" rx="9" fill="#d97706" stroke="#fff" stroke-width="2"/>
+  <text x="89" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">马来语（通用语）</text>
+  <text x="89" y="103" text-anchor="middle" font-size="9" fill="#fff6e0">Lingua Franca</text>
+</g>
+<line x1="164" y1="92" x2="210" y2="92" stroke="#1e7e5a" stroke-width="2.5" stroke-dasharray="4,3"/>
+<!-- Spread right -->
+<g class="vhspot" data-id="region">
+  <rect x="210" y="24" width="156" height="58" rx="10" fill="#1e7e5a" stroke="#fff" stroke-width="2"/>
+  <text x="288" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">马来群岛与东南亚</text>
+  <text x="288" y="60" text-anchor="middle" font-size="9.5" fill="#e2fff3">马、印、汶、新、泰南</text>
+  <text x="288" y="73" text-anchor="middle" font-size="8.5" fill="#d0f5e6">Malay Archipelago</text>
+</g>
+<g class="vhspot" data-id="far">
+  <rect x="210" y="98" width="156" height="58" rx="10" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+  <text x="288" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">远播世界</text>
+  <text x="288" y="134" text-anchor="middle" font-size="9.5" fill="#e6f0ff">南非、斯里兰卡、马达加斯加</text>
+  <text x="288" y="147" text-anchor="middle" font-size="8.5" fill="#d0e3ff">Global reach</text>
+</g>
+</svg></div><div class="vchips"><button type="button" class="vchip on" data-id="austro" aria-pressed="true"><span class="zh">南岛语系</span> <span class="en">Austronesian Language Family</span></button><button type="button" class="vchip" data-id="malay" aria-pressed="false"><span class="zh">通用语 Lingua Franca</span> <span class="en">Lingua Franca</span></button><button type="button" class="vchip" data-id="region" aria-pressed="false"><span class="zh">东南亚使用区</span> <span class="en">Southeast Asia</span></button><button type="button" class="vchip" data-id="far" aria-pressed="false"><span class="zh">远播海外</span> <span class="en">Far Across the Oceans</span></button></div><div class="vpanels"><div class="vpanel" data-id="austro"><div class="vbadge">马来语的家谱</div><div class="vptitle"><div class="zh">南岛语系</div><div class="en">Austronesian Language Family</div></div><div class="vpbody"><div class="zh">马来语属于<b>南岛语系</b>（Rumpun Austronesia），是世界上历史悠久且分布极广的语系之一。</div><div class="en">Malay belongs to the <b>Austronesian</b> language family (<i>Rumpun Austronesia</i>), one of the world&#x27;s oldest and widest language families.</div></div><div class="vkw">🔑 考试关键词 Exam keyword: <b>南岛语系 Austronesia</b></div></div><div class="vpanel" data-id="malay" hidden><div class="vbadge">马六甲港口的共同语言</div><div class="vptitle"><div class="zh">通用语 Lingua Franca</div><div class="en">Lingua Franca</div></div><div class="vpbody"><div class="zh">在马六甲王朝鼎盛时期，来自中国、印度、阿拉伯和欧洲的商人都用<b>马来语</b>沟通，使马来语成为本区域的<b>通用语</b>（Lingua Franca）。</div><div class="en">At Melaka&#x27;s peak, traders from China, India, Arabia and Europe all communicated in <b>Malay</b>, making it the region&#x27;s <b>Lingua Franca</b>.</div></div><div class="vkw">🔑 考试关键词 Exam keyword: <b>Lingua Franca 通用语</b></div></div><div class="vpanel" data-id="region" hidden><div class="vbadge">核心使用区域</div><div class="vptitle"><div class="zh">东南亚使用区</div><div class="en">Southeast Asia</div></div><div class="vpbody"><div class="zh">马来语广泛使用于<b>马来西亚、印尼、汶莱、新加坡、泰国南部、菲律宾南部及柬埔寨</b>等地。</div><div class="en">Malay is widely spoken in <b>Malaysia, Indonesia, Brunei, Singapore, southern Thailand, southern Philippines and Cambodia</b>.</div></div><div class="vkw">🔑 考试关键词 Exam keyword: <b>马、印、汶、新、泰南</b></div></div><div class="vpanel" data-id="far" hidden><div class="vbadge">海上贸易与迁徙</div><div class="vptitle"><div class="zh">远播海外</div><div class="en">Far Across the Oceans</div></div><div class="vpbody"><div class="zh">马来语甚至远播到<b>南非</b>（Cape Malay）、<b>斯里兰卡</b>、<b>马达加斯加</b>和<b>复活节岛</b>一带，见证了古代航海者的足迹。</div><div class="en">Malay even reached <b>South Africa</b>, <b>Sri Lanka</b>, <b>Madagascar</b> and <b>Easter Island</b>, showing how far ancient seafarers travelled.</div></div><div class="vkw">🔑 考试关键词 Exam keyword: <b>南非 · 斯里兰卡 · 马达加斯加</b></div></div></div><div class="vprog" data-total="4"><span>已探索 Explored: <b class="vcnt">1</b> / 4</span></div><div class="vsrc">📗 课本 S7 p.34–37</div></figure><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">马来语属于哪一个语系？</div><div class="en">Which language family does Malay belong to?</div></div><div class="lopts"><button class="lo" data-k="0">南岛语系<span class="en">Austronesian</span></button><button class="lo" data-k="1">南方语门<span class="en">Austric phylum</span></button><button class="lo" data-k="2">印欧语系<span class="en">Indo-European</span></button><button class="lo" data-k="3">汉藏语系<span class="en">Sino-Tibetan</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.32：语系是南岛语系；南方语门是更大的“语门”。</div><div class="en">Textbook p.32: the family is Austronesian; Austric is the larger phylum.</div></div></div><div class="lsrc">S7 p.32</div></div>
 <div class="chunk"><div class="cnum">步骤 2 <span class="en">Step 2</span></div><h4>为什么要保留马来语？ <span class="en">Why keep Malay?</span></h4><div class="cbody"><div class="zh">马来语是<mark>国家遗产</mark>，反映民族的<mark>悠久历史</mark>。语言、习俗和生活方式让我们看见一个国家的<mark>文明</mark>；保留遗产是为了<mark>文化传承</mark>。</div><div class="en">Malay is a <mark>national heritage</mark> reflecting a people&#x27;s <mark>long history</mark>. Languages, customs and ways of life show a country&#x27;s <mark>civilisation</mark>; we keep heritage to <mark>pass culture on</mark>.</div></div><div class="tryit"><b>🏠 自己试试</b> <span class="en">Try it yourself</span><div class="zh">试着朗读一段马来诗歌（syair 或 pantun），注意语调。</div><div class="en">Try reading a Malay poem (syair or pantun) aloud with the right rhythm.</div></div><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">保留国家遗产的目的是什么？</div><div class="en">Why do we keep national heritage?</div></div><div class="lopts"><button class="lo" data-k="0">为了赚钱<span class="en">to make money</span></button><button class="lo" data-k="1">文化的传承<span class="en">to pass culture on</span></button><button class="lo" data-k="2">为了比赛<span class="en">to win contests</span></button><button class="lo" data-k="3">为了好玩<span class="en">just for fun</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.33。</div><div class="en">Textbook p.33.</div></div></div><div class="lsrc">S7 p.33</div></div>
 <div class="big"><b>⭐ 大道理</b> <span class="en">Big idea</span><div class="zh">马来语来自南方语门和南岛语系，是我们引以为荣的国家遗产。</div><div class="en">Malay comes from the Austric phylum and Austronesian family, and is a heritage we are proud of.</div></div>
 <div class="xb" data-i="0" data-kw="[[&quot;南方语门&quot;, &quot;Austric&quot;], [&quot;南岛语系&quot;, &quot;Austronesian&quot;], [&quot;开放&quot;, &quot;open&quot;], [&quot;遗产&quot;, &quot;heritage&quot;], [&quot;传承&quot;, &quot;pass on&quot;]]"><div class="bt">🗣️ 用自己的话说一说 <span class="en">Explain it back</span></div><div class="zh">马来语来自哪里？为什么是国家遗产？</div><div class="en">Where does Malay come from, and why is it a heritage?</div><div class="xbw"><textarea class="xbt" placeholder="用你自己的话写（或按 🎤 说出来）。 Write it in your own words (or tap 🎤 and say it)."></textarea><div class="xbb"><button class="btn alt xbmic" hidden>🎤 说出来 Say it</button><button class="btn xbgo">✅ 对照参考答案 Compare</button></div><div class="xbr" hidden><div class="xbm"><b class="kwl">⭐ 参考答案 Model answer</b><div class="zh">马来语源自<mark>南方语门</mark>，属于<mark>南岛语系</mark>，以<mark>开放</mark>的本质发展。它反映民族的<mark>悠久历史</mark>，保留它是为了<mark>文化传承</mark>。</div><div class="en">Malay comes from the <mark>Austric phylum</mark>, belongs to the <mark>Austronesian family</mark>, and grows by being <mark>open</mark>. It reflects a <mark>long history</mark>; we keep it to <mark>pass culture on</mark>.</div></div><div class="xbk"><div class="xbkh">🔑 你用到了哪些关键词？（自动打勾，你也可以自己改） <span class="en">Which keywords did you use? (ticked automatically – you can change them)</span></div><label class="xbkw"><input type="checkbox" data-k="0"> <b>南方语门</b> <span class="en">Austric</span></label><label class="xbkw"><input type="checkbox" data-k="1"> <b>南岛语系</b> <span class="en">Austronesian</span></label><label class="xbkw"><input type="checkbox" data-k="2"> <b>开放</b> <span class="en">open</span></label><label class="xbkw"><input type="checkbox" data-k="3"> <b>遗产</b> <span class="en">heritage</span></label><label class="xbkw"><input type="checkbox" data-k="4"> <b>传承</b> <span class="en">pass on</span></label><div class="xbs"></div></div></div></div></div>
@@ -253,14 +342,14 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 <div class="readrow"><button class="ld" data-l="1">☐ 我学会了这一课 I've learned this lesson</button></div></section>
 <section class="lsec" id="l3"><h3><span class="sic">🔤</span><span class="zh">第 3 课 · 读音相近的词汇（外来词）</span><span class="en">Lesson 3 · Borrowed words</span></h3>
 <div class="hook"><div class="bt">🤔 你有没有想过…… <span class="en">Have you ever wondered…</span></div><div class="zh">“kemeja”（衬衫）和“jendela”（窗）这两个马来词是从哪里来的？</div><div class="en">Where do the Malay words &quot;kemeja&quot; (shirt) and &quot;jendela&quot; (window) come from?</div><button class="btn alt lrv">💡 看看答案 Reveal</button><div class="lans" hidden><div class="zh">来自<mark>葡萄牙语</mark>的 camisa 和 janela！马来语吸收了很多<mark>外来词</mark>。</div><div class="en">From the <mark>Portuguese</mark> camisa and janela! Malay has borrowed many words.</div></div></div>
-<div class="chunk"><div class="cnum">步骤 1 <span class="en">Step 1</span></div><h4>七种语言的礼物 <span class="en">Gifts from seven languages</span></h4><div class="cbody"><div class="zh">外来影响<mark>丰富了马来语的词汇</mark>：<mark>梵语</mark>（negara、raja）、<mark>阿拉伯语</mark>（solat、akal）、<mark>葡萄牙语</mark>（kemeja、jendela）、<mark>荷兰语</mark>（laci、balkoni）、<mark>英语</mark>（klinik、doktor）、<mark>华语</mark>（cawan、laici）、<mark>淡米尔语</mark>（kapal、ayah）。</div><div class="en">Outside influences <mark>enriched Malay&#x27;s vocabulary</mark>: <mark>Sanskrit</mark> (negara, raja), <mark>Arabic</mark> (solat, akal), <mark>Portuguese</mark> (kemeja, jendela), <mark>Dutch</mark> (laci, balkoni), <mark>English</mark> (klinik, doktor), <mark>Chinese</mark> (cawan, laici), <mark>Tamil</mark> (kapal, ayah).</div></div><div class="analog"><b>🔁 打个比方</b> <span class="en">Think of it like this</span><div class="zh">就像一个大书包，每次旅行都装进一些新的宝贝。</div><div class="en">Like a big schoolbag that collects new treasures on every trip.</div></div><div class="misc"><b>🚫 别误会！</b> <span class="en">Don't be fooled!</span><div class="mw">❌ <span class="zh">借用外来词会让马来语变得不纯，所以不好。</span><span class="en">Borrowing words spoils Malay, so it is bad.</span></div><div class="mr">✅ <span class="zh">课本说外来影响<mark>丰富了</mark>马来语的词汇，这是马来语<mark>开放性</mark>的表现。</span><span class="en">The textbook says outside influences <mark>enriched</mark> Malay; it shows how <mark>open</mark> the language is.</span></div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">“laici”（荔枝）这个词来自哪一种语言？</div><div class="en">Which language does &quot;laici&quot; (lychee) come from?</div></div><div class="lopts"><button class="lo" data-k="0">华语<span class="en">Chinese</span></button><button class="lo" data-k="1">梵语<span class="en">Sanskrit</span></button><button class="lo" data-k="2">荷兰语<span class="en">Dutch</span></button><button class="lo" data-k="3">阿拉伯语<span class="en">Arabic</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.36：cawan 和 laici 来自华语。</div><div class="en">Textbook p.36: cawan and laici are from Chinese.</div></div></div><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">“kapal”（船）来自哪一种语言？</div><div class="en">Which language does &quot;kapal&quot; (ship) come from?</div></div><div class="lopts"><button class="lo" data-k="0">英语<span class="en">English</span></button><button class="lo" data-k="1">淡米尔语<span class="en">Tamil</span></button><button class="lo" data-k="2">葡萄牙语<span class="en">Portuguese</span></button><button class="lo" data-k="3">华语<span class="en">Chinese</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.36：kappal → kapal，来自淡米尔语。</div><div class="en">Textbook p.36: kappal → kapal, from Tamil.</div></div></div><div class="lsrc">S7 p.36</div></div>
+<div class="chunk"><div class="cnum">步骤 1 <span class="en">Step 1</span></div><h4>七种语言的礼物 <span class="en">Gifts from seven languages</span></h4><div class="cbody"><div class="zh">外来影响<mark>丰富了马来语的词汇</mark>：<mark>梵语</mark>（negara、raja）、<mark>阿拉伯语</mark>（solat、akal）、<mark>葡萄牙语</mark>（kemeja、jendela）、<mark>荷兰语</mark>（laci、balkoni）、<mark>英语</mark>（klinik、doktor）、<mark>华语</mark>（cawan、laici）、<mark>淡米尔语</mark>（kapal、ayah）。</div><div class="en">Outside influences <mark>enriched Malay&#x27;s vocabulary</mark>: <mark>Sanskrit</mark> (negara, raja), <mark>Arabic</mark> (solat, akal), <mark>Portuguese</mark> (kemeja, jendela), <mark>Dutch</mark> (laci, balkoni), <mark>English</mark> (klinik, doktor), <mark>Chinese</mark> (cawan, laici), <mark>Tamil</mark> (kapal, ayah).</div></div><div class="analog"><b>🔁 打个比方</b> <span class="en">Think of it like this</span><div class="zh">就像一个大书包，每次旅行都装进一些新的宝贝。</div><div class="en">Like a big schoolbag that collects new treasures on every trip.</div></div><figure class="lvis" data-vis="u3_loans" data-kind="match"><figcaption class="vcap"><b>🎛️ 动手玩一玩 · 外来词配对挑战</b><span class="en">Interactive · Loanword Matcher</span></figcaption><div class="vstep"><span class="vn">1</span><div class="vtx"><div class="zh">马来语吸收了多种语言的词汇！先点左边的来源语言，再点右边对应的马来词。</div><div class="en">Malay borrowed words from many languages! Tap a source language on the left, then its BM words on the right.</div></div></div><div class="vmgrid"><div class="vmcol"><div class="vmh">① 先选左边 Pick left</div><button type="button" class="vmitem vml" data-id="san" data-hz="想想古印度带来的词汇：bahasa、raja！" data-he="Think of early Indian words: bahasa, raja!" aria-pressed="false"><b class="zh">梵语 Sanskrit</b><span class="en">Ancient India</span></button><button type="button" class="vmitem vml" data-id="arb" data-hz="想想伊斯兰教带来的词汇：ilmu、dunia！" data-he="Think of words from Islam: ilmu, dunia!" aria-pressed="false"><b class="zh">阿拉伯语 Arabic</b><span class="en">Islamic trade</span></button><button type="button" class="vmitem vml" data-id="chn" data-hz="想想日常食物和器皿：mi（面）、cawan（茶碗）！" data-he="Think of food &amp; tableware: mi, cawan!" aria-pressed="false"><b class="zh">汉语 Chinese</b><span class="en">Chinese traders</span></button><button type="button" class="vmitem vml" data-id="tam" data-hz="想想商店与船只：kedai、kapal！" data-he="Think of shop &amp; ship: kedai, kapal!" aria-pressed="false"><b class="zh">淡米尔语 Tamil</b><span class="en">South India</span></button><button type="button" class="vmitem vml" data-id="por" data-hz="想想日常用品：meja（桌子）、kereta（车）！" data-he="Think of everyday items: meja, kereta!" aria-pressed="false"><b class="zh">葡萄牙语 Portuguese</b><span class="en">1511 Melaka</span></button><button type="button" class="vmitem vml" data-id="eng" data-hz="想想现代科技与交通词：bas、komputer！" data-he="Think of modern words: bas, komputer!" aria-pressed="false"><b class="zh">英语 English</b><span class="en">British era</span></button></div><div class="vmcol"><div class="vmh">② 再选右边 Match right</div><button type="button" class="vmitem vmr" data-id="arb" aria-pressed="false"><b class="zh">ilmu（知识）、dunia（世界）</b><span class="en">ilmu, dunia, daulat</span></button><button type="button" class="vmitem vmr" data-id="san" aria-pressed="false"><b class="zh">bahasa（语言）、raja（君主）</b><span class="en">bahasa, raja, bumi</span></button><button type="button" class="vmitem vmr" data-id="eng" aria-pressed="false"><b class="zh">bas（巴士）、komputer（电脑）</b><span class="en">bas, komputer, sains</span></button><button type="button" class="vmitem vmr" data-id="por" aria-pressed="false"><b class="zh">meja（桌子）、kereta（车）</b><span class="en">meja, kereta, bendera</span></button><button type="button" class="vmitem vmr" data-id="tam" aria-pressed="false"><b class="zh">kapal（船）、kedai（商店）</b><span class="en">kapal, kedai, roti</span></button><button type="button" class="vmitem vmr" data-id="chn" aria-pressed="false"><b class="zh">mi（面）、cawan（茶碗）</b><span class="en">mi, cawan, tauhu</span></button></div></div><div class="vmfb" aria-live="polite"><div class="zh">点左边一项，再点右边配对！（答错不扣分，随时再试）</div><div class="en">Tap one item on the left, then its match on the right! (Zero penalty — try freely!)</div></div><div class="vprog" data-total="6"><span>已配对 Matched: <b class="vcnt">0</b> / 6</span> <button type="button" class="vrst">🔄 重玩 Reset</button></div><div class="vsrc">📗 课本 S7 p.38–39</div></figure><div class="misc"><b>🚫 别误会！</b> <span class="en">Don't be fooled!</span><div class="mw">❌ <span class="zh">借用外来词会让马来语变得不纯，所以不好。</span><span class="en">Borrowing words spoils Malay, so it is bad.</span></div><div class="mr">✅ <span class="zh">课本说外来影响<mark>丰富了</mark>马来语的词汇，这是马来语<mark>开放性</mark>的表现。</span><span class="en">The textbook says outside influences <mark>enriched</mark> Malay; it shows how <mark>open</mark> the language is.</span></div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">“laici”（荔枝）这个词来自哪一种语言？</div><div class="en">Which language does &quot;laici&quot; (lychee) come from?</div></div><div class="lopts"><button class="lo" data-k="0">华语<span class="en">Chinese</span></button><button class="lo" data-k="1">梵语<span class="en">Sanskrit</span></button><button class="lo" data-k="2">荷兰语<span class="en">Dutch</span></button><button class="lo" data-k="3">阿拉伯语<span class="en">Arabic</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.36：cawan 和 laici 来自华语。</div><div class="en">Textbook p.36: cawan and laici are from Chinese.</div></div></div><div class="lq" data-a="1"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">“kapal”（船）来自哪一种语言？</div><div class="en">Which language does &quot;kapal&quot; (ship) come from?</div></div><div class="lopts"><button class="lo" data-k="0">英语<span class="en">English</span></button><button class="lo" data-k="1">淡米尔语<span class="en">Tamil</span></button><button class="lo" data-k="2">葡萄牙语<span class="en">Portuguese</span></button><button class="lo" data-k="3">华语<span class="en">Chinese</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.36：kappal → kapal，来自淡米尔语。</div><div class="en">Textbook p.36: kappal → kapal, from Tamil.</div></div></div><div class="lsrc">S7 p.36</div></div>
 <div class="chunk"><div class="cnum">步骤 2 <span class="en">Step 2</span></div><h4>母语也要好好维护 <span class="en">Look after your mother tongue too</span></h4><div class="cbody"><div class="zh">马来语在马六甲王朝时<mark>非常盛行</mark>，并传到世界各地。我们也要<mark>维护自己的母语</mark>，例如华语，同时学好马来语。</div><div class="en">Malay <mark>flourished</mark> in the Melaka sultanate and spread worldwide. We should also <mark>look after our own mother tongue</mark>, such as Chinese, while learning Malay well.</div></div><div class="tryit"><b>🏠 自己试试</b> <span class="en">Try it yourself</span><div class="zh">找一找：你家里有哪些东西的马来名称来自其他语言？（提示：cawan、laci）</div><div class="en">Find things at home whose Malay names come from other languages (hint: cawan, laci).</div></div><div class="lq" data-a="2"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">“jendela”来自哪一个外语词？</div><div class="en">Which foreign word gave us &quot;jendela&quot;?</div></div><div class="lopts"><button class="lo" data-k="0">nagara（梵语）<span class="en">nagara (Sanskrit)</span></button><button class="lo" data-k="1">laatje（荷兰语）<span class="en">laatje (Dutch)</span></button><button class="lo" data-k="2">janela（葡萄牙语）<span class="en">janela (Portuguese)</span></button><button class="lo" data-k="3">kappal（淡米尔语）<span class="en">kappal (Tamil)</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.36。</div><div class="en">Textbook p.36.</div></div></div><div class="lsrc">S7 p.36</div></div>
 <div class="big"><b>⭐ 大道理</b> <span class="en">Big idea</span><div class="zh">马来语开放地吸收外来词，变得更丰富。</div><div class="en">Malay grew richer by openly borrowing words.</div></div>
 <div class="xb" data-i="2" data-kw="[[&quot;梵语&quot;, &quot;Sanskrit&quot;], [&quot;阿拉伯语&quot;, &quot;Arabic&quot;], [&quot;葡萄牙语&quot;, &quot;Portuguese&quot;], [&quot;华语&quot;, &quot;Chinese&quot;], [&quot;丰富&quot;, &quot;enriched&quot;]]"><div class="bt">🗣️ 用自己的话说一说 <span class="en">Explain it back</span></div><div class="zh">马来语的外来词来自哪些语言？举例。</div><div class="en">Which languages gave Malay borrowed words? Give examples.</div><div class="xbw"><textarea class="xbt" placeholder="用你自己的话写（或按 🎤 说出来）。 Write it in your own words (or tap 🎤 and say it)."></textarea><div class="xbb"><button class="btn alt xbmic" hidden>🎤 说出来 Say it</button><button class="btn xbgo">✅ 对照参考答案 Compare</button></div><div class="xbr" hidden><div class="xbm"><b class="kwl">⭐ 参考答案 Model answer</b><div class="zh"><mark>梵语</mark>（negara）、<mark>阿拉伯语</mark>（solat）、<mark>葡萄牙语</mark>（kemeja）、<mark>荷兰语</mark>（laci）、<mark>英语</mark>（doktor）、<mark>华语</mark>（cawan）、<mark>淡米尔语</mark>（kapal）。外来影响<mark>丰富</mark>了马来语。</div><div class="en"><mark>Sanskrit</mark> (negara), <mark>Arabic</mark> (solat), <mark>Portuguese</mark> (kemeja), <mark>Dutch</mark> (laci), <mark>English</mark> (doktor), <mark>Chinese</mark> (cawan), <mark>Tamil</mark> (kapal). These <mark>enriched</mark> Malay.</div></div><div class="xbk"><div class="xbkh">🔑 你用到了哪些关键词？（自动打勾，你也可以自己改） <span class="en">Which keywords did you use? (ticked automatically – you can change them)</span></div><label class="xbkw"><input type="checkbox" data-k="0"> <b>梵语</b> <span class="en">Sanskrit</span></label><label class="xbkw"><input type="checkbox" data-k="1"> <b>阿拉伯语</b> <span class="en">Arabic</span></label><label class="xbkw"><input type="checkbox" data-k="2"> <b>葡萄牙语</b> <span class="en">Portuguese</span></label><label class="xbkw"><input type="checkbox" data-k="3"> <b>华语</b> <span class="en">Chinese</span></label><label class="xbkw"><input type="checkbox" data-k="4"> <b>丰富</b> <span class="en">enriched</span></label><div class="xbs"></div></div></div></div></div>
 <div class="readrow"><button class="ld" data-l="2">☐ 我学会了这一课 I've learned this lesson</button></div></section>
 <section class="lsec" id="l4"><h3><span class="sic">🏛️</span><span class="zh">第 4 课 · 马来语的功用</span><span class="en">Lesson 4 · What Malay is used for</span></h3>
 <div class="hook"><div class="bt">🤔 你有没有想过…… <span class="en">Have you ever wondered…</span></div><div class="zh">你去邮局、法庭、银行或学校，常常听到或看到哪一种语言？</div><div class="en">At the post office, court, bank or school, which language do you usually hear or see?</div><button class="btn alt lrv">💡 看看答案 Reveal</button><div class="lans" hidden><div class="zh"><mark>马来语</mark>！它有<mark>八个功用</mark>，从过去用到现在。</div><div class="en"><mark>Malay</mark>! It has <mark>eight roles</mark>, from the past to today.</div></div></div>
-<div class="chunk"><div class="cnum">步骤 1 <span class="en">Step 1</span></div><h4>过去和现在 <span class="en">Past and present</span></h4><div class="cbody"><div class="zh"><mark>教育</mark>：过去学者在皇宫教统治者 → 现在学校和大学的<mark>教学媒介语</mark>。<mark>行政</mark>：马六甲王朝 → 政府<mark>官方语言</mark>。<mark>法律</mark>：《<mark>马六甲法典</mark>》→ 国家法律制度的<mark>主要语言</mark>。<mark>商业</mark>：贸易<mark>通用语</mark> → 商业<mark>主要用语</mark>。<mark>沟通</mark>：<mark>外交语言</mark>（吉兰丹苏丹写信给莱特威廉达夫）→ 社会与区域的沟通语言。</div><div class="en"><mark>Education</mark>: scholars taught rulers at the palace → now the <mark>teaching language</mark> of schools and universities. <mark>Administration</mark>: Melaka → the government&#x27;s <mark>official language</mark>. <mark>Law</mark>: the <mark>Hukum Kanun Melaka</mark> → <mark>main language</mark> of the legal system. <mark>Business</mark>: trade <mark>lingua franca</mark> → <mark>main business language</mark>. <mark>Communication</mark>: <mark>diplomacy</mark> (the Sultan of Kelantan&#x27;s letter to Wright William Duff) → links society and region.</div></div><div class="lq" data-a="3"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">过去，哪一部用马来文写的法典是行政与管理的法律指南？</div><div class="en">Which law code, written in Malay, guided government in the past?</div></div><div class="lopts"><button class="lo" data-k="0">《马来纪年》<span class="en">Sulalatus Salatin</span></button><button class="lo" data-k="1">联邦宪法<span class="en">the Federal Constitution</span></button><button class="lo" data-k="2">《国语法令》<span class="en">the National Language Act</span></button><button class="lo" data-k="3">《马六甲法典》<span class="en">Hukum Kanun Melaka</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.38。</div><div class="en">Textbook p.38.</div></div></div><div class="lsrc">S7 p.38–39</div></div>
+<div class="chunk"><div class="cnum">步骤 1 <span class="en">Step 1</span></div><h4>过去和现在 <span class="en">Past and present</span></h4><div class="cbody"><div class="zh"><mark>教育</mark>：过去学者在皇宫教统治者 → 现在学校和大学的<mark>教学媒介语</mark>。<mark>行政</mark>：马六甲王朝 → 政府<mark>官方语言</mark>。<mark>法律</mark>：《<mark>马六甲法典</mark>》→ 国家法律制度的<mark>主要语言</mark>。<mark>商业</mark>：贸易<mark>通用语</mark> → 商业<mark>主要用语</mark>。<mark>沟通</mark>：<mark>外交语言</mark>（吉兰丹苏丹写信给莱特威廉达夫）→ 社会与区域的沟通语言。</div><div class="en"><mark>Education</mark>: scholars taught rulers at the palace → now the <mark>teaching language</mark> of schools and universities. <mark>Administration</mark>: Melaka → the government&#x27;s <mark>official language</mark>. <mark>Law</mark>: the <mark>Hukum Kanun Melaka</mark> → <mark>main language</mark> of the legal system. <mark>Business</mark>: trade <mark>lingua franca</mark> → <mark>main business language</mark>. <mark>Communication</mark>: <mark>diplomacy</mark> (the Sultan of Kelantan&#x27;s letter to Wright William Duff) → links society and region.</div></div><figure class="lvis" data-vis="u3_uses" data-kind="tabs"><figcaption class="vcap"><b>🎛️ 动手玩一玩 · 马来语：过去与现在</b><span class="en">Interactive · Malay Language: Past vs Present</span></figcaption><div class="vstep"><span class="vn">1</span><div class="vtx"><div class="zh">切换卡片，比较马来语在古代和今天的功用。</div><div class="en">Switch cards to compare how Malay was used in the past and today.</div></div></div><div class="vbtns"><button type="button" class="vbtn on" data-id="past" aria-pressed="true"><span class="vic">⛵</span><span class="vbt"><b class="zh">古代的功用</b><span class="en">Uses in the Past</span></span></button><button type="button" class="vbtn" data-id="now" aria-pressed="false"><span class="vic">🇲🇾</span><span class="vbt"><b class="zh">今天的功用</b><span class="en">Uses Today</span></span></button><button type="button" class="vbtn" data-id="mother" aria-pressed="false"><span class="vic">💬</span><span class="vbt"><b class="zh">也要爱护母语</b><span class="en">Respecting Mother Tongues</span></span></button></div><div class="vpanels"><div class="vpanel" data-id="past"><div class="vbadge">马六甲王朝时期</div><div class="vptitle"><div class="zh">古代的功用</div><div class="en">Uses in the Past</div></div><div class="vpbody"><div class="zh">古代马来语是：① <b>国际贸易通用语</b>（Lingua Franca）、② <b>行政与外交语言</b>（致外国君主书信）、③ <b>宗教与文学语言</b>（爪夷文典籍）。</div><div class="en">In the past Malay was: ① <b>trade Lingua Franca</b>, ② <b>administration &amp; diplomacy language</b>, and ③ <b>religion &amp; literature language</b>.</div></div><div class="vkw">🔑 关键词 Keyword: <b>贸易 · 行政 · 外交 · 宗教文学</b></div></div><div class="vpanel" data-id="now" hidden><div class="vbadge">马来西亚现代社会</div><div class="vptitle"><div class="zh">今天的功用</div><div class="en">Uses Today</div></div><div class="vpbody"><div class="zh">今天马来语是马来西亚的：<b>国语</b>（Bahasa Kebangsaan）、<b>官方语言</b>（Bahasa Rasmi）、<b>团结语言</b>（Bahasa Perpaduan）、<b>教育与知识语言</b>。</div><div class="en">Today Malay is Malaysia&#x27;s <b>National Language</b>, <b>Official Language</b>, <b>Language of Unity</b>, and <b>Language of Education &amp; Knowledge</b>.</div></div><div class="vkw">🔑 关键词 Keyword: <b>国语 · 官方语言 · 团结语言</b></div></div><div class="vpanel" data-id="mother" hidden><div class="vbadge">多元和谐</div><div class="vptitle"><div class="zh">也要爱护母语</div><div class="en">Respecting Mother Tongues</div></div><div class="vpbody"><div class="zh">在学好马来语（国语）的同时，各族人民也受宪法保障，可以自由学习和使用自己的<b>母语</b>（如华语、淡米尔语等）。</div><div class="en">While mastering Malay as our national language, every community is also free to learn and preserve its own <b>mother tongue</b>.</div></div><div class="vkw">🔑 关键词 Keyword: <b>尊崇国语 · 爱护母语</b></div></div></div><div class="vprog" data-total="3"><span>已探索 Explored: <b class="vcnt">1</b> / 3</span></div><div class="vsrc">📗 课本 S7 p.40–41</div></figure><div class="lq" data-a="3"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">过去，哪一部用马来文写的法典是行政与管理的法律指南？</div><div class="en">Which law code, written in Malay, guided government in the past?</div></div><div class="lopts"><button class="lo" data-k="0">《马来纪年》<span class="en">Sulalatus Salatin</span></button><button class="lo" data-k="1">联邦宪法<span class="en">the Federal Constitution</span></button><button class="lo" data-k="2">《国语法令》<span class="en">the National Language Act</span></button><button class="lo" data-k="3">《马六甲法典》<span class="en">Hukum Kanun Melaka</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.38。</div><div class="en">Textbook p.38.</div></div></div><div class="lsrc">S7 p.38–39</div></div>
 <div class="chunk"><div class="cnum">步骤 2 <span class="en">Step 2</span></div><h4>官方语言和团结语言 <span class="en">Official language and unity language</span></h4><div class="cbody"><div class="zh">马来语是<mark>官方语言</mark>，地位明定于《<mark>1963/67 年国语法令</mark>》，但人民日常可<mark>自由使用其他语言</mark>。马来语也是<mark>团结语言</mark>：<mark>简单易懂</mark>；<mark>国语周、诗歌朗诵、马来诗歌对唱和演讲</mark>让各族学生一起参与。</div><div class="en">Malay is the <mark>official language</mark>, set out in the <mark>National Language Act 1963/67</mark>, though people may <mark>freely use other languages</mark> daily. It is also a <mark>unity language</mark>: <mark>easy to learn</mark>, with <mark>National Language Week, poetry recitals, pantun duets and speeches</mark> bringing pupils of all races together.</div></div><div class="misc"><b>🚫 别误会！</b> <span class="en">Don't be fooled!</span><div class="mw">❌ <span class="zh">马来语是官方语言，所以不可以在日常生活中说华语。</span><span class="en">Malay is official, so we can&#x27;t speak Chinese in daily life.</span></div><div class="mr">✅ <span class="zh">人民在日常生活中<mark>可以自由使用其他语言</mark>。</span><span class="en">People are <mark>free to use other languages</mark> in daily life.</span></div></div><div class="lq" data-a="0"><div class="lqq">❓ 想一想 · Check</div><div class="lqt"><div class="zh">马来语作为官方语言的地位明定于哪一份法令？</div><div class="en">Which act sets Malay as the official language?</div></div><div class="lopts"><button class="lo" data-k="0">《1963/67 年国语法令》<span class="en">National Language Act 1963/67</span></button><button class="lo" data-k="1">《马六甲海事法典》<span class="en">Maritime Laws of Melaka</span></button><button class="lo" data-k="2">《马来纪年》<span class="en">Sulalatus Salatin</span></button><button class="lo" data-k="3">《霹雳 99 法典》<span class="en">Perak 99 Laws</span></button></div><div class="lfb" hidden><div class="lres"></div><div class="zh">课本 p.40。</div><div class="en">Textbook p.40.</div></div></div><div class="lq why"><div class="lqq">🧠 为什么？ · Why?</div><div class="lqt"><div class="zh">为什么马来语能团结各族？</div><div class="en">Why can Malay unite all races?</div></div><button class="btn alt lrv">👆 先想一想，再点我看答案 Think, then tap to reveal</button><div class="lans" hidden><div class="zh">因为它<mark>简单易懂</mark>，是大家<mark>共同的沟通语言</mark>；一起参加国语周、诗歌朗诵等活动，增进了解。</div><div class="en">Because it is <mark>easy to learn</mark> and a <mark>shared language</mark>; joining activities like National Language Week builds understanding.</div></div></div><div class="lsrc">S7 p.40</div></div>
 <div class="big"><b>⭐ 大道理</b> <span class="en">Big idea</span><div class="zh">马来语的功用广泛、与时并进，是我们必须维护的国家遗产。</div><div class="en">Malay has many roles, keeps up with the times, and is a heritage we must protect.</div></div>
 <div class="xb" data-i="3" data-kw="[[&quot;官方&quot;, &quot;official&quot;], [&quot;教育&quot;, &quot;education&quot;], [&quot;法律&quot;, &quot;law&quot;], [&quot;团结&quot;, &quot;unity&quot;], [&quot;1963/67&quot;, &quot;1963/67&quot;]]"><div class="bt">🗣️ 用自己的话说一说 <span class="en">Explain it back</span></div><div class="zh">马来语有哪些功用？举两个“过去和现在”的例子。</div><div class="en">What are Malay&#x27;s roles? Give two past-and-present examples.</div><div class="xbw"><textarea class="xbt" placeholder="用你自己的话写（或按 🎤 说出来）。 Write it in your own words (or tap 🎤 and say it)."></textarea><div class="xbb"><button class="btn alt xbmic" hidden>🎤 说出来 Say it</button><button class="btn xbgo">✅ 对照参考答案 Compare</button></div><div class="xbr" hidden><div class="xbm"><b class="kwl">⭐ 参考答案 Model answer</b><div class="zh">八个功用：官方、团结、教育、行政、法律、商业、沟通、文学。例：<mark>教育</mark>——过去在<mark>皇宫</mark>教统治者，现在是<mark>学校</mark>教学媒介语；<mark>法律</mark>——过去《马六甲法典》，现在是<mark>法律制度</mark>主要语言。它是<mark>官方语言</mark>（1963/67 国语法令），也是<mark>团结</mark>语言。</div><div class="en">Eight roles: official, unity, education, admin, law, business, communication, literature. E.g. <mark>education</mark>: the <mark>palace</mark> then, <mark>schools</mark> now; <mark>law</mark>: the Hukum Kanun then, the <mark>legal system</mark> now. It is the <mark>official language</mark> (Act 1963/67) and a <mark>unity</mark> language.</div></div><div class="xbk"><div class="xbkh">🔑 你用到了哪些关键词？（自动打勾，你也可以自己改） <span class="en">Which keywords did you use? (ticked automatically – you can change them)</span></div><label class="xbkw"><input type="checkbox" data-k="0"> <b>官方</b> <span class="en">official</span></label><label class="xbkw"><input type="checkbox" data-k="1"> <b>教育</b> <span class="en">education</span></label><label class="xbkw"><input type="checkbox" data-k="2"> <b>法律</b> <span class="en">law</span></label><label class="xbkw"><input type="checkbox" data-k="3"> <b>团结</b> <span class="en">unity</span></label><label class="xbkw"><input type="checkbox" data-k="4"> <b>1963/67</b> <span class="en">1963/67</span></label><div class="xbs"></div></div></div></div></div>
@@ -504,6 +593,169 @@ document.querySelectorAll('.rd').forEach(b=>b.onclick=()=>{rd[b.dataset.s]=!rd[b
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',prog));
 if(['#quiz','#cards','#summary','#notes','#learn','#score'].includes(location.hash)){const b=document.querySelector(`nav button[data-p=${location.hash.slice(1)}]`); if(b) b.click();}
 prog();
+
+(function(){
+  function updateProg(fig, count){
+    var p = fig.querySelector('.vprog'); if(!p) return;
+    var tot = +p.dataset.total || 0;
+    var c = p.querySelector('.vcnt'); if(c) c.textContent = String(count);
+    if(tot && count >= tot){
+      p.classList.add('vdone');
+      if(!p.querySelector('.vstar')){
+        var s = document.createElement('span'); s.className='vstar'; s.textContent=' 🎉 全部完成 All explored!';
+        p.insertBefore(s, p.querySelector('.vrst'));
+      }
+    } else {
+      p.classList.remove('vdone');
+      var old = p.querySelector('.vstar'); if(old) old.remove();
+    }
+  }
+
+  document.querySelectorAll('figure.lvis').forEach(function(fig){
+    var kind = fig.dataset.kind;
+    if(kind === 'tabs' || kind === 'hotspot'){
+      var seen = new Set();
+      function show(id){
+        seen.add(id);
+        fig.querySelectorAll('.vbtn,.vchip').forEach(function(b){
+          var on = b.dataset.id === id;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        fig.querySelectorAll('.vhspot').forEach(function(h){
+          h.classList.toggle('on', h.dataset.id === id);
+        });
+        fig.querySelectorAll('.vpanel').forEach(function(p){
+          p.hidden = p.dataset.id !== id;
+        });
+        updateProg(fig, seen.size);
+      }
+      var first = fig.querySelector('.vbtn,.vchip');
+      if(first) show(first.dataset.id);
+      fig.querySelectorAll('.vbtn,.vchip,.vhspot').forEach(function(el){
+        el.addEventListener('click', function(){ show(el.dataset.id); });
+        if(el.classList.contains('vhspot')){
+          el.setAttribute('tabindex','0');
+          el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(el.dataset.id); } });
+        }
+      });
+    } else if(kind === 'timeline'){
+      var panels = Array.from(fig.querySelectorAll('.vpanel'));
+      var btns = Array.from(fig.querySelectorAll('.vtbtn'));
+      var cur = 0;
+      function go(i){
+        cur = (i + panels.length) % panels.length;
+        panels.forEach(function(p, idx){ p.hidden = idx !== cur; });
+        btns.forEach(function(b, idx){
+          b.classList.toggle('on', idx === cur);
+          b.setAttribute('aria-pressed', idx === cur ? 'true' : 'false');
+        });
+        var pos = fig.querySelector('.vtpos'); if(pos) pos.textContent = (cur+1) + ' / ' + panels.length;
+        var bar = fig.querySelector('.vtbar i'); if(bar) bar.style.width = (((cur+1)/panels.length)*100).toFixed(1) + '%';
+      }
+      btns.forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.i); }); });
+      fig.querySelectorAll('.vstepb').forEach(function(b){
+        b.addEventListener('click', function(){ go(cur + (+b.dataset.d)); });
+      });
+      go(0);
+    } else if(kind === 'match'){
+      var selL = null, matched = 0;
+      var fb = fig.querySelector('.vmfb');
+      function setFb(cls, zh, en){
+        fb.className = 'vmfb ' + cls;
+        fb.innerHTML = '<div class="zh">'+zh+'</div><div class="en">'+en+'</div>';
+      }
+      fig.querySelectorAll('.vml').forEach(function(b){
+        b.addEventListener('click', function(){
+          if(b.classList.contains('ok')) return;
+          fig.querySelectorAll('.vml').forEach(function(x){ x.classList.remove('sel'); x.setAttribute('aria-pressed','false'); });
+          selL = b; b.classList.add('sel'); b.setAttribute('aria-pressed','true');
+          setFb('', '已选左边，现在点右边配对！', 'Left picked — now tap its match on the right!');
+        });
+      });
+      fig.querySelectorAll('.vmr').forEach(function(b){
+        b.addEventListener('click', function(){
+          if(b.classList.contains('ok')) return;
+          if(!selL){ setFb('hint', '先点左边一项哦！', 'Tap an item on the left first!'); return; }
+          if(selL.dataset.id === b.dataset.id){
+            selL.classList.remove('sel','try'); selL.classList.add('ok');
+            b.classList.remove('try'); b.classList.add('ok');
+            selL = null; matched++;
+            updateProg(fig, matched);
+            setFb('ok', '✅ 配对成功！做得好！', '✅ Great match! Well done!');
+          } else {
+            b.classList.add('try');
+            setTimeout(function(){ b.classList.remove('try'); }, 650);
+            setFb('hint', '💡 再想想，不扣分！提示：' + selL.dataset.hz, '💡 Try again (no penalty)! Hint: ' + selL.dataset.he);
+          }
+        });
+      });
+      var rst = fig.querySelector('.vrst');
+      if(rst) rst.addEventListener('click', function(){
+        selL = null; matched = 0;
+        fig.querySelectorAll('.vmitem').forEach(function(x){ x.classList.remove('sel','ok','try'); x.setAttribute('aria-pressed','false'); });
+        updateProg(fig, 0);
+        setFb('', '点左边一项，再点右边配对！（答错不扣分，随时再试）', 'Tap one item on the left, then its match on the right! (Zero penalty — try freely!)');
+      });
+    } else if(kind === 'etiquette'){
+      function recalc(){
+        var done = fig.querySelectorAll('.verow[data-done="1"]').length;
+        updateProg(fig, done);
+      }
+      fig.querySelectorAll('.verow').forEach(function(row){
+        var ans = row.dataset.ans;
+        var fb = row.querySelector('.vefb');
+        row.querySelectorAll('.vebtn').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            if(btn.dataset.v === ans){
+              row.querySelectorAll('.vebtn').forEach(function(x){ x.classList.remove('try'); });
+              btn.classList.add('ok');
+              row.dataset.done = '1';
+              fb.hidden = false;
+              recalc();
+            } else {
+              btn.classList.add('try');
+              setTimeout(function(){ btn.classList.remove('try'); }, 700);
+            }
+          });
+        });
+      });
+      var rst = fig.querySelector('.vrst');
+      if(rst) rst.addEventListener('click', function(){
+        fig.querySelectorAll('.verow').forEach(function(r){
+          r.dataset.done = '0';
+          r.querySelector('.vefb').hidden = true;
+          r.querySelectorAll('.vebtn').forEach(function(x){ x.classList.remove('ok','try'); });
+        });
+        recalc();
+      });
+    } else if(kind === 'wheel'){
+      var states = Array.from(fig.querySelectorAll('.vchip'));
+      var panels = Array.from(fig.querySelectorAll('.vpanel'));
+      var ring = fig.querySelector('.vwring');
+      var cur = 0, seen = new Set();
+      function spin(i){
+        cur = (i + states.length) % states.length;
+        seen.add(cur);
+        if(ring) ring.setAttribute('transform', 'rotate(' + (-cur * 40) + ' 160 140)');
+        states.forEach(function(b, idx){
+          b.classList.toggle('on', idx === cur);
+          b.setAttribute('aria-pressed', idx === cur ? 'true' : 'false');
+        });
+        fig.querySelectorAll('.vhspot').forEach(function(h, idx){ h.classList.toggle('on', idx === cur); });
+        panels.forEach(function(p, idx){ p.hidden = idx !== cur; });
+        updateProg(fig, seen.size);
+      }
+      states.forEach(function(b, idx){ b.addEventListener('click', function(){ spin(idx); }); });
+      fig.querySelectorAll('.vhspot').forEach(function(h, idx){
+        h.addEventListener('click', function(){ spin(idx); });
+      });
+      var nxt = fig.querySelector('.vwnext');
+      if(nxt) nxt.addEventListener('click', function(){ spin(cur + 1); });
+      spin(0);
+    }
+  });
+})();
 
 // ---------- 🎯 scoring pane: drills, data questions ----------
 function ksDone(id){try{var K='ks:'+(window.KS_SUBJECT||'sejarah')+':drills',o=JSON.parse(localStorage.getItem(K)||'{}');if(!o[id]){o[id]=true;localStorage.setItem(K,JSON.stringify(o));}}catch(e){}}
