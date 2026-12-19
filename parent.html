@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Parent View · Study Progress &amp; Weakness Radar</title>
+<style>
+:root{
+  --bg:#f6f8fb;--card:#ffffff;--ink:#1f2a37;--muted:#5a6878;--line:#e2e8f0;
+  --brand:#2f6fd1;--brand2:#5b4aa0;--strong:#1f8a5b;--strong-bg:#e7f7ee;
+  --imp:#b86b00;--imp-bg:#fff5e0;--weak:#b93838;--weak-bg:#fdecec;--star:#b26a00;--star-bg:#fff8dc;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#254e8f,#563f8c);color:#fff;padding:18px 20px 22px}
+.hwrap{max-width:1080px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px;line-height:1.25}
+header p{margin:4px 0 0;font-size:13.5px;opacity:.9}
+.hactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:0;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(.96)}
+.btn-light{background:#fff;color:#1f2a37}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-soft{background:#edf2fa;color:#234;border:1px solid #d5e0f0}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 2px 8px rgba(15,23,42,.04);max-width:100%}
+.card h2{margin:0 0 10px;font-size:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h2 small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.status-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.b-ro{background:#e7f7ee;color:#17633a}
+.b-strong{background:var(--strong-bg);color:var(--strong)}
+.b-imp{background:var(--imp-bg);color:var(--imp)}
+.b-weak{background:var(--weak-bg);color:var(--weak)}
+.b-star{background:var(--star-bg);color:var(--star);border:1px solid #f2c94c}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .lbl{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:24px;font-weight:800;margin-top:2px;color:var(--ink)}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#f1f5f9;border:1px solid #dce4ef;border-radius:999px;padding:4px 10px;font-size:12.5px;color:#2c3a4b}
+.seg{display:inline-flex;background:#eef2f7;border-radius:12px;padding:3px;gap:4px}
+.seg button{min-height:44px;padding:6px 14px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.chart-wrap{width:100%;overflow-x:auto;margin:10px 0}
+.tbl-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scard{border:1px solid var(--line);border-left:6px solid var(--c,#2f6fd1);border-radius:14px;padding:14px;background:#fff}
+.scard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.scard-title{font-size:16px;font-weight:800}
+.scard-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:12.5px;color:var(--muted)}
+.scard-stats b{color:var(--ink)}
+.radar-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.ugrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.uchip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;font-size:12.5px;font-weight:700;border:1px solid transparent}
+.uchip.weak{background:var(--weak-bg);color:var(--weak);border-color:#f3c4c4}
+.uchip.imp{background:var(--imp-bg);color:var(--imp);border-color:#f0d49c}
+.uchip.strong{background:var(--strong-bg);color:var(--strong);border-color:#b2e2c7}
+.qsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.qbox{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.pbar{height:10px;background:#e6ecf4;border-radius:999px;overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.mlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mitem{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#fffaf0;border:1px solid #f0dca8;font-size:13px}
+.callout{background:#fff8eb;border:1.5px solid #e8c474;border-radius:14px;padding:14px;font-size:13.5px;color:#4a3500}
+.callout pre{background:#1f2937;color:#f8fafc;padding:12px;border-radius:10px;overflow-x:auto;font-size:12px;line-height:1.45}
+.link-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.link-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:13.5px}
+.empty{color:var(--muted);font-size:13.5px;padding:8px 0}
+.hidden{display:none!important}
+@media(max-width:760px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sgrid,.qsplit{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  header{padding:14px}
+  header h1{font-size:20px}
+  main{padding:12px 10px 36px}
+  .card{padding:14px 12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div>
+      <h1>📊 家长看板 · Parent View &amp; Weakness Radar</h1>
+      <p>Read-only progress dashboard · Malaysia time (UTC+8) · Reads Firebase directly in browser</p>
+    </div>
+    <div class="hactions">
+      <a class="btn btn-ghost" href="./">← Study Hub</a>
+      <button type="button" class="btn btn-light" id="btn-signin">🔑 Sign in with Google</button>
+      <button type="button" class="btn btn-ghost hidden" id="btn-signout">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Connection & account bar -->
+  <section class="card" id="sec-auth">
+    <div class="status-bar">
+      <div id="auth-status">Sign in with Google to read synced progress, or preview this device's local progress.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="badge b-ro">🔒 Read-only</span>
+        <button type="button" class="btn btn-soft" id="btn-local">📱 Preview local device data</button>
+        <button type="button" class="btn btn-soft hidden" id="btn-refresh">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div id="link-box" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+      <div style="font-size:13px;color:var(--muted)">
+        Signed in with a parent Google account? Paste the student's Firebase UID once to link read-only access (saved only on this parent account / browser):
+      </div>
+      <div class="link-row">
+        <input type="text" id="inp-uid" placeholder="Student Firebase UID (e.g. abc123...)" autocomplete="off">
+        <button type="button" class="btn btn-brand" id="btn-link">Link &amp; Load</button>
+      </div>
+    </div>
+
+    <div id="rules-callout" class="callout hidden" style="margin-top:12px">
+      <b>One-time Firebase Realtime Database rule needed</b><br>
+      Your parent Google account is signed in, but Firebase blocked read access to the student's <code>users/&lt;studentUid&gt;/kv</code> node (<code>PERMISSION_DENIED</code>).
+      In Firebase Console → Realtime Database → Rules, grant read-only access to the parent email:
+      <pre>{
+  "rules": {
+    "users": {
+      ".read": "auth != null &amp;&amp; auth.token.email == '&lt;parent-email&gt;' &amp;&amp; auth.token.email_verified == true",
+      "$uid": {
+        ".read": "auth != null &amp;&amp; (auth.uid == $uid || (auth.token.email == '&lt;parent-email&gt;' &amp;&amp; auth.token.email_verified == true))",
+        ".write": "auth != null &amp;&amp; auth.uid == $uid"
+      }
+    }
+  }
+}</pre>
+    </div>
+  </section>
+
+  <!-- Dashboard container -->
+  <div id="dash" class="hidden">
+    <!-- 1. Today Card -->
+    <section class="card" id="sec-today">
+      <h2>📅 Today <small id="today-date"></small></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Active Study Time</div><div class="val" id="t-mins">0 min</div><div class="sub" id="t-mins-sub">Paused on idle &gt;60s</div></div>
+        <div class="kpi"><div class="lbl">Items Finished</div><div class="val" id="t-items">0</div><div class="sub" id="t-items-sub">Lessons, notes, quizzes, exams</div></div>
+        <div class="kpi"><div class="lbl">Stars Earned Today</div><div class="val" id="t-stars">⭐ 0</div><div class="sub" id="t-total-stars">Total hub: ⭐ 0</div></div>
+        <div class="kpi"><div class="lbl">Scores Today</div><div class="val" id="t-scores-n">0</div><div class="sub" id="t-scores-sub">Quizzes &amp; exams</div></div>
+      </div>
+      <div id="t-subj-mins" class="chips"></div>
+      <div id="t-scores-list" style="margin-top:10px"></div>
+    </section>
+
+    <!-- 2. 7-Day & 30-Day Daily History -->
+    <section class="card" id="sec-history">
+      <h2>
+        <span>📈 Daily Study History</span>
+        <span class="seg" role="tablist" aria-label="History window">
+          <button type="button" id="btn-7d" class="on" aria-selected="true">7 Days</button>
+          <button type="button" id="btn-30d" aria-selected="false">30 Days</button>
+        </span>
+      </h2>
+      <div class="kpis" id="hist-kpis"></div>
+      <div class="chart-wrap" id="hist-chart"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Date (MYT)</th><th>Active Time</th><th>By Subject</th><th>Items</th><th>Stars</th></tr></thead>
+          <tbody id="hist-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Overall Progress per Subject -->
+    <section class="card" id="sec-overall">
+      <h2>📚 Overall Progress by Subject <small id="subj-count"></small></h2>
+      <div class="sgrid" id="overall-grid"></div>
+    </section>
+
+    <!-- 4. Weakness Radar -->
+    <section class="card" id="sec-radar">
+      <h2>🎯 Weakness Radar <small>Latest 2 attempts per unit · Repeat mistakes (2+) · Question-type split</small></h2>
+      <div class="radar-grid">
+        <div>
+          <h3 style="margin:4px 0 6px;font-size:15px">Unit Accuracy Map (Latest 2 Attempts)</h3>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+            <span class="badge b-weak">&lt;60% Weak</span>
+            <span class="badge b-imp">60–79% Improving</span>
+            <span class="badge b-strong">80%+ Strong</span>
+          </div>
+          <div id="radar-units"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--line);padding-top:12px">
+          <h3 style="margin:0 0 6px;font-size:15px">Repeat Mistakes (Missed 2+ Times)</h3>
+          <div id="radar-mistakes"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--line);padding-top:12px">
+          <h3 style="margin:0 0 6px;font-size:15px">Question-Type Split (MCQ / True-False vs. Structured / Keyword)</h3>
+          <div id="radar-qtypes"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var CFG = {
+    apiKey: 'AIzaSyAufSynGj9GfZfYTGM23cq2ESdKlienaSw',
+    authDomain: 'keira-study-19aa6.firebaseapp.com',
+    databaseURL: 'https://keira-study-19aa6-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'keira-study-19aa6',
+    storageBucket: 'keira-study-19aa6.firebasestorage.app',
+    messagingSenderId: '244133783793',
+    appId: '1:244133783793:web:0a8e4502cca2877d682150'
+  };
+  var SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
+
+  // Optional friendly labels; any future subject discovered in Firebase/localStorage falls back cleanly to titleCase(slug)
+  var KNOWN_LABELS = {
+    science: { zh: '科学', en: 'Science', ic: '🔬', c: '#2f7fd1' },
+    math:    { zh: '数学', en: 'Mathematics', ic: '📐', c: '#e07a2f' },
+    chinese: { zh: '华文', en: 'Chinese', ic: '📖', c: '#c84b61' },
+    sejarah: { zh: '历史', en: 'History', ic: '🏛️', c: '#7a52a8' },
+    english: { zh: '英文', en: 'English', ic: '📘', c: '#2a8f7b' },
+    bm:      { zh: '国文', en: 'Bahasa Melayu', ic: '🇲🇾', c: '#2d7a4f' },
+    malay:   { zh: '国文', en: 'Bahasa Melayu', ic: '🇲🇾', c: '#2d7a4f' },
+    moral:   { zh: '道德', en: 'Moral Education', ic: '💛', c: '#c78a1e' },
+    rbt:     { zh: '设计与工艺', en: 'RBT', ic: '🛠️', c: '#5b6d82' }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function J(s, d) { try { var x = typeof s === 'string' ? JSON.parse(s) : s; return x == null ? d : x; } catch (e) { return d; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function dec(s) { return String(s).replace(/%([0-9A-F]{2})/g, function (_, h) { return String.fromCharCode(parseInt(h, 16)); }); }
+  function titleCase(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/[-_]+/g, ' ') : ''; }
+  function isReserved(s) { return !s || s === 'hub' || s === 'log' || s === 'speaking' || s === 'relay' || s.charAt(0) === '_'; }
+  function subjInfo(slug) {
+    var k = KNOWN_LABELS[slug];
+    return k ? { slug: slug, zh: k.zh, en: k.en, ic: k.ic, c: k.c } : { slug: slug, zh: titleCase(slug), en: titleCase(slug), ic: '📚', c: '#2f6fd1' };
+  }
+  function mytDate(ts) {
+    var d = new Date((ts == null ? Date.now() : ts) + 8 * 3600000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function lastNDates(n, anchorTs) {
+    var base = anchorTs == null ? Date.now() : anchorTs;
+    var out = [];
+    for (var i = n - 1; i >= 0; i--) out.push(mytDate(base - i * 86400000));
+    return out;
+  }
+  function fmtMin(sec) {
+    var s = +sec || 0;
+    if (s <= 0) return '0 min';
+    if (s < 60) return '<1 min';
+    var m = Math.round(s / 60);
+    if (m >= 60) return Math.floor(m / 60) + 'h ' + (m % 60) + 'm';
+    return m + ' min';
+  }
+
+  // ---- Pure data normalizers (strictly READ-ONLY) ----
+  function kvToFlatMap(kv) {
+    var map = {};
+    if (!kv || typeof kv !== 'object') return map;
+    Object.keys(kv).forEach(function (sEnc) {
+      var s = dec(sEnc), bucket = kv[sEnc];
+      if (!bucket || typeof bucket !== 'object') return;
+      Object.keys(bucket).forEach(function (kEnc) {
+        var entry = bucket[kEnc];
+        if (entry && entry.v != null) map['ks:' + s + ':' + dec(kEnc)] = String(entry.v);
+      });
+    });
+    return map;
+  }
+
+  function localStorageToFlatMap() {
+    var map = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('ks:') === 0 && k.indexOf('ks:_') !== 0) {
+          map[k] = localStorage.getItem(k);
+        }
+      }
+    } catch (e) {}
+    return map;
+  }
+
+  // ---- Dynamic subject discovery from loaded dataset ----
+  function discoverSubjectsFromMap(map) {
+    var found = {}, order = [];
+    function add(s) { if (!isReserved(s) && !found[s]) { found[s] = 1; order.push(s); } }
+    // Scan ks:<subject>:* keys
+    Object.keys(map).forEach(function (k) {
+      if (k.indexOf('ks:') !== 0 || k.indexOf('ks:_') === 0) return;
+      var r = k.slice(3), idx = r.indexOf(':');
+      if (idx > 0) add(r.slice(0, idx).toLowerCase());
+    });
+    // Also check subjects referenced in ks:log:daily, ks:hub:stars, ks:log:radar
+    var daily = J(map['ks:log:daily'], {});
+    Object.keys(daily).forEach(function (d) {
+      var day = daily[d] || {};
+      Object.keys(day.sec || {}).forEach(function (s) { add(s.toLowerCase()); });
+      (day.items || []).forEach(function (it) { if (it && it.s) add(String(it.s).toLowerCase()); });
+      (day.scores || []).forEach(function (sc) { if (sc && sc.s) add(String(sc.s).toLowerCase()); });
+    });
+    var stars = J(map['ks:hub:stars'], {});
+    Object.keys((stars && stars.s) || {}).forEach(function (s) { add(s.toLowerCase()); });
+    var radar = J(map['ks:log:radar'], {});
+    Object.keys((radar && radar.s) || {}).forEach(function (s) { add(s.toLowerCase()); });
+
+    // Sort: known core subjects first in natural order, then any new subjects alphabetically
+    var pref = ['science', 'math', 'chinese', 'sejarah'];
+    order.sort(function (a, b) {
+      var ia = pref.indexOf(a), ib = pref.indexOf(b);
+      if (ia >= 0 && ib >= 0) return ia - ib;
+      if (ia >= 0) return -1;
+      if (ib >= 0) return 1;
+      return a.localeCompare(b);
+    });
+    return order.map(subjInfo);
+  }
+
+  function sumStarsFromMap(map, subjects) {
+    var ledger = J(map['ks:hub:stars'], null);
+    var bySubj = {}, total = 0;
+    if (ledger && ledger.s) {
+      Object.keys(ledger.s).forEach(function (subj) {
+        var st = ledger.s[subj] || {};
+        var sumObj = function (o) { var t = 0; Object.keys(o || {}).forEach(function (k) { t += (+o[k] || 0); }); return t; };
+        var subTot = sumObj(st.learn) + sumObj(st.notes) + sumObj(st.cards10) + sumObj(st.quiz) + sumObj(st.exam) + Math.floor((+st.mistakesCleared || 0) / 3) * 2;
+        bySubj[subj] = subTot;
+        total += subTot;
+      });
+    }
+    // Fallback compute for any subject missing from ks:hub:stars
+    subjects.forEach(function (info) {
+      if (bySubj[info.slug] != null) return;
+      var s = info.slug, pfx = 'ks:' + s + ':', t = 0;
+      Object.keys(map).forEach(function (k) {
+        if (k.indexOf(pfx) !== 0) return;
+        var sub = k.slice(pfx.length);
+        if (/-learn$/.test(sub)) { var o = J(map[k], {}); t += Object.keys(o).filter(function (x) { return !!o[x]; }).length; }
+        else if (/-cards$/.test(sub)) { var c = J(map[k], {}); t += Math.floor(Object.keys(c).filter(function (x) { return c[x] === 1; }).length / 10); }
+        else if (/-quiz$/.test(sub)) { (J(map[k], []) || []).forEach(function (a) { if (a && a.n) t += Math.round(100 * a.s / a.n) >= 80 ? 2 : 1; }); }
+        else if (/^exam-/.test(sub)) { (J(map[k], []) || []).forEach(function (a) { if (a && a.n) t += (a.p != null ? a.p : Math.round(100 * a.t / a.n)) >= 80 ? 4 : 2; }); }
+        else if (sub === 'mistakes') { var m = J(map[k], {}); t += Math.floor(Object.keys(m).filter(function (x) { return m[x] && m[x].d; }).length / 3) * 2; }
+      });
+      bySubj[s] = t;
+      total += t;
+    });
+    return { total: total, bySubj: bySubj };
+  }
+
+  // ---- Analytics computation ----
+  function analyze(map, anchorTs) {
+    var today = mytDate(anchorTs);
+    var subjects = discoverSubjectsFromMap(map);
+    var daily = J(map['ks:log:daily'], {});
+    var radar = J(map['ks:log:radar'], { s: {} });
+    var stars = sumStarsFromMap(map, subjects);
+
+    // Overall progress + unit accuracy map + repeat mistakes per subject
+    var overall = [];
+    var unitMap = {};
+    var repeatMistakes = [];
+    var singleMistakesCount = 0;
+
+    subjects.forEach(function (info) {
+      var s = info.slug, pfx = 'ks:' + s + ':';
+      var lessons = 0, notes = 0, cards = 0, quizzes = 0, quizBest = null, exams = 0, examBest = null, lastActive = '';
+      var unitAttempts = {}; // normalized unit label -> [{pct, ts}]
+
+      function normUnit(raw) {
+        var m = String(raw || '').match(/(\d+)/);
+        return m ? ('U' + parseInt(m[1], 10)) : String(raw || '').toUpperCase();
+      }
+
+      Object.keys(map).forEach(function (k) {
+        if (k.indexOf(pfx) !== 0) return;
+        var sub = k.slice(pfx.length), m;
+        if ((m = sub.match(/^unit-([^-]+)-learn$/))) {
+          var o = J(map[k], {}); lessons += Object.keys(o).filter(function (x) { return !!o[x]; }).length;
+        } else if ((m = sub.match(/^unit-([^-]+)-read$/))) {
+          var r = J(map[k], {}); notes += Object.keys(r).filter(function (x) { return !!r[x]; }).length;
+        } else if ((m = sub.match(/^unit-([^-]+)-cards$/))) {
+          var c = J(map[k], {}); cards += Object.keys(c).filter(function (x) { return c[x] === 1; }).length;
+        } else if ((m = sub.match(/^unit-([^-]+)-quiz$/))) {
+          var arr = J(map[k], []);
+          if (Array.isArray(arr) && arr.length) {
+            quizzes += arr.length;
+            var u = normUnit(m[1]);
+            if (!unitAttempts[u]) unitAttempts[u] = [];
+            arr.forEach(function (a) {
+              if (!a || !a.n) return;
+              var pct = Math.round(100 * (+a.s || 0) / (+a.n || 1));
+              quizBest = quizBest == null ? pct : Math.max(quizBest, pct);
+              var dt = a.ts ? mytDate(a.ts) : (a.d || '');
+              if (dt > lastActive) lastActive = dt;
+              unitAttempts[u].push({ pct: pct, ts: +a.ts || Date.parse(a.d || 0) || 0 });
+            });
+          }
+        } else if ((m = sub.match(/^exam-(.+)$/))) {
+          var arrE = J(map[k], []);
+          if (Array.isArray(arrE) && arrE.length) {
+            exams += arrE.length;
+            var isUnitExam = /^u\d+$/i.test(m[1]);
+            var uE = isUnitExam ? normUnit(m[1]) : null;
+            if (uE && !unitAttempts[uE]) unitAttempts[uE] = [];
+            arrE.forEach(function (a) {
+              if (!a || !a.n) return;
+              var pctE = a.p != null ? +a.p : Math.round(100 * (+a.t || 0) / (+a.n || 1));
+              examBest = examBest == null ? pctE : Math.max(examBest, pctE);
+              var dtE = a.ts ? mytDate(a.ts) : (a.d || '');
+              if (dtE > lastActive) lastActive = dtE;
+              if (uE) unitAttempts[uE].push({ pct: pctE, ts: +a.ts || Date.parse(a.d || 0) || 0 });
+            });
+          }
+        } else if (sub === 'mistakes') {
+          var mObj = J(map[k], {});
+          Object.keys(mObj).forEach(function (qid) {
+            var x = mObj[qid];
+            if (!x || x.d) return;
+            var w = +x.w || 1;
+            if (w >= 2) {
+              repeatMistakes.push({ subj: info, qid: qid, src: x.s || '', w: w, t: +x.t || 0 });
+            } else {
+              singleMistakesCount++;
+            }
+          });
+        }
+      });
+
+      // Check daily log for lastActive date
+      Object.keys(daily).forEach(function (d) {
+        var day = daily[d] || {};
+        if ((day.sec && day.sec[s] > 0) || (day.items || []).some(function (it) { return it && it.s === s; })) {
+          if (d > lastActive) lastActive = d;
+        }
+      });
+
+      // Build unit accuracy list from latest 2 attempts per unit
+      var uList = Object.keys(unitAttempts).map(function (u) {
+        var list = unitAttempts[u].slice().sort(function (a, b) { return a.ts - b.ts; });
+        var last2 = list.slice(-2);
+        var avg = Math.round(last2.reduce(function (sum, x) { return sum + x.pct; }, 0) / last2.length);
+        var band = avg < 60 ? 'weak' : avg < 80 ? 'imp' : 'strong';
+        var num = parseInt(u.replace(/\D+/g, ''), 10) || 999;
+        return { unit: u, num: num, avg: avg, band: band, n: last2.length, totalAttempts: list.length };
+      }).sort(function (a, b) { return a.num - b.num; });
+      unitMap[s] = uList;
+
+      overall.push({
+        info: info, lessons: lessons, notes: notes, cards: cards,
+        quizzes: quizzes, quizBest: quizBest, exams: exams, examBest: examBest,
+        stars: stars.bySubj[s] || 0, lastActive: lastActive || '—'
+      });
+    });
+
+    repeatMistakes.sort(function (a, b) { return b.w - a.w || b.t - a.t; });
+
+    // Question-type split from ks:log:radar.s
+    var qSplit = { overall: { obj: { ok: 0, tot: 0 }, struct: { ok: 0, tot: 0 } }, bySubj: {} };
+    var rs = (radar && radar.s) || {};
+    subjects.forEach(function (info) {
+      var s = info.slug, sr = rs[s];
+      var obj = { ok: +(sr && sr.obj && sr.obj.ok) || 0, tot: +(sr && sr.obj && sr.obj.tot) || 0 };
+      var st  = { ok: +(sr && sr.struct && sr.struct.ok) || 0, tot: +(sr && sr.struct && sr.struct.tot) || 0 };
+      qSplit.bySubj[s] = { info: info, obj: obj, struct: st };
+      qSplit.overall.obj.ok += obj.ok; qSplit.overall.obj.tot += obj.tot;
+      qSplit.overall.struct.ok += st.ok; qSplit.overall.struct.tot += st.tot;
+    });
+
+    return { today: today, subjects: subjects, daily: daily, stars: stars, overall: overall, unitMap: unitMap, repeatMistakes: repeatMistakes, singleMistakesCount: singleMistakesCount, qSplit: qSplit };
+  }
+
+  // ---- Renderers ----
+  var currentState = null, histDays = 7, anchorOverride = null;
+
+  function renderDashboard(map, opts) {
+    anchorOverride = opts && opts.anchorTs != null ? opts.anchorTs : null;
+    currentState = analyze(map, anchorOverride);
+    $('dash').classList.remove('hidden');
+    renderToday(currentState);
+    renderHistory(currentState, histDays);
+    renderOverall(currentState);
+    renderRadar(currentState);
+  }
+  window.__KS_PARENT_RENDER = renderDashboard;
+
+  function renderToday(st) {
+    $('today-date').textContent = st.today + ' (MYT)';
+    var day = st.daily[st.today] || { sec: {}, stars: 0, items: [], scores: [] };
+    var totalSec = 0;
+    var subjChips = [];
+    Object.keys(day.sec || {}).forEach(function (s) {
+      var sec = +day.sec[s] || 0;
+      if (sec > 0) {
+        totalSec += sec;
+        var info = subjInfo(s);
+        subjChips.push('<span class="chip">' + info.ic + ' ' + esc(info.en) + ': <b>' + fmtMin(sec) + '</b></span>');
+      }
+    });
+    $('t-mins').textContent = fmtMin(totalSec);
+    $('t-items').textContent = String((day.items || []).length);
+    $('t-stars').textContent = '⭐ ' + (+day.stars || 0);
+    $('t-total-stars').textContent = 'Total hub: ⭐ ' + st.stars.total;
+    var scores = day.scores || [];
+    $('t-scores-n').textContent = String(scores.length);
+    $('t-subj-mins').innerHTML = subjChips.length ? subjChips.join('') : '<span class="empty">No active study time logged yet today.</span>';
+
+    if (scores.length) {
+      $('t-scores-list').innerHTML = '<div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px">Today&#39;s Quiz &amp; Exam Scores</div>' +
+        '<div class="chips">' + scores.map(function (sc) {
+          var info = subjInfo(sc.s);
+          var cls = sc.p >= 80 ? 'b-strong' : sc.p >= 60 ? 'b-imp' : 'b-weak';
+          return '<span class="chip">' + info.ic + ' ' + esc(info.en) + ' ' + esc(sc.u || '') + ' (' + esc(sc.k || 'quiz') + '): <b>' + sc.sc + '/' + sc.n + '</b> <span class="badge ' + cls + '">' + sc.p + '%</span></span>';
+        }).join('') + '</div>';
+    } else {
+      $('t-scores-list').innerHTML = '';
+    }
+  }
+
+  function renderHistory(st, days) {
+    histDays = days;
+    $('btn-7d').classList.toggle('on', days === 7);
+    $('btn-7d').setAttribute('aria-selected', days === 7 ? 'true' : 'false');
+    $('btn-30d').classList.toggle('on', days === 30);
+    $('btn-30d').setAttribute('aria-selected', days === 30 ? 'true' : 'false');
+
+    var dates = lastNDates(days, anchorOverride);
+    var rows = dates.map(function (d) {
+      var day = st.daily[d] || {};
+      var sec = 0, bySubj = [];
+      Object.keys(day.sec || {}).forEach(function (s) {
+        var v = +day.sec[s] || 0;
+        if (v > 0) { sec += v; bySubj.push(subjInfo(s).en + ' ' + fmtMin(v)); }
+      });
+      return { date: d, sec: sec, mins: Math.round(sec / 60), items: (day.items || []).length, stars: +day.stars || 0, bySubj: bySubj };
+    });
+
+    var totSec = rows.reduce(function (a, r) { return a + r.sec; }, 0);
+    var activeDays = rows.filter(function (r) { return r.sec > 0 || r.items > 0; }).length;
+    var totItems = rows.reduce(function (a, r) { return a + r.items; }, 0);
+    var totStars = rows.reduce(function (a, r) { return a + r.stars; }, 0);
+
+    $('hist-kpis').innerHTML =
+      '<div class="kpi"><div class="lbl">' + days + '-Day Active Time</div><div class="val">' + fmtMin(totSec) + '</div></div>' +
+      '<div class="kpi"><div class="lbl">Active Days</div><div class="val">' + activeDays + ' / ' + days + '</div></div>' +
+      '<div class="kpi"><div class="lbl">Items Finished</div><div class="val">' + totItems + '</div></div>' +
+      '<div class="kpi"><div class="lbl">Stars Earned</div><div class="val">⭐ ' + totStars + '</div></div>';
+
+    // Responsive inline SVG bar chart
+    var maxM = Math.max(10, Math.max.apply(null, rows.map(function (r) { return r.mins; })));
+    var W = Math.max(320, days === 7 ? 560 : 720), H = 150, padL = 32, padB = 26, padT = 12;
+    var plotW = W - padL - 10, plotH = H - padT - padB;
+    var step = plotW / rows.length, bw = Math.max(6, Math.min(34, step * 0.65));
+    var bars = rows.map(function (r, idx) {
+      var bh = Math.round((r.mins / maxM) * plotH);
+      var x = padL + idx * step + (step - bw) / 2;
+      var y = padT + (plotH - bh);
+      var showLbl = days === 7 || idx % 5 === 0 || idx === rows.length - 1;
+      var lbl = r.date.slice(5);
+      return '<g><title>' + r.date + ': ' + fmtMin(r.sec) + ', ' + r.items + ' items, +' + r.stars + ' stars</title>' +
+        '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, bh) + '" rx="4" fill="' + (r.mins > 0 ? '#2f6fd1' : '#e2e8f0') + '"/>' +
+        (showLbl ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#5a6878">' + lbl + '</text>' : '') +
+      '</g>';
+    }).join('');
+    $('hist-chart').innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:' + W + 'px;height:auto;display:block" role="img" aria-label="Daily active study minutes">' +
+      '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - 10) + '" y2="' + (padT + plotH) + '" stroke="#cbd5e1"/>' +
+      '<text x="' + (padL - 4) + '" y="' + (padT + 8) + '" text-anchor="end" font-size="10" fill="#5a6878">' + maxM + 'm</text>' +
+      '<text x="' + (padL - 4) + '" y="' + (padT + plotH) + '" text-anchor="end" font-size="10" fill="#5a6878">0</text>' +
+      bars + '</svg>';
+
+    // Reverse chronological table (most recent first), showing active days or last 7 days
+    var displayRows = rows.slice().reverse().filter(function (r, idx) { return days === 7 || r.sec > 0 || r.items > 0 || r.stars > 0 || idx < 7; });
+    $('hist-tbody').innerHTML = displayRows.map(function (r) {
+      return '<tr><td><b>' + r.date + '</b></td><td>' + fmtMin(r.sec) + '</td><td>' + (r.bySubj.length ? esc(r.bySubj.join(' · ')) : '—') + '</td><td>' + r.items + '</td><td>⭐ ' + r.stars + '</td></tr>';
+    }).join('');
+  }
+
+  function renderOverall(st) {
+    $('subj-count').textContent = st.overall.length + ' subject' + (st.overall.length === 1 ? '' : 's') + ' detected';
+    if (!st.overall.length) {
+      $('overall-grid').innerHTML = '<div class="empty">No subject progress recorded yet.</div>';
+      return;
+    }
+    $('overall-grid').innerHTML = st.overall.map(function (o) {
+      return '<div class="scard" style="--c:' + o.info.c + '">' +
+        '<div class="scard-top"><div class="scard-title">' + o.info.ic + ' ' + esc(o.info.zh) + ' · ' + esc(o.info.en) + '</div><span class="badge b-star">⭐ ' + o.stars + '</span></div>' +
+        '<div class="scard-stats">' +
+          '<div>Lessons done: <b>' + o.lessons + '</b></div>' +
+          '<div>Notes read: <b>' + o.notes + '</b></div>' +
+          '<div>Flashcards known: <b>' + o.cards + '</b></div>' +
+          '<div>Quizzes: <b>' + o.quizzes + '</b>' + (o.quizBest != null ? ' (best ' + o.quizBest + '%)' : '') + '</div>' +
+          '<div>Exam papers: <b>' + o.exams + '</b>' + (o.examBest != null ? ' (best ' + o.examBest + '%)' : '') + '</div>' +
+          '<div>Last active: <b>' + esc(o.lastActive) + '</b></div>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function renderRadar(st) {
+    // 1. Unit accuracy map
+    var unitHtml = st.subjects.map(function (info) {
+      var list = st.unitMap[info.slug] || [];
+      if (!list.length) return '';
+      var chips = list.map(function (u) {
+        var lbl = u.band === 'weak' ? 'Weak' : u.band === 'imp' ? 'Improving' : 'Strong';
+        return '<span class="uchip ' + u.band + '">' + esc(u.unit) + ' · ' + u.avg + '% ' + lbl + ' <small style="font-weight:500;opacity:.8">(last ' + u.n + ')</small></span>';
+      }).join('');
+      return '<div style="margin-bottom:10px"><div style="font-weight:700;font-size:13.5px">' + info.ic + ' ' + esc(info.zh) + ' · ' + esc(info.en) + '</div><div class="ugrid">' + chips + '</div></div>';
+    }).filter(Boolean).join('');
+    $('radar-units').innerHTML = unitHtml || '<div class="empty">No quiz or unit exam attempts yet. Once quizzes are completed, each unit&#39;s latest 2 attempts will appear here.</div>';
+
+    // 2. Repeat mistakes (2+ misses)
+    if (st.repeatMistakes.length) {
+      $('radar-mistakes').innerHTML = '<ul class="mlist">' + st.repeatMistakes.slice(0, 25).map(function (m) {
+        return '<li class="mitem"><span>' + m.subj.ic + ' <b>' + esc(m.subj.en) + '</b> · ' + esc(m.src || 'General') + ' · <code>' + esc(m.qid) + '</code></span>' +
+          '<span class="badge b-weak">Missed ×' + m.w + '</span></li>';
+      }).join('') + '</ul>' + (st.singleMistakesCount ? '<div style="font-size:12px;color:var(--muted);margin-top:8px">Plus ' + st.singleMistakesCount + ' single-miss item(s) still open in My Mistakes.</div>' : '');
+    } else {
+      $('radar-mistakes').innerHTML = '<div class="empty">No repeat mistakes (missed 2+ times) right now.' + (st.singleMistakesCount ? ' (' + st.singleMistakesCount + ' single-miss item(s) open.)' : '') + '</div>';
+    }
+
+    // 3. Question-type split
+    function fmtSplitBox(title, obj, stObj) {
+      var oPct = obj.tot ? Math.round(100 * obj.ok / obj.tot) : null;
+      var sPct = stObj.tot ? Math.round(100 * stObj.ok / stObj.tot) : null;
+      return '<div class="qbox"><div style="font-weight:700;font-size:13.5px;margin-bottom:6px">' + title + '</div>' +
+        '<div style="font-size:12.5px">MCQ / True-False: <b>' + (oPct != null ? (oPct + '% (' + obj.ok + '/' + obj.tot + ')') : 'No attempts yet') + '</b></div>' +
+        '<div class="pbar"><i style="width:' + (oPct || 0) + '%;background:' + (oPct != null && oPct < 60 ? '#b93838' : oPct != null && oPct < 80 ? '#d9822b' : '#1f8a5b') + '"></i></div>' +
+        '<div style="font-size:12.5px">Structured / Keyword: <b>' + (sPct != null ? (sPct + '% (' + stObj.ok + '/' + stObj.tot + ')') : 'No attempts yet') + '</b></div>' +
+        '<div class="pbar"><i style="width:' + (sPct || 0) + '%;background:' + (sPct != null && sPct < 60 ? '#b93838' : sPct != null && sPct < 80 ? '#d9822b' : '#1f8a5b') + '"></i></div>' +
+      '</div>';
+    }
+    var qBoxes = [];
+    if (st.qSplit.overall.obj.tot || st.qSplit.overall.struct.tot) {
+      qBoxes.push(fmtSplitBox('All Subjects Combined', st.qSplit.overall.obj, st.qSplit.overall.struct));
+    }
+    st.subjects.forEach(function (info) {
+      var q = st.qSplit.bySubj[info.slug];
+      if (q && (q.obj.tot || q.struct.tot)) qBoxes.push(fmtSplitBox(info.ic + ' ' + esc(info.en), q.obj, q.struct));
+    });
+    $('radar-qtypes').innerHTML = qBoxes.length
+      ? '<div class="qsplit">' + qBoxes.join('') + '</div>'
+      : '<div class="empty">No question-type accuracy logged yet. New quiz and exam attempts will populate MCQ / True-False vs. Structured / Keyword accuracy automatically.</div>';
+  }
+
+  // ---- Firebase read-only auth & loading ----
+  var fb = null, curUser = null, activeStudentUid = null;
+  function loadFirebase() {
+    if (fb) return Promise.resolve(fb);
+    return Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js')])
+      .then(function (m) {
+        var app = m[0].initializeApp(CFG), auth = m[1].getAuth(app);
+        fb = { A: m[1], D: m[2], auth: auth, db: m[2].getDatabase(app), ref: m[2].ref, get: m[2].get, set: m[2].set };
+        m[1].onAuthStateChanged(auth, function (u) {
+          curUser = u;
+          $('btn-signin').classList.toggle('hidden', !!u);
+          $('btn-signout').classList.toggle('hidden', !u);
+          $('btn-refresh').classList.toggle('hidden', !u);
+          if (u) loadFromCloud(u);
+          else $('auth-status').textContent = 'Signed out. Sign in with Google to read synced progress, or preview local device data.';
+        });
+        return fb;
+      });
+  }
+
+  function loadStudentKv(uid) {
+    activeStudentUid = uid;
+    $('rules-callout').classList.add('hidden');
+    $('auth-status').textContent = 'Loading student progress (read-only)…';
+    return fb.get(fb.ref(fb.db, 'users/' + uid + '/kv')).then(function (snap) {
+      var val = snap.val();
+      if (!val) return false;
+      $('auth-status').textContent = '☁ Connected (read-only) · Loaded synced progress';
+      renderDashboard(kvToFlatMap(val));
+      return true;
+    });
+  }
+
+  function loadFromCloud(u) {
+    $('rules-callout').classList.add('hidden');
+    var savedUid = '';
+    try { savedUid = localStorage.getItem('ks:_parent_child_uid') || ''; } catch (e) {}
+    if (savedUid) {
+      $('inp-uid').value = savedUid;
+      loadStudentKv(savedUid).then(function (ok) {
+        if (!ok) { $('link-box').classList.remove('hidden'); $('auth-status').textContent = 'No progress found for linked UID yet.'; }
+      }).catch(handleCloudError);
+      return;
+    }
+    // Try parent's private saved childUid, then own kv, then auto-discover under users/
+    fb.get(fb.ref(fb.db, 'users/' + u.uid + '/private/childUid')).then(function (s) {
+      var cid = s && s.val();
+      if (cid) {
+        $('inp-uid').value = cid;
+        return loadStudentKv(cid);
+      }
+      return loadStudentKv(u.uid).then(function (hasOwn) {
+        if (hasOwn) return true;
+        // Parent account has no own kv -> attempt read-only discovery under users/
+        return fb.get(fb.ref(fb.db, 'users')).then(function (allSnap) {
+          var all = allSnap.val() || {};
+          var found = Object.keys(all).find(function (k) { return k !== u.uid && all[k] && all[k].kv; });
+          if (found) {
+            try { localStorage.setItem('ks:_parent_child_uid', found); } catch (e) {}
+            $('inp-uid').value = found;
+            return loadStudentKv(found);
+          }
+          $('link-box').classList.remove('hidden');
+          $('auth-status').textContent = 'Signed in. No linked student progress found yet — enter the student UID below.';
+          return false;
+        });
+      });
+    }).catch(handleCloudError);
+  }
+
+  function handleCloudError(err) {
+    var msg = String(err && (err.code || err.message) || err);
+    $('link-box').classList.remove('hidden');
+    if (/PERMISSION_DENIED|permission/i.test(msg)) {
+      $('rules-callout').classList.remove('hidden');
+      $('auth-status').textContent = 'Signed in, but Firebase read access needs the one-time rule below.';
+    } else {
+      $('auth-status').textContent = 'Could not read Firebase: ' + msg;
+    }
+  }
+
+  // ---- UI wiring ----
+  $('btn-signin').onclick = function () {
+    loadFirebase().then(function () {
+      var p = new fb.A.GoogleAuthProvider();
+      p.setCustomParameters({ prompt: 'select_account' });
+      return fb.A.signInWithPopup(fb.auth, p).catch(function (e) {
+        if (/popup-blocked|operation-not-supported/.test(e && e.code || '')) return fb.A.signInWithRedirect(fb.auth, p);
+        throw e;
+      });
+    }).catch(handleCloudError);
+  };
+  $('btn-signout').onclick = function () { if (fb) fb.A.signOut(fb.auth); };
+  $('btn-refresh').onclick = function () { if (curUser) loadFromCloud(curUser); };
+  $('btn-link').onclick = function () {
+    var uid = ($('inp-uid').value || '').trim();
+    if (!uid) return;
+    try { localStorage.setItem('ks:_parent_child_uid', uid); } catch (e) {}
+    if (fb && curUser) {
+      // Save link ONLY under parent's own private node, NEVER touching student's kv
+      fb.set(fb.ref(fb.db, 'users/' + curUser.uid + '/private/childUid'), uid).catch(function () {});
+      loadStudentKv(uid).catch(handleCloudError);
+    }
+  };
+  $('btn-local').onclick = function () {
+    var map = localStorageToFlatMap();
+    $('auth-status').textContent = '📱 Showing local device progress (read-only preview)';
+    renderDashboard(map);
+  };
+  $('btn-7d').onclick = function () { if (currentState) renderHistory(currentState, 7); };
+  $('btn-30d').onclick = function () { if (currentState) renderHistory(currentState, 30); };
+
+  if (/^https?:$/.test(location.protocol)) {
+    // Only auto-load Firebase if previously signed in on this origin
+    try { if (localStorage.getItem('ks:_auth') === '1' || localStorage.getItem('ks:_parent_child_uid')) loadFirebase().catch(function () {}); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
