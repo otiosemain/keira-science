@@ -32,7 +32,9 @@
 
   if (!LS) return;
   var proto = Storage.prototype, rawSet = proto.setItem, rawRemove = proto.removeItem;
-  function isData(k) { return typeof k === 'string' && k.indexOf(PFX) === 0 && k.indexOf(META) !== 0; }
+  function isForeign(s) { return /phonics/i.test(String(s || '')); }   // other learners' apps sharing this Firebase project: never read, copied, counted or written
+  KS.isForeign = isForeign;
+  function isData(k) { if (typeof k !== 'string' || k.indexOf(PFX) !== 0 || k.indexOf(META) === 0) return false; var r = k.slice(PFX.length), i = r.indexOf(':'); return !isForeign(i < 0 ? r : r.slice(0, i)); }
   function tsMap() { try { return JSON.parse(LS.getItem('ks:_ts') || '{}'); } catch (e) { return {}; } }
   function setTs(k, t) { var m = tsMap(); m[k] = t; rawSet.call(LS, 'ks:_ts', JSON.stringify(m)); }
   function getDevId() {
@@ -380,7 +382,7 @@
   function onSubjectWrite(k, prevStr, nextStr) {
     var p = split(k); if (!p) return;
     var subj = p[0], sub = p[1];
-    if (!subj || subj === 'hub' || subj === 'log' || subj === 'speaking' || subj.charAt(0) === '_') return;
+    if (!subj || subj === 'hub' || subj === 'log' || subj === 'speaking' || subj.charAt(0) === '_' || isForeign(subj)) return;
     var m;
     if ((m = sub.match(/^unit-([^-]+)-learn$/))) {
       var prev = J(prevStr, {}), next = J(nextStr, {});
@@ -440,13 +442,13 @@
       var seg = segs[i];
       if (/\.html?$/i.test(seg)) continue;
       if (seg === 'keira-science' || seg === 'hub' || seg === 'log' || seg === 'relay') continue;
-      return seg.toLowerCase();
+      return /phonics/i.test(seg) ? null : seg.toLowerCase();
     }
     return null;
   }
   function currentStudySubject() {
     var s = window.KS_SUBJECT;
-    if (s && s !== 'hub' && s !== 'log' && s.charAt(0) !== '_') return s;
+    if (s && s !== 'hub' && s !== 'log' && s.charAt(0) !== '_' && !isForeign(s)) return s;
     return detectSubjectFromPath();
   }
   KS.detectSubject = currentStudySubject;
@@ -482,6 +484,7 @@
     return fb.get(fb.ref(fb.db, 'users/' + KS.user.uid + '/kv')).then(function (snap) {
       var cloud = snap.val() || {}, ts = tsMap(), all = {}, changedLocal = [], upd = {};
       Object.keys(cloud).forEach(function (s) {
+        if (isForeign(dec(s))) return;   // leave other apps' data in the cloud untouched
         var o = cloud[s] || {}; Object.keys(o).forEach(function (k) { all[PFX + dec(s) + ':' + dec(k)] = o[k]; });
       });
       for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (isData(k) && !(k in all)) all[k] = null; }
@@ -684,7 +687,7 @@
 
   function J(s, d) { try { var x = JSON.parse(s); return x == null ? d : x; } catch (e) { return d; } }
   function titleCase(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/[-_]+/g, ' ') : ''; }
-  function isReservedSubj(s) { return !s || s === 'hub' || s === 'log' || s === 'speaking' || s === 'relay' || s.charAt(0) === '_'; }
+  function isReservedSubj(s) { return !s || s === 'hub' || s === 'log' || s === 'speaking' || s === 'relay' || s.charAt(0) === '_' || /phonics/i.test(s); }
 
   function detectPage() {
     var path = location.pathname || '';

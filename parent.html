@@ -247,7 +247,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function dec(s) { return String(s).replace(/%([0-9A-F]{2})/g, function (_, h) { return String.fromCharCode(parseInt(h, 16)); }); }
   function titleCase(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/[-_]+/g, ' ') : ''; }
-  function isReserved(s) { return !s || s === 'hub' || s === 'log' || s === 'speaking' || s === 'relay' || s.charAt(0) === '_'; }
+  function isReserved(s) { return !s || s === 'hub' || s === 'log' || s === 'speaking' || s === 'relay' || s.charAt(0) === '_' || /phonics/i.test(s); }
   function subjInfo(slug) {
     var k = KNOWN_LABELS[slug];
     return k ? { slug: slug, zh: k.zh, en: k.en, ic: k.ic, c: k.c } : { slug: slug, zh: titleCase(slug), en: titleCase(slug), ic: '📚', c: '#2f6fd1' };
@@ -277,6 +277,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     if (!kv || typeof kv !== 'object') return map;
     Object.keys(kv).forEach(function (sEnc) {
       var s = dec(sEnc), bucket = kv[sEnc];
+      if (/phonics/i.test(s)) return;
       if (!bucket || typeof bucket !== 'object') return;
       Object.keys(bucket).forEach(function (kEnc) {
         var entry = bucket[kEnc];
@@ -291,7 +292,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (k && k.indexOf('ks:') === 0 && k.indexOf('ks:_') !== 0) {
+        if (k && k.indexOf('ks:') === 0 && k.indexOf('ks:_') !== 0 && !/^ks:[^:]*phonics/i.test(k)) {
           map[k] = localStorage.getItem(k);
         }
       }
@@ -500,6 +501,24 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     renderRadar(currentState);
   }
   window.__KS_PARENT_RENDER = renderDashboard;
+  window.__KS_PARENT_KVMAP = kvToFlatMap;
+  // pick the student account: score each users/{uid}/kv only on study-hub subjects (other apps' namespaces are ignored)
+  function pickStudentUid(all, myUid) {
+    var found = null, bestScore = 0;
+    Object.keys(all || {}).forEach(function (k) {
+      if (k === myUid || !all[k] || !all[k].kv) return;
+      var score = 0;
+      Object.keys(all[k].kv).forEach(function (sEnc) {
+        var sn = dec(sEnc);
+        if (isReserved(sn)) return;
+        var bk = all[k].kv[sEnc] || {};
+        Object.keys(bk).forEach(function (kk) { if (/^(unit-|exam-|tot-|mistakes$|drills$)/.test(dec(kk))) score++; });
+      });
+      if (score > bestScore) { bestScore = score; found = k; }
+    });
+    return found;
+  }
+  window.__KS_PARENT_PICK = pickStudentUid;
 
   function renderToday(st) {
     $('today-date').textContent = st.today + ' (MYT)';
@@ -751,7 +770,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
         // Parent account has no own kv -> attempt read-only discovery under users/
         return fb.get(fb.ref(fb.db, 'users')).then(function (allSnap) {
           var all = allSnap.val() || {};
-          var found = Object.keys(all).find(function (k) { return k !== u.uid && all[k] && all[k].kv; });
+          var found = pickStudentUid(all, u.uid);
           if (found) {
             try { localStorage.setItem('ks:_parent_child_uid', found); } catch (e) {}
             $('inp-uid').value = found;
