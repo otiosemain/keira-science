@@ -96,6 +96,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     <div class="hactions">
       <a class="btn btn-ghost" href="./">← Study Hub</a>
       <button type="button" class="btn btn-light" id="btn-signin">🔑 Sign in with Google</button>
+      <select id="acct-sel" class="btn btn-light hidden" aria-label="Choose student account" style="max-width:100%"></select>
       <button type="button" class="btn btn-ghost hidden" id="btn-signout">Sign out</button>
     </div>
   </div>
@@ -485,7 +486,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
       qSplit.overall.struct.ok += st.ok; qSplit.overall.struct.tot += st.tot;
     });
 
-    return { today: today, subjects: subjects, daily: daily, stars: stars, overall: overall, unitMap: unitMap, repeatMistakes: repeatMistakes, singleMistakesCount: singleMistakesCount, qSplit: qSplit };
+    return { map: map, today: today, subjects: subjects, daily: daily, stars: stars, overall: overall, unitMap: unitMap, repeatMistakes: repeatMistakes, singleMistakesCount: singleMistakesCount, qSplit: qSplit };
   }
 
   // ---- Renderers ----
@@ -537,7 +538,31 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     $('t-items').textContent = String((day.items || []).length);
     $('t-stars').textContent = '⭐ ' + (+day.stars || 0);
     $('t-total-stars').textContent = 'Total hub: ⭐ ' + st.stars.total;
-    var scores = day.scores || [];
+    var scores = (day.scores || []).slice();
+    // Also include quiz/exam attempts whose ts falls on MYT today, even if the daily log missed them
+    st.subjects.forEach(function (info) {
+      var pfx = 'ks:' + info.slug + ':';
+      Object.keys(st.map || {}).forEach(function (k) {
+        if (k.indexOf(pfx) !== 0) return;
+        var sub = k.slice(pfx.length), m, kind;
+        if ((m = sub.match(/^unit-([^-]+)-quiz$/))) kind = 'quiz';
+        else if ((m = sub.match(/^exam-(.+)$/))) kind = 'exam';
+        else return;
+        var arr = J(st.map[k], []);
+        if (!Array.isArray(arr)) return;
+        arr.forEach(function (a) {
+          if (!a || !a.n) return;
+          var ts = +a.ts || 0;
+          var d = ts ? mytDate(ts) : (a.d || '');
+          if (d !== st.today) return;
+          var sc = kind === 'quiz' ? (+a.s || 0) : (+a.t || 0);
+          var pct = kind === 'exam' && a.p != null ? +a.p : Math.round(100 * sc / (+a.n || 1));
+          var dup = scores.some(function (x) { return x && x.s === info.slug && x.k === kind && +x.sc === sc && +x.n === +a.n && (ts ? Math.abs((+x.ts || 0) - ts) < 2000 : true); });
+          if (!dup) scores.push({ s: info.slug, u: kind === 'quiz' ? m[1] : m[1], k: kind, sc: sc, n: +a.n, p: pct, ts: ts });
+        });
+      });
+    });
+    scores.sort(function (a, b) { return (+a.ts || 0) - (+b.ts || 0); });
     $('t-scores-n').textContent = String(scores.length);
     $('t-subj-mins').innerHTML = subjChips.length ? subjChips.join('') : '<span class="empty">No active study time logged yet today.</span>';
 
@@ -750,45 +775,113 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     return fb.get(fb.ref(fb.db, 'users/' + uid + '/kv')).then(function (snap) {
       var val = snap.val();
       if (!val) return false;
-      $('auth-status').textContent = '☁ Connected (read-only) · Loaded synced progress';
+      var ls = kvLastTs(val);
+      $('auth-status').textContent = '☁ Connected (read-only)' + (acctLabel(uid) ? ' · ' + acctLabel(uid) : '') + (ls ? ' · Last synced ' + mytStamp(ls) : '') ;
       renderDashboard(kvToFlatMap(val));
       return true;
     });
   }
 
+  // Latest sync time across an account's study-hub keys (other apps' namespaces ignored)
+  function kvLastTs(kv) {
+    var mx = 0;
+    Object.keys(kv || {}).forEach(function (sEnc) {
+      var sn = dec(sEnc);
+      if (/phonics/i.test(sn)) return;
+      var bk = kv[sEnc] || {};
+      Object.keys(bk).forEach(function (kk) { var e = bk[kk]; if (e && +e.t > mx) mx = +e.t; });
+    });
+    return mx;
+  }
+  function mytStamp(ts) {
+    var d = new Date(+ts + 8 * 3600000);
+    return mytDate(+ts) + ' ' + ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2) + ' MYT';
+  }
+  // Candidate accounts under users/ with non-phonics study-hub progress
+  function listCandidates(all, myUid) {
+    var out = [];
+    Object.keys(all || {}).forEach(function (k) {
+      var kv = all[k] && all[k].kv; if (!kv) return;
+      var score = 0, subs = {}, lastTs = 0;
+      Object.keys(kv).forEach(function (sEnc) {
+        var sn = dec(sEnc), bk = kv[sEnc] || {};
+        if (/phonics/i.test(sn)) return;
+        var isLog = sn === 'hub' || sn === 'log';
+        if (!isLog && isReserved(sn)) return;
+        Object.keys(bk).forEach(function (kk) {
+          var key = dec(kk), e = bk[kk];
+          if (e && +e.t > lastTs) lastTs = +e.t;
+          if (isLog) { if ((sn === 'hub' && key === 'stars') || (sn === 'log' && key === 'daily')) score++; return; }
+          if (/^(unit-|exam-|tot-|mistakes$|drills$)/.test(key)) { score++; subs[sn.toLowerCase()] = 1; }
+        });
+      });
+      if (score > 0) out.push({ uid: k, isSelf: k === myUid, score: score, subjects: Object.keys(subs).length, lastTs: lastTs });
+    });
+    out.sort(function (a, b) { return b.score - a.score || b.lastTs - a.lastTs; });
+    return out;
+  }
+  function chooseCandidate(cands, myUid, savedUid) {
+    var others = cands.filter(function (c) { return !c.isSelf; });
+    var self = cands.filter(function (c) { return c.isSelf; })[0] || null;
+    if (savedUid) {
+      var sv = cands.filter(function (c) { return c.uid === savedUid; })[0];
+      if (sv && !(sv.isSelf && others.length)) return sv.uid;
+    }
+    if (others.length) return others[0].uid;
+    return self ? self.uid : null;
+  }
+  var candidates = [], viewerUid = null;
+  function acctLabel(uid) {
+    var idx = -1;
+    candidates.forEach(function (c, i) { if (c.uid === uid) idx = i; });
+    if (idx < 0) return '';
+    var c = candidates[idx];
+    return c.isSelf ? 'Your account' : ('Student ' + String.fromCharCode(65 + candidates.filter(function (x, i) { return !x.isSelf && i < idx; }).length));
+  }
+  function renderSwitcher(activeUid) {
+    var sel = $('acct-sel');
+    if (candidates.length < 2) { sel.classList.add('hidden'); return; }
+    sel.innerHTML = candidates.map(function (c) {
+      return '<option value="' + esc(c.uid) + '"' + (c.uid === activeUid ? ' selected' : '') + '>' + esc(acctLabel(c.uid)) + ' · ' + c.subjects + ' subject' + (c.subjects === 1 ? '' : 's') + (c.lastTs ? ' · synced ' + mytDate(c.lastTs) : '') + '</option>';
+    }).join('');
+    sel.classList.remove('hidden');
+  }
+  window.__KS_PARENT_CANDS = listCandidates;
+  window.__KS_PARENT_CHOOSE = chooseCandidate;
+
   function loadFromCloud(u) {
     $('rules-callout').classList.add('hidden');
-    var savedUid = '';
-    try { savedUid = localStorage.getItem('ks:_parent_child_uid') || ''; } catch (e) {}
-    if (savedUid) {
-      $('inp-uid').value = savedUid;
-      loadStudentKv(savedUid).then(function (ok) {
-        if (!ok) { $('link-box').classList.remove('hidden'); $('auth-status').textContent = 'No progress found for linked UID yet.'; }
-      }).catch(handleCloudError);
-      return;
-    }
-    // Try parent's private saved childUid, then own kv, then auto-discover under users/
-    fb.get(fb.ref(fb.db, 'users/' + u.uid + '/private/childUid')).then(function (s) {
-      var cid = s && s.val();
-      if (cid) {
-        $('inp-uid').value = cid;
-        return loadStudentKv(cid);
-      }
-      return loadStudentKv(u.uid).then(function (hasOwn) {
-        if (hasOwn) return true;
-        // Parent account has no own kv -> attempt read-only discovery under users/
-        return fb.get(fb.ref(fb.db, 'users')).then(function (allSnap) {
-          var all = allSnap.val() || {};
-          var found = pickStudentUid(all, u.uid);
-          if (found) {
-            try { localStorage.setItem('ks:_parent_child_uid', found); } catch (e) {}
-            $('inp-uid').value = found;
-            return loadStudentKv(found);
-          }
-          $('link-box').classList.remove('hidden');
-          $('auth-status').textContent = 'Signed in. No linked student progress found yet — enter the student UID below.';
-          return false;
+    viewerUid = u.uid;
+    var savedLocal = '';
+    try { savedLocal = localStorage.getItem('ks:_parent_child_uid') || ''; } catch (e) {}
+    // Parent accounts can read all of users/ (RTDB rules); a student account falls back to its own kv.
+    return fb.get(fb.ref(fb.db, 'users')).then(function (allSnap) {
+      var all = allSnap.val() || {};
+      return fb.get(fb.ref(fb.db, 'users/' + u.uid + '/private/childUid')).catch(function () { return null; }).then(function (ps) {
+        var saved = savedLocal || (ps && ps.val()) || '';
+        candidates = listCandidates(all, u.uid);
+        var pick = chooseCandidate(candidates, u.uid, saved);
+        if (pick) {
+          renderSwitcher(pick);
+          $('inp-uid').value = pick;
+          return loadStudentKv(pick);
+        }
+        candidates = [];
+        renderSwitcher(null);
+        return loadStudentKv(u.uid).then(function (ok) {
+          if (!ok) { $('link-box').classList.remove('hidden'); $('auth-status').textContent = 'Signed in. No linked student progress found yet — enter the student UID below.'; }
+          return ok;
         });
+      });
+    }).catch(function (err) {
+      var msg = String(err && (err.code || err.message) || err);
+      if (!/PERMISSION_DENIED|permission/i.test(msg)) throw err;
+      // Student signing in with their own account: load own kv (or a saved link if any)
+      candidates = []; renderSwitcher(null);
+      return loadStudentKv(savedLocal || u.uid).then(function (ok) {
+        if (!ok && savedLocal) return loadStudentKv(u.uid);
+        if (!ok) { $('link-box').classList.remove('hidden'); }
+        return ok;
       });
     }).catch(handleCloudError);
   }
@@ -826,6 +919,13 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
       fb.set(fb.ref(fb.db, 'users/' + curUser.uid + '/private/childUid'), uid).catch(function () {});
       loadStudentKv(uid).catch(handleCloudError);
     }
+  };
+  $('acct-sel').onchange = function () {
+    var uid = this.value; if (!uid || !fb || !curUser) return;
+    try { localStorage.setItem('ks:_parent_child_uid', uid); } catch (e) {}
+    // Remember choice ONLY under the viewer's own private node, never in any student's data
+    fb.set(fb.ref(fb.db, 'users/' + curUser.uid + '/private/childUid'), uid).catch(function () {});
+    loadStudentKv(uid).catch(handleCloudError);
   };
   $('btn-local').onclick = function () {
     var map = localStorageToFlatMap();
