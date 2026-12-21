@@ -720,7 +720,16 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
     if (fb) return Promise.resolve(fb);
     return Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js')])
       .then(function (m) {
-        var app = m[0].initializeApp(CFG), auth = m[1].getAuth(app);
+        var app;
+        try { app = m[0].getApp('parent'); } catch (e0) { app = m[0].initializeApp(CFG, 'parent'); }
+        var A = m[1], auth;
+        try {
+          auth = A.initializeAuth(app, {
+            persistence: [A.indexedDBLocalPersistence, A.browserLocalPersistence],
+            popupRedirectResolver: A.browserPopupRedirectResolver
+          });
+        } catch (e1) { auth = A.getAuth(app); }
+        var ready = function () { return auth.authStateReady ? auth.authStateReady().catch(function () {}) : Promise.resolve(); };
         fb = { A: m[1], D: m[2], auth: auth, db: m[2].getDatabase(app), ref: m[2].ref, get: m[2].get, set: m[2].set };
         m[1].onAuthStateChanged(auth, function (u) {
           curUser = u;
@@ -728,7 +737,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
           $('btn-signout').classList.toggle('hidden', !u);
           $('btn-refresh').classList.toggle('hidden', !u);
           if (u) loadFromCloud(u);
-          else $('auth-status').textContent = 'Signed out. Sign in with Google to read synced progress, or preview local device data.';
+          else ready().then(function () { if (!auth.currentUser) $('auth-status').textContent = 'Signed out. Sign in with Google to read synced progress, or preview local device data.'; });
         });
         return fb;
       });
@@ -827,7 +836,7 @@ th{font-size:12px;color:var(--muted);font-weight:700;background:#f8fafc}
 
   if (/^https?:$/.test(location.protocol)) {
     // Only auto-load Firebase if previously signed in on this origin
-    try { if (localStorage.getItem('ks:_auth') === '1' || localStorage.getItem('ks:_parent_child_uid')) loadFirebase().catch(function () {}); } catch (e) {}
+    loadFirebase().catch(function () {});   // always restore a persisted parent session; read-only, silent when offline
   }
 })();
 </script>

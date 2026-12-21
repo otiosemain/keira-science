@@ -519,7 +519,16 @@
     if (loading) return loading;
     loading = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js')])
       .then(function (m) {
-        var app = m[0].initializeApp(CFG), auth = m[1].getAuth(app);
+        var app;
+        try { app = m[0].getApp('keira'); } catch (e0) { app = m[0].initializeApp(CFG, 'keira'); }
+        var A = m[1], auth;
+        try {
+          auth = A.initializeAuth(app, {
+            persistence: [A.indexedDBLocalPersistence, A.browserLocalPersistence],
+            popupRedirectResolver: A.browserPopupRedirectResolver
+          });
+        } catch (e1) { auth = A.getAuth(app); }
+        var ready = function () { return auth.authStateReady ? auth.authStateReady().catch(function () {}) : Promise.resolve(); };
         fb = { A: m[1], D: m[2], auth: auth, db: m[2].getDatabase(app), ref: m[2].ref, get: m[2].get, update: m[2].update };
         m[1].onAuthStateChanged(auth, function (u) {
           KS.user = u;
@@ -527,7 +536,10 @@
             rawSet.call(LS, 'ks:_auth', '1');
             setUI('busy');
             pullAndMerge().then(afterSync).then(flush).catch(function (e) { setUI('err', e); });
-          } else { rawSet.call(LS, 'ks:_auth', '0'); if (!signingIn) setUI('out'); }
+          } else {
+            // A null user before the persisted session is restored is not a sign-out: wait for authStateReady().
+            ready().then(function () { if (!auth.currentUser && !signingIn) setUI('out'); });
+          }
         });
         return fb;
       });
@@ -547,7 +559,7 @@
     }).catch(function (e) { setUI(navigator.onLine === false ? 'offline' : 'err', e); })
       .then(function () { signingIn = false; if (!KS.user && KS.state === 'busy') setUI('out'); });
   }
-  function signOut() { flushActiveTime(); flush(); if (fb) fb.A.signOut(fb.auth).then(function () { setUI('out'); }); }
+  function signOut() { flushActiveTime(); flush(); if (fb) fb.A.signOut(fb.auth).then(function () { rawSet.call(LS, 'ks:_auth', '0'); setUI('out'); }); }
   KS.signIn = signIn; KS.signOut = signOut; KS.flush = flush;
   KS.readPrivate = function (name) {
     if (!fb || !KS.user) return Promise.reject(new Error('signed-out'));
@@ -605,10 +617,13 @@
     box = el('div', { 'class': 'ks-auth', id: 'ks-auth' });
     if (h) h.insertBefore(box, h.firstChild); else { box.style.cssText = 'position:fixed;top:6px;right:8px;z-index:50'; document.body.appendChild(box); }
     if (!/^https?:$/.test(location.protocol)) { setUI('file'); return; }
-    if (LS.getItem('ks:_auth') === '1') {
-      setUI('busy');
-      loadFirebase().catch(function (e) { setUI(navigator.onLine === false ? 'offline' : 'err', e); });
-    } else setUI('out');
+    // Always restore any persisted Firebase session on startup (no ks:_auth gate).
+    if (LS.getItem('ks:_auth') === '1') setUI('busy'); else setUI('out');
+    loadFirebase().catch(function (e) {
+      if (navigator.onLine === false) setUI('offline');
+      else if (LS.getItem('ks:_auth') === '1') setUI('err', e);
+      else setUI('out');
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
