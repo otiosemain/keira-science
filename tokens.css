@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Study Hub Design Tokens  ·  tokens.css
+   Shared by the older child's study hub (all subjects + Parent View) and the
+   younger child's phonics site (add class="younger" on <html> or <body>).
+   Spacing: 8px base scale (4px half-step only for tight inline gaps).
+   Reference: Apple Human Interface Guidelines (touch, type, accessibility);
+   spacing scale follows the 8px grid convention.
+   Load BEFORE each page's own <style>. Presentation only: this file defines
+   custom properties and must never be used to rename ids, classes, data-*
+   attributes, localStorage keys, lesson ids or Firebase app names.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: text pairs are >= 4.5:1, control borders >= 3:1 ---- */
+  --color-bg: #fffaf0;            /* page background */
+  --color-surface: #ffffff;       /* cards */
+  --color-surface-2: #f3f6fa;     /* quiet chips, secondary areas */
+  --color-ink: #25303b;           /* body text: 12.9:1 on bg */
+  --color-ink-2: #4a5563;         /* secondary text: 7.3:1 on bg */
+  --color-muted: #5b6673;         /* captions/meta: 5.6:1 on bg, 5.4:1 on surface-2 */
+  --color-on-accent: #ffffff;     /* text on primary / next / subject colours */
+
+  --color-primary: #1f5fa8;       /* main actions, links, current step: white text 6.4:1 */
+  --color-primary-hover: #184c87; /* white text 8.7:1 */
+  --color-primary-soft: #edf5ff;  /* current-step background */
+
+  --color-next: #1b7a4e;          /* THE Next-up button, solid (no gradient): white 5.3:1 */
+  --color-next-hover: #15613e;    /* white 7.5:1 */
+
+  --color-success: #1d6b3c;       /* correct: 5.8:1 on success-bg */
+  --color-success-bg: #e3f6ea;
+  --color-fix: #8a4b00;           /* "not yet, fix it": 6.2:1 on fix-bg (amber, never red) */
+  --color-fix-bg: #fff4d6;
+  --color-fix-border: #9a6a00;    /* 4.3:1 on fix-bg */
+
+  --color-star: #8a5300;          /* star count: 5.9:1 on star-bg */
+  --color-star-bg: #fff8dc;
+  --color-star-border: #a8740a;   /* 3.8:1 on star-bg */
+
+  --color-border: #d9e0e8;        /* decorative dividers only */
+  --color-border-strong: #74808e; /* outlines of buttons/inputs/answer cards: 4.0:1 on white */
+  --color-focus: #1f5fa8;         /* focus ring: 6.2:1 on bg */
+
+  /* Subject accents: identity only (headers, card stripes, titles). Never for state. */
+  --subject-science: #1f5fa8;     /* white text 6.4:1 */
+  --subject-math: #b23a26;        /* white text 6.0:1 */
+  --subject-chinese: #b03060;     /* white text 6.1:1 */
+  --subject-sejarah: #7a4e22;     /* white text 7.1:1 */
+  --subject-speaking: #5b34b8;    /* white text 8.0:1 */
+  --subject-accent: var(--color-primary); /* each subject page sets this to its own accent */
+
+  /* ---- Spacing: 8px base ---- */
+  --space-0: 0;
+  --space-1: 4px;    /* half-step: icon-to-label gaps only */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  /* ---- Radii ---- */
+  --radius-sm: 8px;    /* badges, small chips */
+  --radius-md: 12px;   /* buttons, answer cards, inputs */
+  --radius-lg: 16px;   /* cards, Next-up, star bar */
+  --radius-xl: 24px;   /* large panels, younger-child tiles */
+  --radius-pill: 999px;
+
+  /* ---- Type ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+    "Noto Sans", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC",
+    "Microsoft YaHei", "Hiragino Sans GB", "WenQuanYi Micro Hei", sans-serif;
+  --font-zh-kai: "Kaiti SC", "KaiTi", "STKaiti", "Noto Serif SC", serif; /* Chinese handwriting models only */
+
+  --text-xs: 0.8125rem;  /* 13px: badges/meta only, never instructions */
+  --text-sm: 0.875rem;   /* 14px: secondary English line under Chinese */
+  --text-md: 1rem;       /* 16px: buttons, answer text minimum */
+  --text-base: 1.0625rem;/* 17px: body */
+  --text-lg: 1.1875rem;  /* 19px: answer options, card titles */
+  --text-xl: 1.375rem;   /* 22px: section headings */
+  --text-2xl: 1.625rem;  /* 26px: page titles */
+  --text-3xl: 2rem;      /* 32px: hero numbers */
+
+  --leading-body: 1.6;   /* CJK needs >= 1.5; 1.6 keeps bilingual pairs readable */
+  --leading-tight: 1.35; /* headings */
+  --leading-ui: 1.4;     /* buttons, chips */
+
+  /* ---- Touch targets ---- */
+  --tap-min: 44px;       /* Apple HIG minimum 44x44 pt */
+  --tap-comfort: 48px;   /* default for kid-facing controls */
+  --tap-primary: 56px;   /* Next-up button */
+
+  /* ---- Layout ---- */
+  --content-max: 960px;
+  --content-pad: var(--space-4);
+  --bp-sm: 600px;        /* phone  */
+  --bp-md: 900px;        /* tablet */
+  --bp-lg: 1200px;       /* laptop */
+
+  /* ---- Motion ---- */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Elevation ---- */
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-raised: 0 4px 12px rgba(27, 122, 78, 0.22);
+  --focus-ring: 0 0 0 3px var(--color-surface), 0 0 0 6px var(--color-focus);
+}
+
+/* ---- Younger child (age 7) variant: same tokens, larger type and targets ---- */
+.younger, :root.younger {
+  --color-bg: #fdf3df;
+  --color-surface: #fffdf6;
+  --color-ink: #2b2d42;
+  --color-next: #b4530a;         /* white text 5.0:1 */
+  --color-next-hover: #8f4108;
+  --younger-coral: #c9373d;        /* white text 5.1:1 (replaces #ff6b6b, 2.8:1) */
+  --younger-sky: #1f6fbf;          /* white text 5.1:1 (replaces #3d9be9, 3.0:1) */
+  --younger-leaf: #237a36;         /* white text 5.4:1 (replaces #3fb950, 2.5:1) */
+  --younger-sun: #ffc233;          /* use dark ink on it: 8.4:1 */
+
+  --font-sans: "Andika", "Lexend", "Atkinson Hyperlegible", "Comic Neue",
+    "Chalkboard SE", "Trebuchet MS", Verdana, system-ui,
+    "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+
+  --text-xs: 0.875rem;   /* 14px floor */
+  --text-sm: 1rem;       /* 16px */
+  --text-md: 1.125rem;   /* 18px */
+  --text-base: 1.25rem;  /* 20px body */
+  --text-lg: 1.5rem;     /* 24px */
+  --text-xl: 1.75rem;    /* 28px */
+  --text-2xl: 2.25rem;   /* 36px */
+  --text-3xl: 3rem;      /* 48px */
+
+  --tap-min: 56px;
+  --tap-comfort: 64px;
+  --tap-primary: 72px;
+
+  --radius-md: 18px;
+  --radius-lg: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-base: 0ms; }
+}
