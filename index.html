@@ -1,22 +1,23 @@
 <!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>Keira 的学习站 · Keira's Study Site</title><style>:root{--c:#2f7fd1;--bg:#fffaf0;--ink:#25303b;--en:#1a6f8f}*{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(135deg,#2f7fd1,#6d4aa0);color:#fff;padding:18px 22px 20px}
+<link rel="icon" href="data:,"><title>Keira 的学习站 · Keira's Study Site</title><link rel="stylesheet" href="tokens.css"><style>:root{--c:#2f7fd1;--bg:#fffaf0;--ink:#25303b;--en:#1a6f8f}*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif);background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1f5fa8,#5b34b8);color:#fff;padding:18px 22px 20px}
 header .hi{font-size:17px;background:rgba(255,255,255,.2);display:inline-block;border-radius:14px;padding:4px 14px;margin-bottom:10px}.hi .en{font-size:14px;margin-left:6px}
 header h1{margin:0;font-size:28px}header h1 small{display:block;font-size:17px;font-weight:400;opacity:.92;margin-top:4px}
 main{max-width:960px;margin:0 auto;padding:18px 16px 36px}h2{color:#2f7fd1;margin:6px 0 12px}h2 .en{display:block;font-size:15px;font-weight:400;color:var(--en)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .subj{display:block;background:#fff;border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 2px 6px rgba(0,0,0,.08);border-left:8px solid var(--c);position:relative}
-a.subj:hover,a.subj:focus{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.15);outline:none}
-.subj .zh{font-size:23px;font-weight:700;color:var(--c)}.subj .en{font-size:14.5px;color:var(--en)}.subj .ms{font-size:13px;color:#778}
+a.subj:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.15)}
+a.subj:focus-visible,.subj a:focus-visible,.ql a:focus-visible{outline:3px solid var(--color-focus,#1f5fa8);outline-offset:2px}
+.subj .zh{font-size:23px;font-weight:700;color:var(--c)}.subj .en{font-size:14.5px;color:var(--en)}.subj .ms{font-size:13px;color:var(--color-muted,#5b6673)}
 .subj .ic{font-size:26px;margin-right:6px;vertical-align:-3px}
 .subj.soon{opacity:.62;border-left-style:dashed}.tag{position:absolute;top:12px;right:12px;font-size:12px;border-radius:999px;padding:2px 10px;background:#eef1f5;color:#556}
 .tag.live{background:#e3f6ea;color:#1e7b45;font-weight:700}
 .pg{margin-top:10px;font-size:13.5px}.bar{height:9px;background:#eef1f5;border-radius:9px;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;background:var(--c);width:0}
-.ql{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ql a{font-size:13px;background:#f3f6fa;border-radius:10px;padding:3px 9px;text-decoration:none;color:#234}
+.ql{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ql{gap:8px}.ql a{font-size:14px;background:var(--color-surface-2,#f3f6fa);border-radius:12px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:#234}
 .note{margin-top:22px;background:#fff;border-radius:14px;padding:14px 16px;color:#556;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.06)}.note .en{display:block;color:var(--en);margin-top:4px}
 footer{text-align:center;color:#889;font-size:12px;padding:8px 16px 28px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:24px}}</style></head><body><!--ks--><script>/*ks-core*/(function(){var S="hub",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="sync.js" defer></script>
+@media(max-width:599px){.grid{grid-template-columns:1fr}header h1{font-size:24px}}</style></head><body><!--ks--><script>/*ks-core*/(function(){var S="hub",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="sync.js" defer></script>
 <header><div class="hi">👋 Keira，你好！今天学什么？ <span class="en">Hi Keira! What shall we study today?</span></div>
 <h1>Keira 的学习站<small>Keira's Study Site · 五年级 Standard 5</small></h1></header>
 <main><h2>科目 Subjects<span class="en">选一个科目开始。中文在上，英文在下。 Pick a subject. Chinese first, English underneath.</span></h2>

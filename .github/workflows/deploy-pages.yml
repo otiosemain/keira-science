@@ -29,7 +29,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           # hub: root html (hub index + redirect stubs for old URLs) and the shared sync layer
-          cp .nojekyll *.html sync.js _site/
+          cp .nojekyll *.html sync.js tokens.css _site/
           [ -e voice.js ] && cp voice.js _site/
           # every subject folder (science/, math/, ...) is copied as-is
           for d in */; do

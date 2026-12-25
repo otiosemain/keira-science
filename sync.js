@@ -1041,16 +1041,17 @@
   var UX_CSS = [
     '.ks-starbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,#fff8dc,#ffefc2);border:2px solid #f2c94c;border-radius:16px;padding:10px 14px;margin:0 0 14px;box-shadow:0 2px 8px rgba(212,160,23,.14);color:#3a2b00;max-width:100%;box-sizing:border-box}',
     '.ks-star-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px}',
-    '.ks-star-count{font-size:21px;color:#b26a00}',
+    '.ks-star-count{font-size:22px;color:var(--color-star,#8a5300)}',
     '.ks-star-sub{font-size:13.5px;font-weight:600;background:rgba(255,255,255,.78);padding:4px 10px;border-radius:999px;color:#5c4300}',
     '.ks-star-help{min-height:44px;min-width:44px;padding:6px 12px;border-radius:12px;border:1.5px solid #e0b43c;background:#fff;color:#5c4300;font:inherit;font-size:13px;font-weight:600;cursor:pointer}',
     '.ks-star-rules{width:100%;font-size:13px;line-height:1.55;background:rgba(255,255,255,.86);border-radius:12px;padding:10px 12px;color:#4a3b10;margin-top:4px}',
-    '.ks-nextup{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#1f8a5b,#2da874);color:#fff;text-decoration:none;border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:0 4px 12px rgba(31,138,91,.22);min-height:56px;max-width:100%;box-sizing:border-box}',
-    '.ks-nextup:hover,.ks-nextup:focus{filter:brightness(1.04);outline:none}',
+    '.ks-nextup{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--color-next,#1b7a4e);color:#fff;text-decoration:none;border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:0 4px 12px rgba(31,138,91,.22);min-height:56px;max-width:100%;box-sizing:border-box}',
+    '.ks-nextup:hover{background:var(--color-next-hover,#15613e)}',
+    '.ks-nextup:focus-visible,.ks-nexttab:focus-visible,.ks-step:focus-visible,.ks-star-help:focus-visible,.ks-nudge:focus-visible{outline:3px solid var(--color-focus,#1f5fa8);outline-offset:3px}',
     '.ks-nextup-l{display:flex;align-items:center;gap:12px;min-width:0}',
     '.ks-nextup-ic{font-size:26px;flex:0 0 auto}',
     '.ks-nextup-txt{min-width:0}',
-    '.ks-nextup-tag{font-size:12px;font-weight:700;letter-spacing:.03em;opacity:.92;text-transform:uppercase}',
+    '.ks-nextup-tag{font-size:14px;font-weight:700;letter-spacing:.03em;opacity:.92;text-transform:uppercase}',
     '.ks-nextup-zh{font-size:17px;font-weight:700;word-break:break-word}',
     '.ks-nextup-en{font-size:13.5px;opacity:.94;word-break:break-word}',
     '.ks-nextup-go{flex:0 0 auto;background:rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}',
@@ -1060,12 +1061,15 @@
     '.ks-nudge-pill{background:#fff;border:1.5px solid #8fb2e6;color:#275399;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}',
     '.ks-stepstrip{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;background:#fff;border:1.5px solid #dde6f0;border-radius:14px;padding:8px;margin:0 0 14px;box-shadow:0 2px 6px rgba(0,0,0,.04);max-width:100%;box-sizing:border-box}',
     '.ks-step{flex:1 1 88px;min-height:44px;padding:6px 8px;border-radius:10px;border:1.5px solid #d7e2ee;background:#f7fafd;color:#334;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.25;box-sizing:border-box}',
-    '.ks-step .ks-st-en{font-size:11px;font-weight:400;opacity:.82}',
+    '.ks-step .ks-st-en{font-size:13px;font-weight:400;opacity:.82}',
     '.ks-step.done{background:#e7f7ee;border-color:#5bb884;color:#17633a}',
     '.ks-step.cur{border-color:#2f7fd1;box-shadow:0 0 0 2px rgba(47,127,209,.22);background:#edf5ff;color:#184f8f}',
     '.ks-nexttab-wrap{margin:20px 0 6px;display:flex;justify-content:flex-end}',
     '.ks-nexttab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;border:0;background:linear-gradient(135deg,#2f7fd1,#1f8a5b);color:#fff;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 3px 10px rgba(47,127,209,.22);max-width:100%;box-sizing:border-box}',
     '@media(max-width:500px){.ks-nextup{flex-direction:column;align-items:stretch}.ks-nextup-go{justify-content:center}.ks-nexttab-wrap{justify-content:stretch}.ks-nexttab{width:100%}}',
+    '.ks-nextup-left,.ks-steps-left{font-size:14px;font-weight:600}',
+    '.ks-nextup-left{opacity:.95;margin-top:2px}',
+    '.ks-steps-left{flex:1 1 100%;color:var(--color-ink-2,#4a5563);padding:0 4px}',
     '@media print{.ks-starbar,.ks-nextup,.ks-nudge,.ks-stepstrip,.ks-nexttab-wrap{display:none}}'
   ].join('');
 
@@ -1117,6 +1121,15 @@
     };
   }
 
+  // ---- Remaining steps (read-only, computed from progress already read; no storage writes) ----
+  function stepsLeftInUnit(up) { var n = 0; STEP_META.forEach(function (st) { if (!up.steps[st.id]) n++; }); return n; }
+  function unitsLeftInSubject(subj) {
+    var left = 0, steps = 0;
+    getUnitsForSubject(subj).forEach(function (u) { var up = getUnitProgress(subj, u); if (!up.allDone) { left++; steps += stepsLeftInUnit(up); } });
+    return { units: left, steps: steps };
+  }
+  function leftLine(zh, en) { return '<div class="ks-nextup-left">' + zh + ' · ' + en + '</div>'; }
+
   // ---- Render Next-Up Card & Gentle 3-Mistake Nudge (Hub & Subject Home) ----
   function renderHomeCues(page) {
     var main = document.querySelector('main');
@@ -1127,6 +1140,8 @@
     var next = null;
     if (page.kind === 'subject-home' && page.subj) {
       next = findNextForSubject(page.subj, '');
+      var ul = unitsLeftInSubject(page.subj);
+      if (ul.units > 0) next.left = leftLine('还剩 ' + ul.units + ' 个单元', ul.units + (ul.units === 1 ? ' unit left' : ' units left'));
       // Hide legacy Sejarah #next so there is strictly ONE obvious Next-up button
       var oldNext = document.getElementById('next');
       if (oldNext && oldNext.tagName === 'A' && oldNext.id !== 'ks-nextup') oldNext.style.display = 'none';
@@ -1141,7 +1156,10 @@
       }
       if (picked) {
         var nxt = findNextForSubject(picked.slug, picked.slug + '/');
+        var hl = 0;
+        subjects.forEach(function (si) { hl += unitsLeftInSubject(si.slug).units; });
         next = {
+          left: hl > 0 ? leftLine('还剩 ' + hl + ' 个单元', hl + (hl === 1 ? ' unit left' : ' units left')) : '',
           href: nxt.href,
           zh: picked.ic + ' ' + picked.zh + ' · ' + nxt.zh,
           en: picked.en + ' · ' + nxt.en
@@ -1161,7 +1179,7 @@
         '<div class="ks-nextup-l"><span class="ks-nextup-ic">▶️</span>' +
         '<div class="ks-nextup-txt"><div class="ks-nextup-tag">下一步 · Next up</div>' +
         '<div class="ks-nextup-zh">' + next.zh + '</div>' +
-        '<div class="ks-nextup-en">' + next.en + '</div></div></div>' +
+        '<div class="ks-nextup-en">' + next.en + '</div>' + (next.left || '') + '</div></div>' +
         '<span class="ks-nextup-go">继续 Go ➜</span>';
     }
 
@@ -1238,6 +1256,11 @@
     }
 
     strip.innerHTML = '';
+    var leftN = stepsLeftInUnit(up);
+    var leftEl = document.createElement('div');
+    leftEl.className = 'ks-steps-left';
+    leftEl.textContent = leftN > 0 ? ('还剩 ' + leftN + ' 步 · ' + leftN + (leftN === 1 ? ' step left' : ' steps left')) : '全部完成！ All steps done! ⭐';
+    strip.appendChild(leftEl);
     STEP_META.forEach(function (st, idx) {
       var done = !!up.steps[st.id];
       var cls = 'ks-step' + (done ? ' done' : '') + (cur === st.id ? ' cur' : '');
@@ -1245,6 +1268,7 @@
         '<span>' + (done ? '✅ ' : (idx + 1) + '. ') + st.ic + ' ' + st.zh + '</span>' +
         '<span class="ks-st-en">' + st.en + '</span>'
       );
+      if (cur === st.id) b.setAttribute('aria-current', 'step');
       b.onclick = function () { goTab(st.id); renderUnitCues(page); };
       strip.appendChild(b);
     });
