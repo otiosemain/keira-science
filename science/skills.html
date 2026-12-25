@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ks-voice" content="1"><title>答题技巧和题型练习 Exam skills · Keira</title><style>
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ks-voice" content="1"><title>答题技巧和题型练习 Exam skills · Keira</title><link rel="stylesheet" href="../tokens.css"><style>
 :root{--c:#6d4aa0;--bg:#fffaf0;--ink:#25303b;--en:#1a6f8f;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei","SimHei","WenQuanYi Micro Hei",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -45,7 +45,7 @@ header .en mark{background:#e6f7ff}
 .tbadge{font-size:11px;background:#e2f5e6;color:#1d7a3a;border-radius:9px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
 /* flashcards */
 .deckbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.btn{border:0;background:var(--c);color:#fff;font:inherit;font-size:16px;padding:8px 16px;border-radius:10px;cursor:pointer}
+.btn{border:0;background:var(--c);color:#fff;font:inherit;font-size:16px;padding:8px 16px;border-radius:12px;cursor:pointer;min-height:48px}
 .btn.alt{background:#e6e9ee;color:#333}.btn.good{background:#2e9e5b}.btn.bad{background:#d9534f}
 .btn:disabled{opacity:.4;cursor:default}
 .scene{perspective:1000px;margin:10px auto;max-width:620px}
@@ -66,9 +66,9 @@ header .en mark{background:#e6f7ff}
 .opt{border:2px solid #cfd8e0;background:#fff;border-radius:12px;padding:10px 14px;text-align:left;font:inherit;cursor:pointer}
 .opt .zh{font-size:19px}.opt .en{font-size:14px;color:var(--en)}
 .opt:hover:not(:disabled){border-color:var(--c);background:#fffbe9}
-.opt.right{border-color:#2e9e5b;background:#e3f6ea}.opt.wrong{border-color:#d9534f;background:#fde7e6}
+.opt.right{border-color:#2e9e5b;background:#e3f6ea}.opt.wrong{border-color:var(--color-fix-border,#9a6a00);background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}
 .fb{display:none;border-radius:12px;padding:12px 14px;margin-top:8px}
-.fb.show{display:block}.fb.ok{background:#e3f6ea}.fb.no{background:#fde7e6}
+.fb.show{display:block}.fb.ok{background:#e3f6ea}.fb.no{background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}
 .fb .zh{font-size:17px}.fb .en{font-size:14px;color:var(--en)}.fb .src{margin:6px 0 0}
 .score{text-align:center;padding:20px}.score .big{font-size:56px;font-weight:800;color:var(--c)}
 .wrongs li{margin:8px 0}
@@ -115,7 +115,7 @@ table.cmp tr:nth-child(even) td{background:color-mix(in srgb,var(--c) 6%,#fff)}t
 .tag{display:inline-block;background:#ffe9a8;color:#7a5a00;border-radius:8px;font-size:12px;padding:1px 8px;margin-left:6px}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.mode{font-size:18px;padding:14px}.mode small{font-size:13px;opacity:.9}
 table.mt{width:100%;border-collapse:collapse;margin:12px 0}table.mt td{padding:6px;border-bottom:1px dashed #ddd;vertical-align:middle}table.mt td:first-child{width:45%}
-table.mt select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid #cfd8e0;max-width:100%}select.right{border-color:#2e9e5b;background:#e3f6ea}select.wrong{border-color:#d9534f;background:#fde7e6}
+table.mt select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid #cfd8e0;max-width:100%}select.right{border-color:#2e9e5b;background:#e3f6ea}select.wrong{border-color:var(--color-fix-border,#9a6a00);background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}
 .ordpick{display:grid;gap:8px;margin:12px 0}.ordans{background:#f6f9fc;border-radius:10px;min-height:40px;padding:8px 8px 8px 34px;font-size:17px}
 @media(max-width:640px){.modes{grid-template-columns:1fr}}
 footer{text-align:center;color:#889;font-size:12px;padding:20px}
@@ -134,7 +134,7 @@ footer{text-align:center;color:#889;font-size:12px;padding:20px}
 .misc{background:#fff0ee;border-radius:12px;padding:8px 12px;margin:8px 0}.misc .mw{color:#a3271d;margin-top:4px}.misc .mr{color:#1d6b3c;margin-top:2px}.misc .mw .en,.misc .mr .en{display:block;margin-left:22px}
 .lq{background:#f6f3ff;border-radius:12px;padding:8px 12px;margin:8px 0}.lqq{font-weight:700;font-size:14px;color:#6a4fb3}.lqt{margin:2px 0 6px}.lqt .zh{font-weight:700;font-size:17px}.lqq .zh{font-weight:700}.lqq span.en{display:block;font-weight:400}
 .lopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lo{font:inherit;font-size:16px;text-align:left;border:2px solid #cfd8e0;background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer}.lo .en{display:block;font-size:13px;color:var(--en)}
-.lo.right{border-color:#2e9e5b;background:#e3f6ea}.lo.wrong{border-color:#d9534f;background:#fde7e6}.lo:disabled{cursor:default;color:inherit}
+.lo.right{border-color:#2e9e5b;background:#e3f6ea}.lo.wrong{border-color:var(--color-fix-border,#9a6a00);background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}.lo:disabled{cursor:default;color:inherit}
 .lfb,.lans{margin-top:8px;background:#fff;border-radius:10px;padding:8px 10px;border:1px solid #e3dcf7}.lres{font-weight:700;margin-bottom:2px}
 .lsrc{font-size:12px;color:#889;margin-top:4px}
 .big{background:#fff8d8;border:2px solid #f0c541;border-radius:14px;padding:10px 14px;margin:12px 0}.big .zh{font-size:18px;font-weight:700}
@@ -195,6 +195,9 @@ h2.st{color:var(--c);margin:22px 0 10px}h2.st .en{display:block;font-size:15px;f
 .mlist{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 6px rgba(0,0,0,.06)}.mlist li{margin:6px 0}.dots{letter-spacing:2px;color:#2e9e5b;margin-left:6px}
 .mstat{margin-top:8px;font-weight:700;text-align:center}.ctxl{background:#f3f6fa;border-radius:8px;padding:4px 8px;margin:4px 0}.ctxl .zh{font-size:15px}.ctxl .en{font-size:13px}
 @media(max-width:640px){.mdash{grid-template-columns:1fr}}
+:focus-visible{outline:3px solid var(--color-focus,#1f5fa8);outline-offset:2px}nav button:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--color-focus,#1f5fa8);outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (max-width:599px){select{width:100%;max-width:100%}}
+a.btn{display:inline-flex;align-items:center;box-sizing:border-box}
 </style></head><body><!--ks--><script>/*ks-core*/(function(){var S="science",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="../voice.js" data-dir="audio/skills/" defer></script><header><div class="hi">🎯 拿分秘诀 <span class="en">How to score</span></div><h1>📘 答题技巧和题型练习<small>Exam skills: question types, answer templates, keywords and data practice</small></h1>
 <p><a href="./" style="color:#fff">🏠 首页 Home</a> · <a href="exam.html" style="color:#fff">📝 考试练习 Exam practice</a> · <a href="mistakes.html" style="color:#fff">🔁 我的错题本 My mistakes</a> · <a href="exam-guide.html" style="color:#fff">📘 C 组答题技巧 Section C guide</a></p></header>
 <main>
