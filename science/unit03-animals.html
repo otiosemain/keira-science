@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>五年级科学 Unit 3 动物 · Std 5 Science Animals</title><style>
+<title>五年级科学 Unit 3 动物 · Std 5 Science Animals</title><link rel="stylesheet" href="../tokens.css"><style>
 :root{--c:#2e9e5b;--bg:#fffaf0;--ink:#25303b;--en:#1a6f8f;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei","SimHei","WenQuanYi Micro Hei",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -43,11 +43,11 @@ mark{background:#fff0a6;padding:0 3px;border-radius:4px;font-weight:700;color:in
 header mark{color:#25303b}
 header .en mark{background:#e6f7ff}
 .opt{color:var(--ink)}.opt:disabled{color:var(--ink);cursor:default}.opt:disabled .en{color:var(--en)}
-.xbadge{font-size:11px;background:#e8e0ff;color:#5a3fb0;border-radius:9px;padding:1px 7px;vertical-align:middle}
-.tbadge{font-size:11px;background:#e2f5e6;color:#1d7a3a;border-radius:9px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
+.xbadge{font-size:13px;background:#e8e0ff;color:#5a3fb0;border-radius:9px;padding:1px 7px;vertical-align:middle}
+.tbadge{font-size:13px;background:#e2f5e6;color:#1d7a3a;border-radius:9px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
 /* flashcards */
 .deckbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.btn{border:0;background:var(--c);color:#fff;font:inherit;font-size:16px;padding:8px 16px;border-radius:10px;cursor:pointer}
+.btn{border:0;background:var(--c);color:#fff;font:inherit;font-size:16px;padding:8px 16px;border-radius:12px;cursor:pointer;min-height:48px}
 .btn.alt{background:#e6e9ee;color:#333}.btn.good{background:#2e9e5b}.btn.bad{background:#d9534f}
 .btn:disabled{opacity:.4;cursor:default}
 .scene{perspective:1000px;margin:10px auto;max-width:620px}
@@ -68,9 +68,9 @@ header .en mark{background:#e6f7ff}
 .opt{border:2px solid #cfd8e0;background:#fff;border-radius:12px;padding:10px 14px;text-align:left;font:inherit;cursor:pointer}
 .opt .zh{font-size:19px}.opt .en{font-size:14px;color:var(--en)}
 .opt:hover:not(:disabled){border-color:var(--c);background:#fffbe9}
-.opt.right{border-color:#2e9e5b;background:#e3f6ea}.opt.wrong{border-color:#d9534f;background:#fde7e6}
+.opt.right{border-color:#2e9e5b;background:#e3f6ea}.opt.wrong{border-color:var(--color-fix-border,#9a6a00);background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}
 .fb{display:none;border-radius:12px;padding:12px 14px;margin-top:8px}
-.fb.show{display:block}.fb.ok{background:#e3f6ea}.fb.no{background:#fde7e6}
+.fb.show{display:block}.fb.ok{background:#e3f6ea}.fb.no{background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}
 .fb .zh{font-size:17px}.fb .en{font-size:14px;color:var(--en)}.fb .src{margin:6px 0 0}
 .score{text-align:center;padding:20px}.score .big{font-size:56px;font-weight:800;color:var(--c)}
 .wrongs li{margin:8px 0}
@@ -117,7 +117,7 @@ table.cmp tr:nth-child(even) td{background:color-mix(in srgb,var(--c) 6%,#fff)}t
 .tag{display:inline-block;background:#ffe9a8;color:#7a5a00;border-radius:8px;font-size:12px;padding:1px 8px;margin-left:6px}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.mode{font-size:18px;padding:14px}.mode small{font-size:13px;opacity:.9}
 table.mt{width:100%;border-collapse:collapse;margin:12px 0}table.mt td{padding:6px;border-bottom:1px dashed #ddd;vertical-align:middle}table.mt td:first-child{width:45%}
-table.mt select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid #cfd8e0;max-width:100%}select.right{border-color:#2e9e5b;background:#e3f6ea}select.wrong{border-color:#d9534f;background:#fde7e6}
+table.mt select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid #cfd8e0;max-width:100%}select.right{border-color:#2e9e5b;background:#e3f6ea}select.wrong{border-color:var(--color-fix-border,#9a6a00);background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}
 .ordpick{display:grid;gap:8px;margin:12px 0}.ordans{background:#f6f9fc;border-radius:10px;min-height:40px;padding:8px 8px 8px 34px;font-size:17px}
 @media(max-width:640px){.modes{grid-template-columns:1fr}}
 footer{text-align:center;color:#889;font-size:12px;padding:20px}
@@ -136,7 +136,7 @@ footer{text-align:center;color:#889;font-size:12px;padding:20px}
 .misc{background:#fff0ee;border-radius:12px;padding:8px 12px;margin:8px 0}.misc .mw{color:#a3271d;margin-top:4px}.misc .mr{color:#1d6b3c;margin-top:2px}.misc .mw .en,.misc .mr .en{display:block;margin-left:22px}
 .lq{background:#f6f3ff;border-radius:12px;padding:8px 12px;margin:8px 0}.lqq{font-weight:700;font-size:14px;color:#6a4fb3}.lqt{margin:2px 0 6px}.lqt .zh{font-weight:700;font-size:17px}.lqq .zh{font-weight:700}.lqq span.en{display:block;font-weight:400}
 .lopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lo{font:inherit;font-size:16px;text-align:left;border:2px solid #cfd8e0;background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer}.lo .en{display:block;font-size:13px;color:var(--en)}
-.lo.right{border-color:#2e9e5b;background:#e3f6ea}.lo.wrong{border-color:#d9534f;background:#fde7e6}.lo:disabled{cursor:default;color:inherit}
+.lo.right{border-color:#2e9e5b;background:#e3f6ea}.lo.wrong{border-color:var(--color-fix-border,#9a6a00);background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}.lo:disabled{cursor:default;color:inherit}
 .lfb,.lans{margin-top:8px;background:#fff;border-radius:10px;padding:8px 10px;border:1px solid #e3dcf7}.lres{font-weight:700;margin-bottom:2px}
 .lsrc{font-size:12px;color:#889;margin-top:4px}
 .big{background:#fff8d8;border:2px solid #f0c541;border-radius:14px;padding:10px 14px;margin:12px 0}.big .zh{font-size:18px;font-weight:700}
@@ -189,7 +189,7 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 .lvis .vroles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
 .lvis .vrole{display:flex;gap:6px;align-items:flex-start;text-align:left;min-height:48px;border:2px solid #cfd8e0;background:#fff;border-radius:12px;padding:6px 8px;font:inherit;cursor:pointer}
 .lvis .vrole[aria-pressed=true][data-r=man]{border-color:#d35400;background:#fff1e6}.lvis .vrole[aria-pressed=true][data-r=res]{border-color:#1f7a4d;background:#e8f7ee}.lvis .vrole[aria-pressed=true][data-r=con]{border-color:#5d4037;background:#f3ebe7}
-.lvis .vri{font-size:20px;line-height:1.2}.lvis .vrt{display:flex;flex-direction:column;min-width:0}.lvis .vrt .zh{font-size:14.5px}.lvis .vrt .en{font-size:12px;color:var(--en)}.lvis .vrt .vrs{font-size:12.5px;color:#555}.lvis .vrt .en.vrs{font-size:11.5px}
+.lvis .vri{font-size:20px;line-height:1.2}.lvis .vrt{display:flex;flex-direction:column;min-width:0}.lvis .vrt .zh{font-size:14.5px}.lvis .vrt .en{font-size:12px;color:var(--en)}.lvis .vrt .vrs{font-size:12.5px;color:#555}.lvis .vrt .en.vrs{font-size:13px}
 .lvis .vex{background:#fff;border-radius:10px;padding:6px 10px;margin:4px 0;border-left:5px solid #f0c24b}.lvis .vex .zh{font-size:16px}.lvis .vex .en{font-size:13.5px;color:var(--en)}
 .lvis .vsvg{width:100%;height:auto;display:block;border:1px solid #e6e1c8;border-radius:10px;margin:6px 0}
 .lvis .g-man,.lvis .g-res,.lvis .g-con{opacity:.55}
@@ -250,9 +250,9 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 
 .lvis .vsyss{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
 .lvis .vsys{display:flex;flex-direction:column;align-items:center;text-align:center;border:2px solid #e3e6ea;background:#f7f8fa;border-radius:10px;padding:4px 2px;opacity:.45}
-.lvis .vsys .zh{font-size:14px}.lvis .vsys .en{font-size:11px;color:var(--en)}
+.lvis .vsys .zh{font-size:14px}.lvis .vsys .en{font-size:13px;color:var(--en)}
 .lvis .vsys.on{opacity:1;border-color:#1f7a4d;background:#e8f7ee}
-.lvis .vhab .vrt .zh{font-size:13.5px}.lvis .vhab .vrt .en{font-size:11px}
+.lvis .vhab .vrt .zh{font-size:13.5px}.lvis .vhab .vrt .en{font-size:13px}
 .lvis .vsys{transition:none}@media (prefers-reduced-motion:no-preference){.lvis .vsys{transition:all .25s}}
 
 .lvis .vgh{margin:8px 0 2px;font-size:15px;color:#8a6500}.lvis .vgh .en{font-size:12.5px;color:var(--en)}
@@ -271,20 +271,20 @@ textarea.dta,textarea.xbt{width:100%;min-height:58px;font:inherit;font-size:16px
 
 .lvis .vchain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:center;background:#fff;border-radius:10px;padding:8px;margin:6px 0;min-height:48px}
 .lvis .vslot{min-width:52px;padding:4px 6px;border:2px dashed #cfd8e0;border-radius:8px;text-align:center;font-weight:700;font-size:14px;color:#999}
-.lvis .vslot.f{border-style:solid;border-color:#1f7a4d;background:#e8f7ee;color:#1d5c38}.lvis .vslot .en{display:block;font-size:10px;font-weight:400;color:var(--en)}
-.lvis .vslot .vrole2{display:block;font-size:10px;color:#8a6500}
+.lvis .vslot.f{border-style:solid;border-color:#1f7a4d;background:#e8f7ee;color:#1d5c38}.lvis .vslot .en{display:block;font-size:13px;font-weight:400;color:var(--en)}
+.lvis .vslot .vrole2{display:block;font-size:13px;color:#8a6500}
 .lvis .varr{font-weight:800;color:#e08a00}
 .lvis .vobj:disabled{opacity:.45}
 .lvis .vwcs .vobj{justify-content:center;text-align:center}.lvis .vwcs .vrt{align-items:center}
 .lvis .vwe{transition:none}.lvis[data-vis=web][data-c] .vwe{opacity:.25}.lvis[data-vis=web] .vwe.on{opacity:1;stroke:#e08a00;stroke-width:4;marker-end:url(#vwo)}
 .lvis[data-vis=web][data-c] .vwn{opacity:.35}.lvis[data-vis=web] .vwn.on{opacity:1}.lvis[data-vis=web] .vwn.on rect{stroke:#e08a00;fill:#fff8e1}
 .lvis .vwt .zh,.lvis .vwt .en{display:block}.lvis .vwt .en{font-size:13px;color:var(--en)}.lvis .vwt b{font-size:inherit}
-</style></head>
+:focus-visible{outline:3px solid var(--color-focus,#1f5fa8);outline-offset:2px}nav button:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--color-focus,#1f5fa8);outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head>
 <body><!--ks--><script>/*ks-core*/(function(){var S="science",G={"science": [["yc5sci-", "unit-"], ["yc5exam-", "exam-"]]};window.KS_SUBJECT=S;try{var L=localStorage;Object.keys(G).forEach(function(s){var f='ks:_mig:'+s;if(L.getItem(f))return;var ks=[];for(var i=0;i<L.length;i++)ks.push(L.key(i));ks.forEach(function(k){G[s].forEach(function(m){if(k.indexOf(m[0])===0){var n='ks:'+s+':'+m[1]+k.slice(m[0].length);if(L.getItem(n)===null)L.setItem(n,L.getItem(k));}});});L.setItem(f,'1');});}catch(e){}})();</script><script src="../sync.js" defer></script><script src="../voice.js" data-dir="audio/unit03-animals/" defer></script>
 <header><div class="hi">👋 Keira，你好！今天也一起加油吧！ <span class="en">Hi Keira! Let's learn something new today!</span></div><p style="margin:8px 0 0"><a href="./" style="color:#fff;text-decoration:none;font-size:15px;opacity:.95">🏠 首页 Home</a></p><h1><span class="uic">🐾</span>单元 3：动物<small>Unit 3: Animals</small></h1>
 <p>这一单元学习动物怎样<mark>保护自己</mark>、<mark>适应恶劣气候</mark>、<mark>繁殖后代</mark>，以及生物之间的<mark>食物链</mark>和<mark>食物网</mark>。<br><span class="en">This unit covers how animals <mark>protect themselves</mark>, <mark>adapt to harsh climates</mark>, <mark>reproduce</mark>, and the <mark>food chains</mark> and <mark>food webs</mark> between living things.</span></p>
 <p style="font-size:12px;opacity:.85">五年级科学 Year 5 Science · KSSR Semakan · 来源 Source: S1 p.18-27 (Tunas Pelangi 科学 5A)</p><p class="covrow">📅 考试范围 Exam coverage: <span class="covb sm" style="--cc:#2e9e5b">🟢 年中考试 <span class="en">Mid-year exam</span></span><span class="covb sm" style="--cc:#c0392b">🔴 年终考试 UASA <span class="en">Year-end UASA</span></span></p></header>
-<nav><button class="on" data-p="learn">🎓 学习 Learn</button><button data-p="notes">📖 笔记 Notes</button><button data-p="cards">🃏 闪卡 Flashcards (54)</button><button data-p="quiz">✅ 题库 Quiz (44)</button><button data-p="summary">📄 总结 Summary</button><button data-p="score">🎯 拿分 Score</button><a class="navx" href="exam-unit03.html">📝 考试练习 Exam practice</a></nav>
+<nav><button class="on" data-p="learn">🎓 学习 Learn</button><button data-p="notes">📖 笔记 Notes</button><button data-p="cards">🃏 闪卡 Flashcards (54)</button><button data-p="quiz">✅ 题库 Quiz (44)</button><button data-p="score">🎯 拿分 Score</button><button data-p="summary">📄 总结 Summary</button><a class="navx" href="exam-unit03.html">📝 考试练习 Exam practice</a></nav>
 <main>
 <div class="prog"><div>🎓 学会的课 Lessons learned<b id="p-learn"></b><div class="pgbar"><i id="p-lbar"></i></div></div><div>📖 已读小节 Sections read<b id="p-read"></b><div class="pgbar"><i id="p-rbar"></i></div></div><div>🃏 记得的闪卡 Cards known<b id="p-cards"></b><div class="pgbar"><i id="p-cbar"></i></div></div><div>🏆 最好测验成绩 Best quiz score<b id="p-quiz"></b></div></div>
 <div id="learn" class="pane on"><div class="lintro"><b>🎓 怎样学？</b> 一步一步读，每一步后回答“想一想”，学完一课就按“我学会了”。学完再到 <b>📖 笔记</b> 复习。<div class="en"><b>How to learn:</b> read one step at a time, answer each “Check” question, then tick “I've learned this”. Afterwards revise in <b>📖 Notes</b>.</div></div>
@@ -654,7 +654,7 @@ function renderQ(){
 function finish(ok,q,extra){
   const id=qs[qi]; if(ok){score++; wset.delete(id);} else {wrong.push(id); wset.add(id);} saveW(); if(window.KSM) KSM.mark(q.id, ok, 'u:'+D.id);
   const fb=$('#fb'); fb.className='fb show '+(ok?'ok':'no');
-  fb.innerHTML = `<div class="zh"><b>${ok?'✔ 答对了！':'✘ 答错了。'}</b> ${esc(q.ez)}</div><div class="en"><b>${ok?'Correct!':'Not quite.'}</b> ${esc(q.ee)}</div>${ok?'':extra}<div class="src">来源 Source: ${esc(q.s)}</div>`;
+  fb.innerHTML = `<div class="zh"><b>${ok?'✔ 答对了！':'↻ 差一点，再试一次！'}</b> ${esc(q.ez)}</div><div class="en"><b>${ok?'Correct!':'Almost! Try again.'}</b> ${esc(q.ee)}</div>${ok?'':extra}<div class="src">来源 Source: ${esc(q.s)}</div>`;
   $('#nq').style.display='inline-block';
 }
 function ansText(q){ if(q.t==='match')return q.p.map(p=>esc(p[0])+'→'+esc(p[2])).join('；'); if(q.t==='order')return q.it.map(x=>esc(x[0])).join(' → '); return esc(q.o[q.a][0])+' / '+esc(q.o[q.a][1]); }
@@ -673,7 +673,7 @@ qmenu();
 document.querySelectorAll('.lrv').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling; a.hidden=!a.hidden; b.classList.toggle('on',!a.hidden);});
 document.querySelectorAll('.lq[data-a]').forEach(q=>{const a=+q.dataset.a, bs=[...q.querySelectorAll('.lo')];
   bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k, ok=k===a; bs.forEach(x=>{x.disabled=true; if(+x.dataset.k===a)x.classList.add('right');}); if(!ok)b.classList.add('wrong');
-    const fb=q.querySelector('.lfb'); fb.hidden=false; fb.querySelector('.lres').innerHTML=ok?'✔ 答对了！ <span class="en">Correct!</span>':'✘ 再想想。绿色的才是正确答案。 <span class="en">Not quite – the green one is correct.</span>';
+    const fb=q.querySelector('.lfb'); fb.hidden=false; fb.querySelector('.lres').innerHTML=ok?'✔ 答对了！ <span class="en">Correct!</span>':'↻ 差一点，再试一次！绿色的才是正确答案。 <span class="en">Almost! Try again – the green one is correct.</span>';
     try{const s=JSON.parse(localStorage.getItem(KEY+'-lchk')||'{}'); s[[...document.querySelectorAll('.lq[data-a]')].indexOf(q)]=ok?1:0; localStorage.setItem(KEY+'-lchk',JSON.stringify(s));}catch(e){} });});
 let ld={}; try{ld=JSON.parse(localStorage.getItem(KEY+'-learn')||'{}')}catch(e){}
 document.querySelectorAll('.ld').forEach(b=>b.onclick=()=>{ld[b.dataset.l]=!ld[b.dataset.l]; try{localStorage.setItem(KEY+'-learn',JSON.stringify(ld))}catch(e){} prog();});
@@ -703,7 +703,7 @@ function ksDone(id){try{var K='ks:'+(window.KS_SUBJECT||'science')+':drills',o=J
 document.querySelectorAll('.dbtn').forEach(function(b){b.onclick=function(){var a=b.nextElementSibling;a.hidden=!a.hidden;b.classList.toggle('on',!a.hidden);var d=b.closest('.drill');if(d&&!a.hidden)ksDone(d.dataset.id);};});
 document.querySelectorAll('.dq[data-a]').forEach(function(q){var a=+q.dataset.a,bs=[].slice.call(q.querySelectorAll('.dop'));
  bs.forEach(function(b){b.onclick=function(){var k=+b.dataset.k,ok=k===a;bs.forEach(function(x){x.disabled=true;if(+x.dataset.k===a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
-  q.querySelector('.dres').innerHTML=ok?'✔ 答对了！ <span class="en">Correct!</span>':'✘ 答错了，已放进错题本。 <span class="en">Not quite – saved to My mistakes.</span>';q.querySelector('.dfb').hidden=false;
+  q.querySelector('.dres').innerHTML=ok?'✔ 答对了！ <span class="en">Correct!</span>':'↻ 差一点，再试一次！已放进错题本。 <span class="en">Almost! Try again – saved to My mistakes.</span>';q.querySelector('.dfb').hidden=false;
   if(window.KSM)KSM.mark(q.dataset.id,ok,'d:'+((q.closest('.dset')||{}).dataset||{}).u);};});});
 // ---------- explain-it-back ----------
 (function(){var XK=(typeof KEY!=='undefined'?KEY:'ks:'+(window.KS_SUBJECT||'science')+':x')+'-xb';
