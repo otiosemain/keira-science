@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>单元 8 考试练习：数据处理 · Unit 8 exam practice: Data Handling</title><style>
-:root{--c:#1f6fb2;--en:#1a6f8f;--ink:#25303b}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f4f1ea;color:var(--ink);line-height:1.55}
-header{background:linear-gradient(135deg,var(--c),#123f68);color:#fff;padding:16px 22px}
-header h1{margin:0;font-size:28px}header h1 small{display:block;font-size:16px;font-weight:400;opacity:.92}
-header a{color:#fff;text-decoration:none;opacity:.95;font-size:15px;margin-right:14px}
+<title>单元 8 考试练习：数据处理 · Unit 8 exam practice: Data Handling</title><link rel="stylesheet" href="../tokens.css"><style>
+:root{--c:var(--subject-math,#b23a26);--subject-accent:var(--subject-math,#b23a26);--en:#1a6f8f;--ink:var(--color-ink,#25303b)}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei","Hiragino Sans GB","WenQuanYi Micro Hei",sans-serif);background:var(--color-bg,#fffaf0);color:var(--ink);line-height:var(--leading-body,1.6)}
+header{background:var(--subject-math,#b23a26);color:#fff;padding:18px 22px}
+header h1{margin:4px 0 0;font-size:28px;line-height:var(--leading-tight,1.35)}header h1 small{display:block;font-size:16px;font-weight:400;opacity:.92}
+header a{color:#fff;text-decoration:none;opacity:.95;font-size:15px;margin-right:14px;display:inline-flex;align-items:center;min-height:var(--tap-min,44px);padding:4px 6px;border-radius:8px}
 .bar{position:sticky;top:0;z-index:9;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);display:flex;gap:14px;align-items:center;justify-content:space-between;padding:8px 18px;flex-wrap:wrap}
 .timer{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--c)}.timer.low{color:#d9362b;animation:bl 1s infinite}@keyframes bl{50%{opacity:.4}}
-.btn{border:0;background:var(--c);color:#fff;font:inherit;font-size:16px;padding:8px 16px;border-radius:10px;cursor:pointer}.btn.alt{background:#e6e9ee;color:#333}.btn:disabled{opacity:.45;cursor:default}
+.btn{border:0;background:var(--c);color:#fff;font:inherit;font-size:16px;min-height:var(--tap-comfort,48px);padding:10px 18px;border-radius:var(--radius-md,12px);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.btn.alt{background:#e6e9ee;color:var(--color-ink,#25303b)}.btn:disabled{opacity:.45;cursor:default}
 main{max-width:920px;margin:0 auto;padding:16px}
 .paper{background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:26px 30px;margin-bottom:20px}
 .cover{text-align:center;border:2px solid #333;padding:14px;margin-bottom:18px}.cover h2{margin:4px 0;font-size:22px}
@@ -20,15 +20,17 @@ table.mk{margin:8px auto;border-collapse:collapse;font-size:14px}table.mk td,tab
 .ctx{background:#f6f9fc;border-left:5px solid var(--c);padding:8px 12px;border-radius:6px;margin:8px 0}
 .fig{margin:8px 0 8px 26px;max-width:560px}.fig svg{max-width:100%;height:auto}
 .ansl{margin:8px 0 0 26px;font-size:17px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-input.ai{font:inherit;font-size:18px;padding:5px 8px;border:2px solid #9fb3c8;border-radius:8px;width:200px;background:#fffef6}
-input.ai.right{border-color:#2e9e5b;background:#e3f6ea}input.ai.wrong{border-color:#d9534f;background:#fde7e6}
+input.ai{font:inherit;font-size:18px;min-height:var(--tap-min,44px);padding:6px 10px;border:2px solid var(--color-border-strong,#74808e);border-radius:8px;width:200px;background:#fffef6}
+input.ai.right{border-color:var(--color-success,#1d6b3c);background:var(--color-success-bg,#e3f6ea)}input.ai.wrong{border-color:var(--color-fix-border,#9a6a00);background:var(--color-fix-bg,#fff4d6);color:var(--color-fix,#8a4b00)}
 .suf{font-size:16px}
 textarea{width:calc(100% - 26px);margin:6px 0 0 26px;min-height:46px;font:inherit;font-size:15px;border:1px solid #bbb;border-radius:8px;padding:6px;background:#fffef6}
 .fb{margin:4px 0 0 26px;font-weight:700;font-size:15px}
 .model{display:none;background:#eef8ff;border:2px solid #2f7fd1;border-radius:10px;padding:8px 10px;margin:6px 0 0 26px}.done .model{display:block}
 .wkz{white-space:pre-line;font-size:16px;margin-top:4px}.wke{white-space:pre-line;font-size:13.5px}
 .self{margin-top:6px;font-size:15px}.self select{font:inherit;font-size:15px;padding:3px}
-.srcx{font-size:12px;color:#889}
+.srcx{font-size:var(--text-xs,13px);color:var(--color-muted,#5b6673)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--focus-ring,0 0 0 3px #fff,0 0 0 6px #1f5fa8)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .result{display:none;background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.12);text-align:center;margin-bottom:20px}.result.show{display:block}
 .result .big{font-size:52px;font-weight:900;color:var(--c)}.result .gr{font-size:30px;font-weight:800}
 .result table{margin:8px auto;border-collapse:collapse}.result td{border:1px solid #ccc;padding:4px 12px}
@@ -120,7 +122,7 @@ function submit(){
   $$('.qa[data-id]').forEach(el=>{ const q=Q[el.dataset.id], inp=$('input.ai',el), sm=$('select.sm',el), fb=$('.fb',el), h=$('.selfh',el);
     if(q.kind==='self'){ sm.disabled=false; h.textContent='对照参考答案，给自己打分 mark yourself'; fb.textContent='✍️ 自己批改 Self-mark'; return; }
     const g=inp.value, ok=markAns(g,q.ans,q.kind); el._ok=ok; inp.readOnly=true; inp.classList.add(ok?'right':'wrong');
-    fb.textContent=ok?'✔ 对了！ Correct! +'+q.m:(g.trim()?'✘ 不对 Not quite':'✘ 没有作答 No answer');
+    fb.textContent=ok?'✔ 对了！ Correct! +'+q.m:(g.trim()?'↻ 差一点，再试一次！ Almost! Try again.':'↻ 还没作答 Not answered yet');
     if(ok){ sm.value=q.m; sm.disabled=true; } else { for(const o of [...sm.options]) if(+o.value>=q.m) o.remove(); sm.disabled=q.m<2; if(q.m>=2) h.textContent='方法对了？可得方法分 Right method? Give yourself method marks'; }
     if(window.KSM && g.trim()) KSM.mark(q.id, ok, 'e:'+P.id); });
   $$('textarea').forEach(t=>t.readOnly=true);
